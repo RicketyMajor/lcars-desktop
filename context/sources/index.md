@@ -1,0 +1,33 @@
+# Fuentes: punteros, no volcados
+
+> Cada entrada: identificador + por qué importa. El detalle se busca al momento de usarlo.
+
+## Las cuatro del TXT original (`repositorios-ideas.txt`, aquí mismo)
+
+| Fuente | Licencia · versión (2026-12-05) | Por qué importa | Veredicto inicial |
+|---|---|---|---|
+| [Windhawk](https://windhawk.net/) · `ramensoftware/windhawk` | GPL-3.0 · v1.7.3 · 10k★ | Inyecta mods en `explorer.exe`: estiliza la barra de tareas y el menú Inicio nativos de Win11 casi sin costo | **Núcleo**: reemplaza a StartAllBack |
+| [Rainmeter](https://www.rainmeter.net/) · `rainmeter/rainmeter` | GPL-2.0 · v4.5.28 · 6k★ | Widgets de escritorio en `.ini` (texto → versionable). Reloj, telemetría, lanzadores, sonidos | **Capa de escritorio** LCARS |
+| [Open-Shell](https://github.com/Open-Shell/Open-Shell-Menu) | MIT · v4.4.198 · 9.5k★ | Menú Inicio clásico con *skins* propias y botón de Inicio custom | Opcional: alternativa al menú de Win11 |
+| [LCARS-Command-Interface](https://github.com/HUHman416/LCARS-Command-Interface) | **Sin licencia** · v26 · 0★ | App Electron + Next.js "hecha con ChatGPT"; `page.tsx` de 337 KB | **Solo referencia visual**. Electron = 150–400 MB RAM; sin licencia no se puede reutilizar código |
+
+## Mods de Windhawk relevantes (`ramensoftware/windhawk-mods/mods/<id>.wh.cpp`)
+
+- `windows-11-taskbar-styler` (v1.11.2): temas = colecciones de estilos XAML. Hay ~40 temas; ninguno LCARS (ni para YASB, Zebar o Seelen).
+  Guía y formato de temas: `ramensoftware/windows-11-taskbar-styling-guide` (carpeta `Themes/`).
+- `windows-11-start-menu-styler`, `windows-11-notification-center-styler`, `windows-11-file-explorer-styler`.
+- `taskbar-clock-customization` (formato del reloj), `taskbar-grouping`, `taskbar-labels`, `taskbar-icon-size`,
+  `start-button-replacer`, `taskbar-start-button-position`, `taskbar-on-top`, `taskbar-vertical`.
+
+## Otras
+
+- Fuente LCARS libre: **Antonio** (Google Fonts, OFL). La canónica (Swiss 911 Ultra Compressed) es comercial.
+- `RicketyMajor/commit-queue` (local: `Documents/dev/commit-queue/README.md`): publicación por goteo de commits
+  del 2026-12-06 al 2027-01-16. Cómo agregar un destino: sección «Agregar un destino» del README.
+
+## Investigación ampliada
+
+`repos-referencia.md` (agente Fable, 2026-12-05): ~75 entradas en 9 categorías, paleta TNG en hex, fórmulas de
+fecha estelar, receta de sonido y Top 5. Lo clave: la única skin LCARS de Rainmeter reutilizable es
+`2bndy5/LCARS-Door-Rainmeter-Skin` (MIT); la paleta, de `joernweissenborn/lcars` (MIT); las guías de Windhawk no
+tienen licencia (se usan como técnica, no se copian).
