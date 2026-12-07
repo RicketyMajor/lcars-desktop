@@ -1,0 +1,90 @@
+"""Synthesize the LCARS-style sound set (original, stdlib only).
+
+Recipe (see context/sources/repos-referencia.md, section 6), softened after a listening test: 1-2 kHz chirps
+that glide in pitch, faint harmonics, ~12 ms attack, short exponential decay, 2-4 note sequences.
+
+    python tools/make_sounds.py             # writes sounds/*.wav
+    python tools/make_sounds.py --selftest  # checks every sound, writes nothing
+"""
+import math
+import struct
+import sys
+import wave
+from pathlib import Path
+
+RATE = 44100
+PEAK = 0.5
+OUT = Path(__file__).resolve().parent.parent / "sounds"
+
+
+def tone(f0, ms, f1=None, gain=1.0, attack_ms=12, tau_s=0.07):
+    """One chirp: pitch glides exponentially f0 -> f1; sine + faint 2nd/3rd harmonics (rounder than a beep)."""
+    f1 = f1 or f0
+    n = int(RATE * ms / 1000)
+    attack = max(1, int(RATE * attack_ms / 1000))
+    out, phase = [], 0.0
+    for i in range(n):
+        t = i / RATE
+        freq = f0 * (f1 / f0) ** (i / n)
+        phase += 2 * math.pi * freq / RATE
+        env = min(1.0, i / attack) * math.exp(-t / tau_s)
+        out.append(gain * env * (math.sin(phase) + 0.2 * math.sin(2 * phase) + 0.05 * math.sin(3 * phase)))
+    return out
+
+
+def seq(notes):
+    """notes: (f0, f1, ms, pause_ms[, gain]) tuples played back to back."""
+    out = []
+    for f0, f1, ms, pause, *gain in notes:
+        out += tone(f0, ms, f1, *gain)
+        out += [0.0] * int(RATE * pause / 1000)
+    return out
+
+
+SOUNDS = {
+    "click": lambda: tone(1600, 55, 1000),
+    "hover": lambda: tone(2000, 22, 1700, attack_ms=4, tau_s=0.02),
+    "confirm": lambda: seq([(1200, 1500, 45, 25), (1800, 2200, 75, 0)]),
+    "deny": lambda: seq([(900, 700, 90, 30), (700, 500, 120, 0)]),
+    "alert": lambda: seq([(500, 750, 180, 40)] * 2),
+    "boot": lambda: seq([(1046, 1175, 70, 45), (1318, 1480, 70, 45), (1568, 1760, 70, 45), (2093, 2349, 170, 0)]),
+    "notify": lambda: seq([(1318, 1568, 60, 25), (1975, 2349, 100, 0)]),
+    "usb-in": lambda: seq([(880, 1320, 60, 20), (1320, 1760, 90, 0)]),
+    "usb-out": lambda: seq([(1760, 1320, 60, 20), (1320, 880, 90, 0)]),
+}
+
+
+LEVEL = {"hover": 0.35}  # relative to PEAK: hover repeats a lot, keep it faint
+
+
+def normalize(samples, name):
+    top = max(abs(s) for s in samples) or 1.0
+    return [s * PEAK * LEVEL.get(name, 1.0) / top for s in samples]
+
+
+def write(path, samples):
+    with wave.open(str(path), "wb") as w:
+        w.setnchannels(1)
+        w.setsampwidth(2)
+        w.setframerate(RATE)
+        w.writeframes(b"".join(struct.pack("<h", int(s * 32767)) for s in samples))
+
+
+def selftest():
+    for name, make in SOUNDS.items():
+        s = normalize(make(), name)
+        ms = len(s) * 1000 / RATE
+        assert 20 <= ms <= 1500, (name, ms)
+        assert all(math.isfinite(x) for x in s), name
+        assert max(abs(x) for x in s) <= PEAK + 1e-9, name
+    print("selftest ok")
+
+
+if __name__ == "__main__":
+    if "--selftest" in sys.argv:
+        selftest()
+    else:
+        OUT.mkdir(exist_ok=True)
+        for name, make in SOUNDS.items():
+            write(OUT / f"{name}.wav", normalize(make(), name))
+        print(f"wrote {len(SOUNDS)} sounds to {OUT}")
