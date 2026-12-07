@@ -17,5 +17,11 @@ Memoria externalizada del proyecto. Léela primero.
 
 ## Sesión 001 (2026-12-05), en curso
 
-- Brainstorming en marcha (rondas 1–2 en `decisions/log.md`).
-- Agente de investigación (Fable, en segundo plano) → escribe `sources/repos-referencia.md`. Si se corta, se reanuda con `SendMessage`, no se relanza.
+- Brainstorming terminado; diseño aprobado → `specs/2026-12-05-lcars-desktop-design.md`.
+- Repo público `RicketyMajor/lcars-desktop` creado vacío; rama `lcars` en commit-queue (desde 2026-12-06,
+  `until_empty`); hook `pre-push` bloquea `origin`. Push siempre: `git push queue main:lcars`.
+- Agentes (si se cortan, se reanudan con `SendMessage`, nunca se relanzan):
+  - Fable · investigación → `sources/repos-referencia.md` (terminado).
+  - Opus · auditoría Windhawk → `sources/auditoria-windhawk.md` (id ae8c23563a2503ef1).
+  - Opus · auditoría Rainmeter → `sources/auditoria-rainmeter.md` (id a2be27d1fb503c643).
+  - Opus · auditoría Open-Shell → `sources/auditoria-openshell.md` (id a36dcfd0a3ff68e69).
