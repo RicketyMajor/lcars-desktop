@@ -3,7 +3,7 @@
 Recipe (see context/sources/repos-referencia.md, section 6), softened after a listening test: 1-2 kHz chirps
 that glide in pitch, faint harmonics, ~12 ms attack, short exponential decay, 2-4 note sequences.
 
-    python tools/make_sounds.py             # writes sounds/*.wav
+    python tools/make_sounds.py             # writes rainmeter/LCARS/@Resources/Sounds/*.wav
     python tools/make_sounds.py --selftest  # checks every sound, writes nothing
 """
 import math
@@ -14,7 +14,7 @@ from pathlib import Path
 
 RATE = 44100
 PEAK = 0.5
-OUT = Path(__file__).resolve().parent.parent / "sounds"
+OUT = Path(__file__).resolve().parent.parent / "rainmeter" / "LCARS" / "@Resources" / "Sounds"
 
 
 def tone(f0, ms, f1=None, gain=1.0, attack_ms=12, tau_s=0.07):
