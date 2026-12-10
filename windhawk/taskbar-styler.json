@@ -1,0 +1,94 @@
+{
+  "theme": "",
+  "styleConstants": [],
+  "controlStyles": [
+    {
+      "target": "Taskbar.TaskbarFrame > Grid#RootGrid > Taskbar.TaskbarBackground > Grid > Rectangle#BackgroundFill",
+      "styles": [
+        "Fill:=<LinearGradientBrush StartPoint=\"0,0\" EndPoint=\"1,0\"><GradientStop Color=\"#FF9933\" Offset=\"0\"/><GradientStop Color=\"#FF9933\" Offset=\"0.0781\"/><GradientStop Color=\"#000000\" Offset=\"0.0781\"/><GradientStop Color=\"#000000\" Offset=\"1\"/></LinearGradientBrush>"
+      ]
+    },
+    {
+      "target": "Rectangle#BackgroundStroke",
+      "styles": [
+        "Visibility=Collapsed"
+      ]
+    },
+    {
+      "target": "Taskbar.ExperienceToggleButton#LaunchListButton[AutomationProperties.AutomationId=StartButton]",
+      "styles": [
+        "Width=150"
+      ]
+    },
+    {
+      "target": "Taskbar.ExperienceToggleButton#LaunchListButton[AutomationProperties.AutomationId=StartButton] > Taskbar.TaskListButtonPanel > Border#BackgroundElement",
+      "styles": [
+        "Background:=Transparent",
+        "Background@PointerOver:=<SolidColorBrush Color=\"#FFCC66\" Opacity=\"0.5\"/>",
+        "CornerRadius=0"
+      ]
+    },
+    {
+      "target": "Taskbar.TaskListButtonPanel@CommonStates > Grid > Border#BackgroundElement, Taskbar.TaskListButtonPanel@CommonStates > Border#BackgroundElement",
+      "styles": [
+        "Background@ActiveNormal:=<SolidColorBrush Color=\"#CC99CC\" Opacity=\"0.55\"/>",
+        "Background@ActivePointerOver:=<SolidColorBrush Color=\"#FFCC66\" Opacity=\"0.6\"/>",
+        "Background@ActivePressed:=<SolidColorBrush Color=\"#FF9933\" Opacity=\"0.8\"/>",
+        "Background@InactiveNormal:=<SolidColorBrush Color=\"#9999CC\" Opacity=\"0.22\"/>",
+        "Background@InactivePointerOver:=<SolidColorBrush Color=\"#FFCC66\" Opacity=\"0.45\"/>",
+        "Background@InactivePressed:=<SolidColorBrush Color=\"#FF9933\" Opacity=\"0.7\"/>",
+        "Background@MultiWindowNormal:=<SolidColorBrush Color=\"#9999CC\" Opacity=\"0.22\"/>",
+        "Background@MultiWindowPointerOver:=<SolidColorBrush Color=\"#FFCC66\" Opacity=\"0.45\"/>",
+        "Background@MultiWindowActive:=<SolidColorBrush Color=\"#CC99CC\" Opacity=\"0.55\"/>",
+        "Background@MultiWindowPressed:=<SolidColorBrush Color=\"#FF9933\" Opacity=\"0.7\"/>",
+        "CornerRadius=20"
+      ]
+    },
+    {
+      "target": "Grid#IconPanel@CommonStates > Border#BackgroundElement, Taskbar.TaskListLabeledButtonPanel@CommonStates > Border#BackgroundElement",
+      "styles": [
+        "Background@ActiveNormal:=<SolidColorBrush Color=\"#CC99CC\" Opacity=\"0.55\"/>",
+        "Background@ActivePointerOver:=<SolidColorBrush Color=\"#FFCC66\" Opacity=\"0.6\"/>",
+        "Background@ActivePressed:=<SolidColorBrush Color=\"#FF9933\" Opacity=\"0.8\"/>",
+        "Background@InactiveNormal:=<SolidColorBrush Color=\"#9999CC\" Opacity=\"0.22\"/>",
+        "Background@InactivePointerOver:=<SolidColorBrush Color=\"#FFCC66\" Opacity=\"0.45\"/>",
+        "Background@InactivePressed:=<SolidColorBrush Color=\"#FF9933\" Opacity=\"0.7\"/>",
+        "Background@MultiWindowNormal:=<SolidColorBrush Color=\"#9999CC\" Opacity=\"0.22\"/>",
+        "Background@MultiWindowPointerOver:=<SolidColorBrush Color=\"#FFCC66\" Opacity=\"0.45\"/>",
+        "Background@MultiWindowActive:=<SolidColorBrush Color=\"#CC99CC\" Opacity=\"0.55\"/>",
+        "Background@MultiWindowPressed:=<SolidColorBrush Color=\"#FF9933\" Opacity=\"0.7\"/>",
+        "CornerRadius=20"
+      ]
+    },
+    {
+      "target": "Grid#IconPanel@RunningIndicatorStates > Rectangle#RunningIndicator, Taskbar.TaskListLabeledButtonPanel@RunningIndicatorStates > Rectangle#RunningIndicator",
+      "styles": [
+        "Fill:=#FF9933",
+        "Fill@ActiveRunningIndicator:=#FFCC66",
+        "Height=4",
+        "RadiusX=2",
+        "RadiusY=2"
+      ]
+    },
+    {
+      "target": "SystemTray.TextBlock#TimeInnerTextBlock",
+      "styles": [
+        "FontFamily=Antonio",
+        "FontSize=17",
+        "FontWeight=SemiBold",
+        "Foreground:=#FFCC66"
+      ]
+    },
+    {
+      "target": "SystemTray.TextBlock#DateInnerTextBlock",
+      "styles": [
+        "FontFamily=Antonio",
+        "FontSize=13",
+        "Foreground:=#CC99CC"
+      ]
+    }
+  ],
+  "themeResourceVariables": [],
+  "clickThroughTaskbar": 0,
+  "xamlDiagnosticsHandling": "alert"
+}
