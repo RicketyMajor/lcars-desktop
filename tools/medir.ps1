@@ -18,4 +18,4 @@ $rows = $procs | Group-Object Name | ForEach-Object {
 }
 $rows | Sort-Object Name | Format-Table -AutoSize | Out-String | Write-Output
 $layer = $rows | Where-Object Name -ne 'explorer'
-'LAYER (without explorer): {0:N1} MB, {1:N2} % CPU over {2} s' -f ($layer | Measure-Object MB -Sum).Sum, ($layer | Measure-Object CPU -Sum).Sum, $Seconds
+'LAYER (without explorer): {0:N1} MB, {1:N2} % CPU over {2} s' -f [double]($layer | Measure-Object MB -Sum).Sum, [double]($layer | Measure-Object CPU -Sum).Sum, $Seconds
