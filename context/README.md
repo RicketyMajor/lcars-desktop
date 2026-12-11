@@ -2,7 +2,7 @@
 
 Memoria externalizada del proyecto. Léela primero.
 
-> Última actualización: 2026-12-05 · Último handoff: (sesión 001 en curso)
+> Última actualización: 2026-12-06 · Último handoff: [handoff-001-arranque.md](handoff/handoff-001-arranque.md)
 
 ## Mapa
 
