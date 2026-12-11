@@ -31,6 +31,8 @@ HeadY=92
 LowY=124
 ElbowX=560
 ColTop=260
+; top of the Column skin: ColTop + 2 gaps + 9 launchers of 44 px - last gap
+ColY=660
 
 ; sounds. Set HoverPlay= (empty) to silence hover chirps.
 Snd=#@#Sounds\

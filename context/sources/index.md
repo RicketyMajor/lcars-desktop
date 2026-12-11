@@ -31,3 +31,11 @@
 fecha estelar, receta de sonido y Top 5. Lo clave: la única skin LCARS de Rainmeter reutilizable es
 `2bndy5/LCARS-Door-Rainmeter-Skin` (MIT); la paleta, de `joernweissenborn/lcars` (MIT); las guías de Windhawk no
 tienen licencia (se usan como técnica, no se copian).
+
+## Auditorías antes de instalar (2026-12-05, receta `~/.claude/recetas/auditar-terceros.md`)
+
+| Archivo | Veredicto | Lo esencial |
+|---|---|---|
+| `auditoria-rainmeter.md` | condicional | 4.5.28 firmada; **se autoactualiza en silencio**: `DisableVersionCheck=1` y `DisableAutoUpdate=1` en `Rainmeter.ini` antes del primer arranque (y en el layout). Instalado y fijado con `winget pin`. |
+| `auditoria-windhawk.md` | condicional | 1.7.3; deshabilitar `WindhawkUpdateTask` (manda id + lista de mods), compilar mods en local, UI cerrada. Hay residuos de Windhawk 1.6 con `taskbar-volume-control` activo. |
+| `auditoria-openshell.md` | condicional | 4.4.198 sin firmar; solo `ADDLOCAL=StartMenu`; apagar el chequeo semanal (`Update=0`). Skins solo en `Program Files`. Fase 2. |
