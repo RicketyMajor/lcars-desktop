@@ -28,18 +28,27 @@ taskbar's elbow block are tuned for 1920 px wide (see `ColW` in `Variables.inc` 
 
 ## Install
 
-1. Uninstall other taskbar replacements first (StartAllBack, ExplorerPatcher): the Taskbar Styler only works on
-   the native Windows 11 taskbar.
-2. Install the tools (pinned versions, see `windhawk/mods.md`).
-3. Run the installer from the repo folder. It is idempotent and needs no admin rights:
+1. Back up and remove other taskbar replacements first: the Taskbar Styler only works on the native Windows 11
+   taskbar. For StartAllBack, `tools/migrate.ps1` does it (step 3).
+2. Install Rainmeter 4.5.28. Create `%APPDATA%\Rainmeter\Rainmeter.ini` with `DisableVersionCheck=1` and
+   `DisableAutoUpdate=1` under `[Rainmeter]` **before** its first run: otherwise it silently updates itself.
+   ```powershell
+   winget install --id Rainmeter.Rainmeter --exact --version 4.5.28.3936 --silent --custom "/AUTOSTARTUP=1"
+   winget pin add --id Rainmeter.Rainmeter --exact --blocking
+   ```
+3. From an **elevated** PowerShell in the repo folder:
+   ```powershell
+   powershell -ExecutionPolicy Bypass -File tools\migrate.ps1          # removes StartAllBack, installs Windhawk 1.7.3 pinned, turns off its update ping
+   powershell -ExecutionPolicy Bypass -File windhawk\install-mods.ps1  # LCARS taskbar mods, sha256-checked, no Windhawk window needed
+   ```
+4. From a normal PowerShell in the repo folder (idempotent, no admin rights):
    ```powershell
    powershell -ExecutionPolicy Bypass -File install.ps1
    ```
    It installs the Antonio font for your user, applies the *LCARS* sound scheme, links
    `Documents\Rainmeter\Skins\LCARS` to this repo, loads the *LCARS* Rainmeter layout, aligns the taskbar left and
-   sets a solid black wallpaper. Your previous sound scheme and wallpaper are saved in `backup\` first.
-4. In Windhawk, install *Windows 11 Taskbar Styler*, open its **Advanced** tab and paste the contents of
-   `windhawk/taskbar-styler.json` into the mod settings.
+   sets a solid black wallpaper. Your previous sound scheme, wallpaper and Rainmeter settings are saved in `backup\` first.
+5. Restart Explorer (or sign out and in) so the taskbar mods load cleanly.
 
 ## Customize
 

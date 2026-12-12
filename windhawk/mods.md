@@ -21,8 +21,11 @@ reg add "HKLM\SOFTWARE\Windhawk\Settings" /v DisableUpdateCheck /t REG_DWORD /d 
 reg add "HKLM\SOFTWARE\Windhawk\Settings" /v AlwaysCompileModsLocally /t REG_DWORD /d 1 /f
 ```
 
-Then, in the Windhawk window, install each mod at the version above (mod page → *Other versions*) and close
-the window: it runs as administrator and does not need to stay open for the mods to work.
+Then install the mods with `install-mods.ps1` (elevated): it downloads the prebuilt DLLs of the versions above from
+`mods.windhawk.net`, checks their sha256 against the audit, and writes the mod and its settings to the registry the
+way the Windhawk UI does (`-Check` prints the settings without touching anything). Doing it from the Windhawk
+window instead also works: mod page → *Other versions*, then paste `taskbar-styler.json` in the **Advanced** tab.
+Keep the window closed afterwards: it runs as administrator and the mods do not need it.
 
 Do not update Windhawk from inside the app (its updater runs the new installer without verifying it); update
 with winget after removing the pin.
