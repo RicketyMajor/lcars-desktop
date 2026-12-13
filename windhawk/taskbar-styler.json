@@ -71,7 +71,7 @@
       ]
     },
     {
-      "target": "SystemTray.TextBlock#TimeInnerTextBlock",
+      "target": "TextBlock#TimeInnerTextBlock",
       "styles": [
         "FontFamily=Antonio",
         "FontSize=17",
@@ -80,7 +80,7 @@
       ]
     },
     {
-      "target": "SystemTray.TextBlock#DateInnerTextBlock",
+      "target": "TextBlock#DateInnerTextBlock",
       "styles": [
         "FontFamily=Antonio",
         "FontSize=13",

@@ -39,5 +39,5 @@ Snd=#@#Sounds\
 HoverPlay=[Play "#@#Sounds\hover.wav"]
 ClickPlay=[Play "#@#Sounds\click.wav"]
 
-; boot fade state (see Boot.inc)
-A=0
+; ambient readouts (Ambient skin): 0 unloads it
+Ambient=1
