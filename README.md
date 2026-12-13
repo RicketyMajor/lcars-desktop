@@ -4,6 +4,8 @@ An LCARS (Star Trek: The Next Generation) interface for Windows 11: a desktop fr
 clock, launchers and live telemetry, an LCARS taskbar and original synthesized computer sounds. Built on free
 tools and kept light: the whole layer targets **≤ 60 MB of RAM and < 1 % CPU at rest**.
 
+![LCARS desktop on Windows 11: elbows, stardate header, launcher column, sensor array and LCARS taskbar](docs/screenshot.png)
+
 > Fan project. Star Trek and LCARS are trademarks of CBS Studios / Paramount; this project is not affiliated
 > with them and ships no audio, images, logos or fonts from the franchise. Every sound here is synthesized by
 > `tools/make_sounds.py`.
