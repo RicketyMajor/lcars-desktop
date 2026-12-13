@@ -3,16 +3,12 @@
 > Fecha: 2026-12-05/06 · Autor: Claude (Opus 5.5) con Alonso · Continúa: —
 
 ## Abrir primero (próxima sesión)
-0. **Siguiente paso concreto:** con Alonso en el escritorio y sin jugar (un UAC le saca del juego), correr en
-   PowerShell elevado `powershell -ExecutionPolicy Bypass -File tools\migrate.ps1` (desinstala StartAllBack,
-   instala Windhawk 1.7.3 fijado, apaga su telemetría). Luego en Windhawk: desinstalar el mod viejo
-   `taskbar-volume-control` (decisión de Alonso), instalar `windows-11-taskbar-styler` 1.11.2 y `taskbar-icon-size`
-   1.3.11 («Other versions»), pegar `windhawk/taskbar-styler.json` en la pestaña Advanced, cerrar la ventana.
-   Después: captura del marco y la barra, ajustes, `tools\medir.ps1`, captura para el README.
-1. `git log --oneline` y `git status`: ver qué quedó sin commitear y si `git push queue main:lcars` está al día
-   (`git log queue/lcars..main` vacío = al día; antes `git fetch queue`).
-2. Revisar el estado del PC (sección «Estado»): qué está instalado/desinstalado y qué falta de la tarea 11 del plan.
-3. Si la fase 1 está cerrada: plan de la fase 2 (Open-Shell, Player, notificaciones), con `writing-plans`.
+1. Verificar que el marco se ve (commit `4fb6ef2` arregla el fundido que dejaba todas las skins en opacidad 0) y
+   que el reloj de la barra sale en Antonio (selector `TextBlock#TimeInnerTextBlock`). Si los ajustes de Windhawk
+   aún no tienen ese selector: `windhawk\install-mods.ps1 -Remove taskbar-volume-control` en PowerShell elevado
+   (reescribe los ajustes y borra la DLL huérfana del mod viejo).
+2. `git log queue/lcars..main` vacío = cola al día (antes `git fetch queue`).
+3. Fase 2 con `writing-plans`: skin de Open-Shell, Player (SMTC), styler de notificaciones.
 
 ## Pendiente para Alonso
 - StartAllBack: desinstalación **aprobada** (va en `tools/migrate.ps1`). Wallpaper Engine: **se queda instalado** por ahora.
@@ -20,17 +16,17 @@
 - Al volver del viaje (~2027-01-17): quitar el hook `pre-push` según el README de commit-queue.
 
 ## Estado
-- **Hecho:** brainstorming y spec aprobada; plan de fase 1; repo público `RicketyMajor/lcars-desktop` (vacío) +
-  rama `lcars` en commit-queue (desde 2026-12-06, `until_empty`); sonidos sintetizados (suavizados tras escucharlos);
-  fecha estelar; fuente Antonio; suite Rainmeter (Frame, Column, Header, Launchers, Telemetry, Ambient) + layout;
-  `install.ps1`; `tools/medir.ps1`, `tools/captura.ps1`; tema JSON del Taskbar Styler; README; 3 auditorías.
-  **Rainmeter 4.5.28 instalado** (fijado con `winget pin`, autoactualización apagada) e `install.ps1` corrido:
-  fuente, esquema de sonidos LCARS, junction de skins, fondo negro.
-- **En curso:** revisar el marco en pantalla (aún no se ha visto: las capturas mostraron juegos abiertos).
-  Rainmeter ya corre con el marco partido y sin UsageMonitor: **40,2 MB, 0,00 % CPU** (60 s).
-- **Falta:** Windhawk (instalar, condiciones, mods, pegar `windhawk/taskbar-styler.json`), desinstalar StartAllBack
-  y Wallpaper Engine, medir el después, captura para el README, push a la cola.
-- **Bloqueado:** nada técnico; lo visual espera a Alonso.
+- **Hecho:** spec y plan; repo + cola; sonidos v2; fecha estelar; Antonio; suite Rainmeter (Frame, Column, Header,
+  Launchers, Telemetry, Ambient) + layout; `install.ps1` corrido; **Rainmeter 4.5.28** (fijado, sin autoupdate);
+  **StartAllBack desinstalado**; **Windhawk 1.7.3** (fijado, tarea de actualización deshabilitada, compilar en local);
+  mods `windows-11-taskbar-styler` 1.11.2 y `taskbar-icon-size` 1.3.11 instalados **sin la UI** con
+  `windhawk/install-mods.ps1` (DLL de mods.windhawk.net verificadas por sha256); mod viejo `taskbar-volume-control`
+  quitado del registro. La barra ya se ve LCARS (negra, bloque naranja de 150 px bajo Inicio, píldoras, 56 px).
+- **En curso:** aplicar `4fb6ef2` (recargar Rainmeter + reescribir ajustes de Windhawk con UAC) cuando Alonso no
+  esté jugando; revisar el marco completo con captura (subir las skins con `!ZPos 2` unos segundos).
+- **Falta:** captura para el README; decidir la métrica del presupuesto (abajo); borrar la DLL huérfana
+  `C:\ProgramData\Windhawk\Engine\Mods4	askbar-volume-control_1.2.2_688839.dll` (admin).
+- **Bloqueado:** nada.
 
 ---
 
@@ -52,6 +48,12 @@ Open-Shell (menú, fase 2), sonidos propios. Spec: `../specs/2026-12-05-lcars-de
 - Sonidos v1 (dos parciales a razón 11/12, pico 0,8): a Alonso le sonaron muy "beep electrónico" y fuertes.
   v2: barridos de tono (chirps), armónicos débiles, pico 0,5. `normalize()` anulaba la ganancia por sonido: se
   agregó `LEVEL` (hover al 35 %).
+- **Fundido de arranque con variable** (`[!SetTransparency "#A#"]` + `!UpdateMeasure`): ActionTimer no relee la
+  lista mientras corre, así que los 9 pasos aplicaron 0 y todas las skins quedaron invisibles (las ventanas existían).
+  Se detectó forzando `!SetTransparency 255` + `!ZPos 2` en una skin. Arreglo: pasos fijos T1..T8.
+- **Selector del reloj** `SystemTray.TextBlock#TimeInnerTextBlock` no calza en 25H2; los temas del mod usan
+  `TextBlock#TimeInnerTextBlock`.
+- `Ambient` se apagaba solo: la variable `Ambient` no estaba definida en `Variables.inc` (fórmula = 0).
 - Probar el hook con un `git push origin` real: el clasificador lo bloqueó (bien: si el hook fallaba, rompía la
   cola). Se prueba ejecutando el hook a mano: `sh .git/hooks/pre-push origin x` debe salir con 1.
 
@@ -62,6 +64,9 @@ Ver `../decisions/log.md` (visión, pila, contenido del marco, fecha estelar, re
 - Antes (StartAllBack, sin Wallpaper Engine abierto): explorer 255,6 MB, 0,14 % CPU (60 s).
 - Rainmeter v1: 94,4 MB WS / 48,2 MB privados, 0,29 % CPU (45 s, con un juego abierto).
 - Rainmeter v2 (sin CLR, marco partido): 39,7 MB WS / 10,8 MB privados; 40,2 MB y 0,00 % CPU en 60 s.
+- Capa completa (Rainmeter + 2 procesos de Windhawk), 60 s: **70,5 MB WS, 0,00 % CPU**; privados 12 + 2,2 + 1,9 =
+  **16,1 MB**. Explorer pasó de 255,6 a 223,7 MB al irse StartAllBack. El proceso `windhawk.exe -tray-only` (14,8 MB
+  WS) lo lanza el servicio en cada inicio de sesión (`service.cpp:262`, sin ajuste); `HideTrayIcon` solo oculta el icono.
 - `nvidia-smi --query-gpu=temperature.gpu,utilization.gpu,memory.used --format=csv,noheader,nounits` → `52.69, 21, 1287`.
 - Fecha estelar 2026-12-05 12:00 = 41927,4 (`python tools/stardate.py`).
 
