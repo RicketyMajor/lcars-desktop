@@ -1,6 +1,6 @@
 # Spec: lcars-desktop (diseño)
 
-> Estado: aprobado (brainstorming 2026-12-05) · Dueño: Alonso · Actualizado: 2026-12-05
+> Estado: **fase 1 implementada** (falta verificar a mano lo marcado abajo) · Dueño: Alonso · Actualizado: 2026-12-06
 > Decisiones y alternativas rechazadas: `../decisions/log.md`. Fuentes: `../sources/index.md`, `../sources/repos-referencia.md`.
 
 ## Qué y por qué
@@ -83,6 +83,14 @@ Fuente → sonidos y esquema → junction del skin Rainmeter + layout → alinea
 Open-Shell se aplican desde su propia interfaz con los archivos del repo (los pasos van en el README). No pide
 administrador.
 
+## Desviaciones durante la implementación (2026-12-06)
+- La fuente y los sonidos viven en `rainmeter/LCARS/@Resources/{Fonts,Sounds}` (no en `fonts/` y `sounds/` en la raíz).
+- El marco se partió en `Frame` + `Column` (memoria); hay seis skins, no cinco.
+- La GPU se lee con `nvidia-smi` (uso, VRAM y temperatura cada 10 s); `UsageMonitor` cargaba el CLR de .NET.
+- Los mods de Windhawk se instalan con `windhawk/install-mods.ps1` (sin la UI) y la migración con `tools/migrate.ps1`.
+- Barra de 56 px (`taskbar-icon-size`). Selector del reloj: `TextBlock#TimeInnerTextBlock`.
+- Detalle y porqués: `../decisions/log.md` (2026-12-06).
+
 ## Arranque automático
 Rainmeter (lo registra su instalador; carga el layout `LCARS`), Windhawk (su tarea/servicio), Open-Shell (por defecto).
 
@@ -110,14 +118,17 @@ Rainmeter (lo registra su instalador; carga el layout `LCARS`), Windhawk (su tar
 - **Fase 2 (al volver, desde ~2027-01-17):** skin de Open-Shell, Player, styler de notificaciones, pulido de animación.
 
 ## Criterios de aceptación
-- [ ] StartAllBack y Wallpaper Engine desinstalados; respaldo `.reg` guardado.
-- [ ] La barra se ve LCARS (fondo negro, codo naranja, íconos a la izquierda, reloj en Antonio).
-- [ ] Al iniciar sesión aparecen solos el marco, la cabecera con la fecha estelar correcta (2026-12-05 a mediodía ≈ 41927,4) y suena la secuencia de arranque.
-- [ ] Los 9 lanzadores abren su app y suenan al clic; el hover suena y se puede apagar en `Variables.inc`.
-- [ ] La telemetría muestra CPU, RAM, disco, red, uso y VRAM de la GPU, y su temperatura.
-- [ ] Los eventos de Windows (notificación, error, USB) suenan con el esquema LCARS.
-- [ ] Presupuesto: ≤ 60 MB y < 1 % de CPU en reposo (medido con `tools/medir.ps1`).
-- [ ] Repo público con README de instalación; los commits salen por la cola.
+
+`[x]` hecho y verificado · `[~]` hecho, falta verificar o decidir · `[ ]` pendiente.
+
+- [x] StartAllBack desinstalado; respaldo `backup/startallback.reg`. *(Wallpaper Engine se quedó instalado por decisión de Alonso; no corre.)*
+- [x] La barra se ve LCARS (fondo negro, codo naranja, íconos a la izquierda, reloj en Antonio). Verificado con captura.
+- [~] Marco y cabecera visibles con la fecha estelar correcta (41928,9 el 2026-12-06 01:09, igual a `tools/stardate.py`). **Sin probar tras un reinicio real** (el autoarranque está configurado: `Rainmeter.lnk` en Inicio).
+- [ ] Los 9 lanzadores abren su app y suenan al clic; el hover suena y se puede apagar en `Variables.inc`. **Sin probar** (no se hizo clic para no interrumpir a Alonso).
+- [x] La telemetría muestra CPU, RAM, disco, red, uso y VRAM de la GPU, y su temperatura. Verificado con captura.
+- [~] Esquema «LCARS» aplicado (16 valores en `HKCU\AppEvents`). **Sin escuchar** un evento real.
+- [~] Presupuesto: CPU **0,02 %** ✔. Memoria: **72,8 MB** de *working set* (✘ frente a 60) pero **16,5 MB privados**. Métrica a decidir por Alonso (ver handoff).
+- [x] Repo público con README de instalación y captura; los commits están en la cola (rama `lcars`, salen desde 2026-12-06).
 - [ ] (Fase 2) Menú Inicio Open-Shell con skin LCARS y botón propio; Player; notificaciones LCARS.
 
 ## Fuera de alcance

@@ -39,3 +39,17 @@ tienen licencia (se usan como técnica, no se copian).
 | `auditoria-rainmeter.md` | condicional | 4.5.28 firmada; **se autoactualiza en silencio**: `DisableVersionCheck=1` y `DisableAutoUpdate=1` en `Rainmeter.ini` antes del primer arranque (y en el layout). Instalado y fijado con `winget pin`. |
 | `auditoria-windhawk.md` | condicional | 1.7.3; deshabilitar `WindhawkUpdateTask` (manda id + lista de mods), compilar mods en local, UI cerrada. Hay residuos de Windhawk 1.6 con `taskbar-volume-control` activo. |
 | `auditoria-openshell.md` | condicional | 4.4.198 sin firmar; solo `ADDLOCAL=StartMenu`; apagar el chequeo semanal (`Update=0`). Skins solo en `Program Files`. Fase 2. |
+
+## Cómo instala mods la UI de Windhawk (para `windhawk/install-mods.ps1`)
+
+Código de `ramensoftware/windhawk` en el tag v1.7.3, carpeta `src/vscode-windhawk/src/utils/`:
+- `modFilesUtils.ts:125-135`: nombre `<id>_<versión>_<6 dígitos>.dll` y URL `https://mods.windhawk.net/mods/<id>/<versión>_64.dll`.
+- `compilerUtils.ts:357-400`: copia `libc++.dll`→`libc++.whl`, `libunwind.dll`→`libunwind.whl` y `windhawk-mod-shim.dll`
+  a `C:\ProgramData\Windhawk\Engine\Mods\64`.
+- `modConfigUtils.ts`: campos del registro (`LibraryFileName`, `Disabled`, `Include`, `Exclude`, `Architecture`,
+  `Version`, `SettingsChangeTime`) en `HKLM\SOFTWARE\Windhawk\Engine\Mods\<id>`; ajustes aplanados
+  (`controlStyles[0].styles[0]`) en la subclave `Settings` (formato confirmado en `ModDetailsSettings.spec.ts`).
+- `src/windhawk/app/service.cpp:262`: el servicio lanza `windhawk.exe -tray-only` en cada inicio de sesión.
+
+Los clones y descargas de las auditorías quedaron en el scratchpad de la sesión 001 (efímero): para volver a
+mirarlos, clonar el tag de nuevo.

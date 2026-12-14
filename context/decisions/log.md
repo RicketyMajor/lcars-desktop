@@ -1,5 +1,28 @@
 # Registro de decisiones (lo más nuevo arriba)
 
+## 2026-12-06: Decisiones de implementación (sesión 001)
+
+**Decisión:**
+- **GPU por `nvidia-smi`** (una llamada cada 10 s: temperatura, uso, VRAM), sin el plugin `UsageMonitor`.
+- **Marco partido** en dos skins estáticas: `Frame` (1920×260) y `Column` (150 px de ancho).
+- **Mods de Windhawk instalados sin su ventana** (`windhawk/install-mods.ps1`): DLL precompiladas de
+  `mods.windhawk.net` verificadas por sha256 contra la auditoría, más registro y ajustes como los escribe la UI.
+- **Barra de 56 px** (`taskbar-icon-size`: alto 56, íconos 26, botón 52) y bloque naranja de 150 px bajo Inicio
+  (gradiente en `BackgroundFill`) alineado con la columna del marco.
+- **Fundido de arranque con pasos fijos** (T1..T8), sin variables.
+- **Fuente y sonidos dentro de `rainmeter/LCARS/@Resources`** (una sola copia; Rainmeter carga la fuente sola).
+- Wallpaper Engine **se queda instalado** (no corre); el mod viejo `taskbar-volume-control` **se quitó**.
+- README y código del repo en **inglés**; `context/` en español.
+
+**Razón:** `UsageMonitor` consulta PDH y Windows carga el proveedor de contadores de .NET, que mete el CLR
+entero (~50 MB) en Rainmeter. Un marco de pantalla completa era un bitmap de ~8 MB redibujado entero. Instalar
+por script evita depender de clics en la UI (que corre como admin) y deja la instalación reproducible.
+ActionTimer no relee variables mientras corre una lista: el fundido con variable dejó todas las skins invisibles.
+
+**Rechazado:** compilar los mods en local a mano (exige el compilador de Windhawk con PCH y bibliotecas: frágil);
+HWiNFO para la temperatura (otro residente); matar el proceso `windhawk.exe -tray-only` en cada inicio (parche con
+su propio costo: el servicio lo lanza siempre, `service.cpp:262`).
+
 ## 2026-12-05: Pila y contenido (brainstorming, rondas 3–4)
 
 **Decisión:**

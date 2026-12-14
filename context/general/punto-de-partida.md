@@ -20,3 +20,16 @@ Casi todo por defecto: sin estilos ni orbe custom.
 | `TaskbarStyle`, `OrbBitmap`, `AlterStyle` | vacío | estilo por defecto |
 
 Respaldo: `reg export HKCU\Software\StartIsBack` antes de desinstalar (pendiente).
+
+## Estado tras la sesión 001 (2026-12-06)
+
+- **StartAllBack desinstalado** (respaldo en `backup/startallback.reg`, fuera de git).
+- **Rainmeter 4.5.28** (`winget pin`; autoactualización apagada en `Rainmeter.ini`), autoarranque por
+  `Rainmeter.lnk` en la carpeta Inicio del usuario; layout `LCARS` cargado; skins enlazadas al repo por junction.
+- **Windhawk 1.7.3** (`winget pin`), tarea `WindhawkUpdateTask` deshabilitada, `DisableUpdateCheck=1`,
+  `AlwaysCompileModsLocally=1`. Mods: `windows-11-taskbar-styler` 1.11.2 y `taskbar-icon-size` 1.3.11. Restos de
+  Windhawk 1.6 limpiados (mod `taskbar-volume-control` y su DLL).
+- Barra de 56 px (zona de trabajo 1920×1024), íconos a la izquierda, fondo negro sólido, esquema de sonidos «LCARS»,
+  Antonio instalada por usuario. Wallpaper Engine sigue instalado (no corre).
+- Respaldos en `backup/`: `startallback.reg`, `sounds-before.reg`, `wallpaper-before.txt`, `rainmeter-before.ini`,
+  más los logs `migrate.log` e `install-mods*.log`.

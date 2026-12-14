@@ -13,6 +13,25 @@ stdlib y un `install.ps1` idempotente sin administrador. Spec: `2026-12-05-lcars
 **Stack:** Rainmeter 4.5.x (plugins incluidos: ActionTimer, RunCommand, UsageMonitor; se confirma en la auditoría),
 Windhawk 1.7.x + `windows-11-taskbar-styler` 1.11.2, Python 3.12 (solo stdlib), PowerShell 5.1.
 
+## Estado de ejecución (cierre de la sesión 001, 2026-12-06)
+
+Las casillas de las tareas de abajo quedaron como en el plan original; esta tabla es la fuente de verdad.
+
+| Tarea | Estado | Nota |
+|---|---|---|
+| 1. Sonidos | ✔ | v2 tras la prueba de escucha (barridos, pico 0,5, hover al 35 %) |
+| 2. Fecha estelar | ✔ | `tools/stardate.py` con asserts; la skin coincide |
+| 3. Fuente | ✔ | Ahora en `rainmeter/LCARS/@Resources/Fonts` |
+| 4. Base + marco | ✔ | Partido en `Frame` + `Column` |
+| 5. Cabecera | ✔ | Fundido arreglado con pasos fijos (`Boot.inc`) |
+| 6. Lanzadores | ~ | Se ven; **clics y hover sin probar** |
+| 7. Telemetría | ✔ | GPU vía `nvidia-smi` (sin `UsageMonitor`) |
+| 8. Ambiente | ✔ | Faltaba definir `Ambient=1` |
+| 9. Layout, instalador, medición | ✔ | `install.ps1` arranca Rainmeter vía WMI si no corre |
+| 10. Barra Windhawk | ✔ | `windhawk/install-mods.ps1` (sin UI); barra de 56 px |
+| 11. Migración | ✔ | `tools/migrate.ps1`: StartAllBack fuera, Windhawk 1.7.3 dentro. Wallpaper Engine se queda |
+| 12. README y handoff | ✔ | README con captura; handoff 001 |
+
 ## Restricciones globales (copiadas de la spec)
 
 - Presupuesto: los tres programas ≤ 60 MB de *working set* y < 1 % de CPU promedio en 60 s de reposo.
