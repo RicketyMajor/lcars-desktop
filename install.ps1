@@ -62,7 +62,18 @@ $layoutDir = Join-Path $env:APPDATA 'Rainmeter\Layouts\LCARS'
 New-Item -ItemType Directory -Force $layoutDir | Out-Null
 Copy-Item (Join-Path $repo 'rainmeter\Layouts\LCARS\Rainmeter.ini') $layoutDir -Force
 $rm = Join-Path $env:ProgramFiles 'Rainmeter\Rainmeter.exe'
-if (Test-Path $rm) { & $rm '!LoadLayout' 'LCARS'; 'rainmeter: layout LCARS loaded' } else { 'rainmeter: not installed, layout copied only' }
+if (-not (Test-Path $rm)) { 'rainmeter: not installed, layout copied only' }
+elseif (Get-Process Rainmeter -ErrorAction SilentlyContinue) { & $rm '!LoadLayout' 'LCARS'; 'rainmeter: layout LCARS loaded' }
+else {
+    # Not running: apply the layout as Rainmeter.ini (old one saved once) and start Rainmeter through WMI,
+    # so it is not a child of this terminal and survives closing it.
+    $ini = Join-Path $env:APPDATA 'Rainmeter\Rainmeter.ini'
+    $iniBackup = Join-Path $backup 'rainmeter-before.ini'
+    if ((Test-Path $ini) -and -not (Test-Path $iniBackup)) { Copy-Item $ini $iniBackup }
+    Copy-Item (Join-Path $layoutDir 'Rainmeter.ini') $ini -Force
+    Invoke-CimMethod -ClassName Win32_Process -MethodName Create -Arguments @{ CommandLine = "`"$rm`"" } | Out-Null
+    'rainmeter: started with layout LCARS'
+}
 
 # 4. Taskbar icons on the left (native setting).
 if (Set-Value 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced' 'TaskbarAl' 0 'DWord') { 'taskbar: aligned left' } else { 'taskbar: ok' }
