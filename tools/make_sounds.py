@@ -7,6 +7,7 @@ that glide in pitch, faint harmonics, ~12 ms attack, short exponential decay, 2-
     python tools/make_sounds.py --selftest  # checks every sound, writes nothing
 """
 import math
+import os
 import struct
 import sys
 import wave
@@ -63,11 +64,15 @@ def normalize(samples, name):
 
 
 def write(path, samples):
-    with wave.open(str(path), "wb") as w:
+    # Write aside, then rename over: Windows keeps recently played scheme sounds memory-mapped, and
+    # truncating a mapped file fails (Errno 22), while replacing it works.
+    tmp = path.with_suffix(".tmp")
+    with wave.open(str(tmp), "wb") as w:
         w.setnchannels(1)
         w.setsampwidth(2)
         w.setframerate(RATE)
         w.writeframes(b"".join(struct.pack("<h", int(s * 32767)) for s in samples))
+    os.replace(tmp, path)
 
 
 def selftest():
