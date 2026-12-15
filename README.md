@@ -56,6 +56,8 @@ taskbar's elbow block are tuned for 1920 px wide (see `ColW` in `Variables.inc` 
 ## Customize
 
 - **Launchers:** edit `rainmeter/LCARS/@Resources/Launchers.inc` (label and command for each of the 9 buttons).
+  A path in quotes needs them doubled (`""C:\Program Files\...""`): Rainmeter strips one pair. Check them all with
+  `powershell -File tools\test-launchers.ps1` (it moves the mouse, clicks each button and closes what it opened).
 - **Hover chirps off:** set `HoverPlay=` (empty) in `rainmeter/LCARS/@Resources/Variables.inc`.
 - **Ambient readouts off:** set `Ambient=0` in the same file.
 - **Sounds:** tweak `SOUNDS` in `tools/make_sounds.py` and run `python tools/make_sounds.py`.
