@@ -2,7 +2,7 @@
 
 Memoria externalizada del proyecto. Léela primero.
 
-> Última actualización: 2026-12-06 · Último handoff: [handoff-001-arranque.md](handoff/handoff-001-arranque.md)
+> Última actualización: 2026-12-06 · Último handoff: [handoff-002-cierre-fase1-y-fase2.md](handoff/handoff-002-cierre-fase1-y-fase2.md) (en curso)
 
 ## Mapa
 
@@ -26,6 +26,11 @@ Memoria externalizada del proyecto. Léela primero.
 - **¿Retomas?** Lee el último handoff (sus primeras ~40 líneas) y `general/overview.md`; el resto, solo cuando haga falta.
 - **¿Decidiste algo?** Agrégalo arriba en `decisions/log.md`.
 - **¿Cierras sesión?** Mueve la cabecera de abajo a `historial.md`, escribe `handoff/handoff-00N-<tema>.md` y actualiza este README.
+
+## Sesión 002 (2026-12-06): en curso
+- Lanzadores arreglados y verificados 9/9 con `tools/test-launchers.ps1`; esquema de sonidos verificado.
+- Diagnóstico de sonido: con Bluetooth y el motor de audio en reposo se pierde el inicio; el silencio inicial se probó y se revirtió.
+- Fase 2 ampliada: segunda pantalla, fondo y menú estilo Windows 7. Tres agentes investigan (ver handoff 002).
 
 ## Sesión 001 (2026-12-05 → 06): cerrada
 - Brainstorming → spec → plan → **fase 1 implementada y verificada con captura** (marco LCARS, barra LCARS,

@@ -1,6 +1,6 @@
 # Spec: lcars-desktop (diseño)
 
-> Estado: **fase 1 implementada** (falta verificar a mano lo marcado abajo) · Dueño: Alonso · Actualizado: 2026-12-06
+> Estado: **fase 1 implementada**; falta el reinicio y la métrica de memoria (ver abajo) · Dueño: Alonso · Actualizado: 2026-12-06
 > Decisiones y alternativas rechazadas: `../decisions/log.md`. Fuentes: `../sources/index.md`, `../sources/repos-referencia.md`.
 
 ## Qué y por qué
@@ -124,9 +124,9 @@ Rainmeter (lo registra su instalador; carga el layout `LCARS`), Windhawk (su tar
 - [x] StartAllBack desinstalado; respaldo `backup/startallback.reg`. *(Wallpaper Engine se quedó instalado por decisión de Alonso; no corre.)*
 - [x] La barra se ve LCARS (fondo negro, codo naranja, íconos a la izquierda, reloj en Antonio). Verificado con captura.
 - [~] Marco y cabecera visibles con la fecha estelar correcta (41928,9 el 2026-12-06 01:09, igual a `tools/stardate.py`). **Sin probar tras un reinicio real** (el autoarranque está configurado: `Rainmeter.lnk` en Inicio).
-- [ ] Los 9 lanzadores abren su app y suenan al clic; el hover suena y se puede apagar en `Variables.inc`. **Sin probar** (no se hizo clic para no interrumpir a Alonso).
+- [x] Los 9 lanzadores abren su app y suenan al clic; el hover suena y se puede apagar en `Variables.inc`. Verificado el 2026-12-06 con `tools/test-launchers.ps1` (9/9), tras doblar las comillas de las rutas (Chrome y VS Code no abrían).
 - [x] La telemetría muestra CPU, RAM, disco, red, uso y VRAM de la GPU, y su temperatura. Verificado con captura.
-- [~] Esquema «LCARS» aplicado (16 valores en `HKCU\AppEvents`). **Sin escuchar** un evento real.
+- [x] Esquema «LCARS» aplicado (16 valores en `HKCU\AppEvents`). Los 8 eventos resuelven y suenan con `PlaySound` (2026-12-06). Con salida Bluetooth y el motor de audio en reposo, el inicio del primer sonido puede perderse (ver handoff 002).
 - [~] Presupuesto: CPU **0,02 %** ✔. Memoria: **72,8 MB** de *working set* (✘ frente a 60) pero **16,5 MB privados**. Métrica a decidir por Alonso (ver handoff).
 - [x] Repo público con README de instalación y captura; los commits están en la cola (rama `lcars`, salen desde 2026-12-06).
 - [ ] (Fase 2) Menú Inicio Open-Shell con skin LCARS y botón propio; Player; notificaciones LCARS.

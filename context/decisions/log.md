@@ -1,5 +1,28 @@
 # Registro de decisiones (lo más nuevo arriba)
 
+## 2026-12-06: Sesión 002, arranque y cierre de la fase 1
+
+**Decisión:**
+- **Skills de la sesión:** `context-manager`, `brainstorming`, `writing-plans`, `commit`, `systematic-debugging`
+  (fijas) más `verify-and-stop`, `research`, `doubt-driven-development` e `impeccable` (crítica visual).
+  La skill externa `windhawk-theming` (miketolhurst/windows-11-themes-and-wallpapers) **no se instala**: sin licencia,
+  0★, su MCP escribe en HKLM y mata el Explorador, y duplica `install-mods.ps1`. Queda como referencia de selectores
+  del centro de notificaciones.
+- **Sonidos sin cambios**: se probó anteponer 300 ms de silencio (`PAD_MS`) y se **revirtió**: el hover sonaba
+  tarde. La pérdida del inicio pasa solo con el motor de audio en reposo y salida Bluetooth.
+- **Lanzadores**: rutas entre comillas con las comillas **dobladas** (`""ruta""`), porque Rainmeter quita un par;
+  Discord se lanza con `%LOCALAPPDATA%\Discord\Discord.exe`, como su acceso directo actual.
+- **Alcance**: la **segunda pantalla** entra en la fase 2 (la spec la dejaba fuera de alcance; Alonso la pidió).
+  También el fondo y el menú «estilo Windows 7». Alonso pide que Claude trabaje y pruebe solo, sin consultarle salvo
+  avisos UAC; permite agentes Fable y Opus.
+
+**Razón:** Alonso confirmó que antes de la sesión hover y clic sonaban bien por sus audífonos Bluetooth; las pruebas
+que fallaban corrían en procesos nuevos con el motor de audio detenido. Rainmeter documenta que quita las comillas
+de los extremos de un valor (docs de RunCommand; foro, jsmorley).
+
+**Rechazado:** silencio inicial en los `.wav` (latencia audible); alargar los sonidos (cambia la estética);
+seguir preguntando «¿lo oíste?» (lento y con conclusiones falsas).
+
 ## 2026-12-06: Decisiones de implementación (sesión 001)
 
 **Decisión:**

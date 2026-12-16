@@ -1,6 +1,8 @@
 # Punto de partida (máquina de Alonso, 2026-12-05)
 
 - Windows 11 Pro 25H2, build 26200.7171 · i5-12400 · 16 GB RAM · RTX 3060 · 1 monitor 1920×1080 @ 74 Hz (Samsung).
+  **Corrección (2026-12-06):** son dos monitores 1920×1080, Samsung C32R50x y CHL C22X3F; el principal en (0,0) y
+  el secundario a la izquierda, en (−1920, 84). **Corrección 2026-12-06:** son dos (Samsung C32R50x y CHL C22X3F, ambos 1920×1080; el secundario a la izquierda).
 - Modo oscuro (apps y sistema), transparencia desactivada, color de acento sin aplicar a la barra.
 - Instalado: **StartAllBack 3.9.29** (a desinstalar), **Wallpaper Engine**. No instalados: Windhawk, Rainmeter, Open-Shell.
 - `winget` v1.29 disponible. Sin scoop.
