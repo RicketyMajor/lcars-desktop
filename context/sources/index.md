@@ -40,6 +40,13 @@ tienen licencia (se usan como técnica, no se copian).
 | `auditoria-windhawk.md` | condicional | 1.7.3; deshabilitar `WindhawkUpdateTask` (manda id + lista de mods), compilar mods en local, UI cerrada. Hay residuos de Windhawk 1.6 con `taskbar-volume-control` activo. |
 | `auditoria-openshell.md` | condicional | 4.4.198 sin firmar; solo `ADDLOCAL=StartMenu`; apagar el chequeo semanal (`Update=0`). Skins solo en `Program Files`. Fase 2. |
 
+## Investigación de la sesión 002 (2026-12-06)
+
+| Archivo | Lo esencial |
+|---|---|
+| `investigacion-pantalla2-fondo.md` (Fable) | Rainmeter multimonitor (`WindowX=0@2`; si el monitor falta, la skin cae sobre el principal: hace falta guarda), 13 ideas de contenido con costo, fondo (negro es canónico; estrellas procedurales o imagen por monitor con `IDesktopWallpaper`). Opciones A/B/C. |
+| Skill externa `windhawk-theming` ([miketolhurst/windows-11-themes-and-wallpapers](https://github.com/miketolhurst/windows-11-themes-and-wallpapers), `skills/windhawk-theming/SKILL.md`) | No instalada (sin licencia, 0★). Solo referencia: selectores `Grid#NotificationCenterGrid` y `Grid#CalendarCenterGrid` del centro de notificaciones. |
+
 ## Cómo instala mods la UI de Windhawk (para `windhawk/install-mods.ps1`)
 
 Código de `ramensoftware/windhawk` en el tag v1.7.3, carpeta `src/vscode-windhawk/src/utils/`:
