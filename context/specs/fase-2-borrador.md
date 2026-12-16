@@ -5,13 +5,10 @@
 > `brainstorming` con Alonso y luego `writing-plans`.
 
 ## 0. Cerrar la fase 1 (primero, es corto)
-- [ ] Probar los 9 lanzadores (clic abre la app y suena `click`; hover suena y resalta) y `HoverPlay=` para silenciarlo.
-- [ ] Escuchar el esquema LCARS en eventos reales: notificación, error, USB conectado/desconectado, vaciar papelera.
+- [x] Probar los 9 lanzadores (clic abre la app y suena `click`; hover suena y resalta) y `HoverPlay=` para silenciarlo.
+- [x] Escuchar el esquema LCARS en eventos reales: notificación, error, USB conectado/desconectado, vaciar papelera.
 - [ ] Reiniciar el PC y comprobar el autoarranque: marco, fundido escalonado, sonido `boot`, barra LCARS.
-- [ ] **Decidir la métrica del presupuesto de memoria** (pendiente de Alonso): hoy 72,8 MB de *working set* contra
-      un objetivo de 60, con 16,5 MB privados. Opciones: objetivo en memoria privada (p. ej. ≤ 40 MB), subir el
-      objetivo de *working set* a ~80 MB, o recortar (el proceso `windhawk.exe -tray-only`, 15 MB, lo lanza el
-      servicio en cada inicio de sesión y no tiene ajuste para apagarlo).
+- [x] Métrica del presupuesto de memoria: **≤ 40 MB de memoria privada** (decidido el 2026-12-06; hoy 18,2 MB).
 - [ ] ¿Desinstalar Wallpaper Engine? (se quedó instalado; no corre).
 
 ## 1. Menú Inicio con Open-Shell (lo más pedido)

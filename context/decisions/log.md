@@ -1,5 +1,20 @@
 # Registro de decisiones (lo más nuevo arriba)
 
+## 2026-12-06: Presupuesto de memoria en memoria privada
+
+**Decisión:** el presupuesto de la capa (Rainmeter + Windhawk + Open-Shell y lo que venga) es **≤ 40 MB de memoria
+privada** (`PrivateMemorySize64`, lo que el Administrador de tareas llama «tamaño de confirmación») y < 1 % de CPU
+en 60 s de reposo. `tools/medir.ps1` informa las dos memorias y compara con el presupuesto. Alonso pidió que lo
+decidiera Claude.
+
+**Razón:** el *working set* de Rainmeter midió 39,7, 50,4, 85,7 y 85,8 MB sin cambios en las skins (cuenta páginas
+de DLL de Windows compartidas y crece con lo último que el proceso tocó, p. ej. la pila de audio); la privada se
+mantuvo en 13,8–14,5 MB. 40 MB deja margen para Open-Shell y la pantalla 2 y obliga a partir las skins grandes
+(una skin de 1920×1024 son ~8 MB).
+
+**Rechazado:** subir el tope de *working set* (seguiría midiendo ruido); recortar el proceso `windhawk.exe
+-tray-only` (lo relanza el servicio; ahorra ~2 MB privados).
+
 ## 2026-12-06: Sesión 002, arranque y cierre de la fase 1
 
 **Decisión:**

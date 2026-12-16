@@ -10,8 +10,6 @@
 
 ## Pendiente para Alonso
 - Reiniciar el PC para verificar el autoarranque (corta la sesión: hacerlo al final).
-- Decidir la métrica de memoria (hoy 79,3 MB de *working set*, 17,6 MB privados; el *working set* de Rainmeter
-  subió de 39,7 a 50,4 MB en un día sin cambios: deriva normal de páginas compartidas).
 - ¿Desinstalar Wallpaper Engine?
 - Aprobar el diseño de la fase 2 (opciones que salen de la investigación).
 
@@ -23,7 +21,8 @@
   - `make_sounds.py` escribe por reemplazo (los `.wav` del esquema quedan mapeados en memoria);
   - esquema de sonidos verificado: los 8 eventos resuelven y suenan por `PlaySound`.
 - **En curso:** 3 agentes de investigación (abajo).
-- **Falta:** reinicio, métrica de memoria, diseño y plan de la fase 2.
+- **Falta:** reinicio, diseño y plan de la fase 2.
+- **Decidido por Claude a pedido de Alonso:** presupuesto en memoria privada ≤ 40 MB (hoy 18,2 MB).
 - **Bloqueado:** nada.
 
 ## Plan y agentes (sesión 002)

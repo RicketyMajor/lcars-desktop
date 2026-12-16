@@ -20,7 +20,7 @@ animaciones por evento, ambiente sutil y sonidos LCARS, consumiendo muy poco (lo
 ## A qué apuntar
 1. Fidelidad LCARS TNG: paleta naranja/durazno/lila/azul sobre negro, codos con radio interior = mitad del
    exterior, Antonio en mayúsculas, textos en inglés in-universe.
-2. Consumo mínimo: presupuesto en la spec (CPU < 1 % en reposo; memoria: métrica en discusión, ver handoff).
+2. Consumo mínimo: presupuesto en la spec (CPU < 1 % en reposo; ≤ 40 MB de memoria privada para toda la capa).
 3. Todo lo que sea texto, versionado y reproducible (`install.ps1`, `tools/migrate.ps1`, `windhawk/install-mods.ps1`).
 
 ## Reglas y restricciones

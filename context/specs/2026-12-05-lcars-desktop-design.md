@@ -1,6 +1,6 @@
 # Spec: lcars-desktop (diseño)
 
-> Estado: **fase 1 implementada**; falta el reinicio y la métrica de memoria (ver abajo) · Dueño: Alonso · Actualizado: 2026-12-06
+> Estado: **fase 1 implementada**; falta verificar el autoarranque tras un reinicio · Dueño: Alonso · Actualizado: 2026-12-06
 > Decisiones y alternativas rechazadas: `../decisions/log.md`. Fuentes: `../sources/index.md`, `../sources/repos-referencia.md`.
 
 ## Qué y por qué
@@ -95,7 +95,9 @@ administrador.
 Rainmeter (lo registra su instalador; carga el layout `LCARS`), Windhawk (su tarea/servicio), Open-Shell (por defecto).
 
 ## Presupuesto de recursos (criterio medible)
-- Los tres programas juntos ≤ **60 MB** de *working set* y < **1 % de CPU** promedio en 60 s de reposo.
+- Los tres programas juntos ≤ **40 MB de memoria privada** y < **1 % de CPU** promedio en 60 s de reposo.
+  (Hasta el 2026-12-06 decía ≤ 60 MB de *working set*: se cambió porque el *working set* cuenta DLL de Windows
+  compartidas y deriva sola, 40–103 MB en un día sin cambios; ver `../decisions/log.md`.)
 - Medición: `tools/medir.ps1` (Get-Process + muestreo de CPU), antes (StartAllBack + Wallpaper Engine) y después.
 
 ## Migración y rollback
@@ -127,7 +129,7 @@ Rainmeter (lo registra su instalador; carga el layout `LCARS`), Windhawk (su tar
 - [x] Los 9 lanzadores abren su app y suenan al clic; el hover suena y se puede apagar en `Variables.inc`. Verificado el 2026-12-06 con `tools/test-launchers.ps1` (9/9), tras doblar las comillas de las rutas (Chrome y VS Code no abrían).
 - [x] La telemetría muestra CPU, RAM, disco, red, uso y VRAM de la GPU, y su temperatura. Verificado con captura.
 - [x] Esquema «LCARS» aplicado (16 valores en `HKCU\AppEvents`). Los 8 eventos resuelven y suenan con `PlaySound` (2026-12-06). Con salida Bluetooth y el motor de audio en reposo, el inicio del primer sonido puede perderse (ver handoff 002).
-- [~] Presupuesto: CPU **0,02 %** ✔. Memoria: **72,8 MB** de *working set* (✘ frente a 60) pero **16,5 MB privados**. Métrica a decidir por Alonso (ver handoff).
+- [x] Presupuesto: **18,2 MB privados** (≤ 40) y **0,02 % de CPU** (< 1), medido con `tools/medir.ps1` el 2026-12-06.
 - [x] Repo público con README de instalación y captura; los commits están en la cola (rama `lcars`, salen desde 2026-12-06).
 - [ ] (Fase 2) Menú Inicio Open-Shell con skin LCARS y botón propio; Player; notificaciones LCARS.
 
