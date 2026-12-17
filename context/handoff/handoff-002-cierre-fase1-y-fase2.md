@@ -28,7 +28,7 @@
 ## Plan y agentes (sesión 002)
 | Agente | Modelo | Escribe | Para qué |
 |---|---|---|---|
-| `a362fd9cae4a0dafa` | Fable | `../sources/investigacion-pantalla2-fondo.md` | Rainmeter multimonitor, contenido LCARS para la pantalla 2, fondo |
+| `a362fd9cae4a0dafa` | Fable | `../sources/investigacion-pantalla2-fondo.md` (hecho) y luego `../sources/investigacion-centro-y-pantalla2.md` | Rainmeter multimonitor, contenido de la pantalla 2 y fondo; después, con capturas reales: qué va en el **centro vacío** del principal y diseños de dos pantallas (incluida la idea de Alonso) |
 | `aa6e9950c60a442e2` | Opus | `../sources/investigacion-openshell-win7.md` | Skin `.skin7` estilo Windows 7, compilación, botón Inicio, «volver a Win7» |
 | `ae6d24559364cf3c8` | Opus | `../sources/auditoria-soundkeeper.md`, `../sources/sonidos-star-trek.md` | Despertador de audio Bluetooth (Sound Keeper) y diseño sonoro TNG |
 

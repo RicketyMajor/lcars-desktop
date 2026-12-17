@@ -44,6 +44,15 @@ Mod `windows-11-notification-center-styler` **1.8** ya auditado (sha256 de la DL
 - Independencia de resolución: hoy `ColW`, las barras y el gradiente de la barra (`Offset 0.0781`) asumen 1920 px.
 - Revisar los sonidos con más uso real (volumen del hover, duración del boot).
 
+## 5. Pedidos nuevos de Alonso (2026-12-06, sesión 002)
+- **Centro de la pantalla principal**: el negro se queda, pero el gran vacío del medio pide contenido (en los
+  escritorios LCARS de internet hay algo «Star Trek» al centro). Investigación con capturas reales en curso.
+- **Segunda pantalla** (antes fuera de alcance): siempre que se detecte un segundo monitor, que tenga su propia skin,
+  distinta («extender pantallas»: son diferentes). Idea de Alonso: lo funcional en una y la otra casi 100 % estética y
+  ambiental; evaluar de igual a igual con otras opciones.
+- **«Más bonita, ojalá volver a Windows 7»**: leído como menú Open-Shell de dos columnas (estilo Windows 7) con skin
+  LCARS; investigación en curso.
+
 ## Ideas sueltas (sin decidir)
 - Proponer el tema LCARS del Taskbar Styler a `ramensoftware/windows-11-taskbar-styling-guide` (revisar licencias).
 - Un GIF del arranque para el README.
