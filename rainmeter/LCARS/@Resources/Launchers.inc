@@ -1,4 +1,4 @@
-; The nine launcher buttons: label (shown in caps) and what runs on click.
+; The ten launcher buttons: label (shown in caps) and what runs on click.
 ; Paths use environment variables so the file works for any Windows user.
 ; Rainmeter strips quotes from both ends of a value, so a quoted path is written ""twice"" to keep one pair.
 [Variables]
@@ -20,3 +20,5 @@ L8Name=VS CODE
 L8Path=""%LOCALAPPDATA%\Programs\Microsoft VS Code\Code.exe""
 L9Name=NOTEPAD
 L9Path=notepad.exe
+L10Name=STEAM
+L10Path=""%ProgramFiles(x86)%\Steam\steam.exe""

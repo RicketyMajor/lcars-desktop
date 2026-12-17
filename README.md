@@ -15,7 +15,7 @@ tools and kept light: measured at rest, the whole layer (Rainmeter + Windhawk) u
 
 | Layer | Tool | Files |
 |---|---|---|
-| Desktop frame: elbows, header with stardate, 9 launchers, telemetry, ambient readouts | [Rainmeter](https://www.rainmeter.net/) | `rainmeter/LCARS/`, `rainmeter/Layouts/LCARS/` |
+| Desktop frame: elbows, header with stardate, 10 launchers, telemetry, ambient readouts | [Rainmeter](https://www.rainmeter.net/) | `rainmeter/LCARS/`, `rainmeter/Layouts/LCARS/` |
 | Taskbar: black bar, orange elbow block under Start, pill buttons, Antonio clock | [Windhawk](https://windhawk.net/) + *Windows 11 Taskbar Styler* | `windhawk/` |
 | Start menu with an LCARS skin (phase 2) | [Open-Shell](https://github.com/Open-Shell/Open-Shell-Menu) | `openshell/` |
 | Sound scheme, font, black wallpaper, left-aligned taskbar | Windows | `install.ps1` |
@@ -55,7 +55,7 @@ taskbar's elbow block are tuned for 1920 px wide (see `ColW` in `Variables.inc` 
 
 ## Customize
 
-- **Launchers:** edit `rainmeter/LCARS/@Resources/Launchers.inc` (label and command for each of the 9 buttons).
+- **Launchers:** edit `rainmeter/LCARS/@Resources/Launchers.inc` (label and command for each of the 10 buttons).
   A path in quotes needs them doubled (`""C:\Program Files\...""`): Rainmeter strips one pair. Check them all with
   `powershell -File tools\test-launchers.ps1` (it moves the mouse, clicks each button and closes what it opened).
 - **Hover chirps off:** set `HoverPlay=` (empty) in `rainmeter/LCARS/@Resources/Variables.inc`.
