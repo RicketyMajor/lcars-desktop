@@ -45,6 +45,7 @@ tienen licencia (se usan como técnica, no se copian).
 | Archivo | Lo esencial |
 |---|---|
 | `investigacion-pantalla2-fondo.md` (Fable) | Rainmeter multimonitor (`WindowX=0@2`; si el monitor falta, la skin cae sobre el principal: hace falta guarda), 13 ideas de contenido con costo, fondo (negro es canónico; estrellas procedurales o imagen por monitor con `IDesktopWallpaper`). Opciones A/B/C. |
+| `investigacion-openshell-win7.md` (Opus) | Estilo Win7 `.skin7` sirve para LCARS (fondo 6×3 con codo y banda, píldoras con alfa, Antonio por GDI). Compila aquí con `windres` + `gcc -shared -nostdlib -s -Wl,--entry=0`. Iterar sin admin con `OPTION_IMAGE`. Botón: el nativo estilizado (la ventana `Start` ya mide 150 px). «Más Win7» compatible: menú contextual clásico y Aero Peek; los flyouts de Win7 chocan con el styler. Corrige la auditoría: `fullalpha` sí va en `.skin7`; `EnableStartButton` no está forzado. |
 | Skill externa `windhawk-theming` ([miketolhurst/windows-11-themes-and-wallpapers](https://github.com/miketolhurst/windows-11-themes-and-wallpapers), `skills/windhawk-theming/SKILL.md`) | No instalada (sin licencia, 0★). Solo referencia: selectores `Grid#NotificationCenterGrid` y `Grid#CalendarCenterGrid` del centro de notificaciones. |
 
 ## Cómo instala mods la UI de Windhawk (para `windhawk/install-mods.ps1`)
