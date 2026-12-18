@@ -1,6 +1,6 @@
 # Investigación: pantalla secundaria y fondo de escritorio
 
-Fecha: 2026-12-06. Solo lectura: no se instaló ni cambió nada. Sirve para que la sesión proponga 2–3 opciones a Alonso.
+Fecha: 2026-12-06. Sigue en `investigacion-centro-y-pantalla2.md` (centro del principal, diseños para dos pantallas). Solo lectura: no se instaló ni cambió nada. Sirve para que la sesión proponga 2–3 opciones a Alonso.
 Marcas: **[doc]** citado de la documentación · **[código]** leído en el código de Rainmeter, tag `v4.5.28.3936` ·
 **[medido]** leído hoy en este PC · **[estimado]** cálculo mío, sin medir · **[memoria]** lo recuerdo, no lo abrí hoy.
 
