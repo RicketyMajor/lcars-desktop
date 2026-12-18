@@ -2,9 +2,11 @@
 #   sound  - Rainmeter's audio session went active (the hover/click sound really played),
 #   window - a new visible window appeared (the app opened, even behind others),
 #   front  - the process in the foreground afterwards.
-# Windows the test opened are closed again and minimized windows restored. Moves the mouse: run it on an idle desktop.
-# Usage: powershell -File tools\test-launchers.ps1 [-Only 1,8] [-Wait 4]
-param([int[]]$Only = 1..9, [int]$Wait = 4)
+# The column is raised above all windows for the test (!ZPos 2) and put back on the desktop after (!ZPos -2), so no
+# window gets minimized; windows the test opened are closed again. Moves the mouse: run it on an idle desktop.
+# Usage: powershell -File tools\test-launchers.ps1                (every button)
+#        powershell -Command "& tools\test-launchers.ps1 -Only 1,8 -Wait 8"   (-File cannot pass a list)
+param([int[]]$Only, [int]$Wait = 4)
 Add-Type -TypeDefinition @'
 using System; using System.Runtime.InteropServices; using System.Collections.Generic; using System.Text;
 [Guid("D666063F-1587-4E43-81F1-B948E807363F"), InterfaceType(ComInterfaceType.InterfaceIsIUnknown)]
@@ -52,13 +54,14 @@ $ini = Get-Content "$env:APPDATA\Rainmeter\Rainmeter.ini"
 $at = [array]::IndexOf($ini, '[LCARS\Launchers]')
 $wx = [int](($ini[$at..($at + 12)] -match '^WindowX=')[0] -replace '\D')
 $wy = [int](($ini[$at..($at + 12)] -match '^WindowY=')[0] -replace '\D')
-$names = (Get-Content "$PSScriptRoot\..\rainmeter\LCARS\@Resources\Launchers.inc") -match '^L\dName=' -replace '^L\dName='
+$names = (Get-Content "$PSScriptRoot\..\rainmeter\LCARS\@Resources\Launchers.inc") -match '^L\d+Name=' -replace '^L\d+Name='
+if (-not $Only) { $Only = 1..$names.Count }
 $rm = [uint32](Get-Process Rainmeter).Id
 function Sound { for ($i = 0; $i -lt 30; $i++) { if ([LT]::Playing($rm)) { return 'yes' }; Start-Sleep -Milliseconds 40 }; 'no' }
 
-$shell = New-Object -ComObject Shell.Application
+$rainmeter = "$env:ProgramFiles\Rainmeter\Rainmeter.exe"
 $opened = @()
-$shell.MinimizeAll(); Start-Sleep -Milliseconds 2500
+& $rainmeter !ZPos 2 'LCARS\Launchers'; Start-Sleep -Milliseconds 800
 foreach ($i in $Only) {
     $y = $wy + 44 * ($i - 1) + 20
     [void][LT]::SetCursorPos($wx + 400, $y); Start-Sleep -Milliseconds 300    # start off the column so hover fires
@@ -72,8 +75,8 @@ foreach ($i in $Only) {
     $front = (Get-Process -Id ([LT]::FgPid()) -ErrorAction SilentlyContinue).Name
     $owners = $new | ForEach-Object { $p = 0; [void][LT]::GetWindowThreadProcessId($_, [ref]$p); (Get-Process -Id $p).Name } | Sort-Object -Unique
     '{0}. {1,-9} sound(hover/click)={2}/{3}  window={4,-3} [{5}]  front={6}' -f $i, $names[$i - 1], $hover, $click, ($(if ($new) { 'yes' } else { 'no' })), ($owners -join ' '), $front
-    $shell.MinimizeAll(); Start-Sleep -Milliseconds 1200
+    Start-Sleep -Milliseconds 500
 }
 foreach ($h in $opened) { [void][LT]::PostMessage($h, 0x10, [IntPtr]::Zero, [IntPtr]::Zero) }   # WM_CLOSE
 [void][LT]::SetCursorPos(960, 540)
-Start-Sleep -Seconds 1; $shell.UndoMinimizeALL()
+& $rainmeter !ZPos -2 'LCARS\Launchers'
