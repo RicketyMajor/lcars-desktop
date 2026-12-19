@@ -1,5 +1,7 @@
 # Spec (borrador): fase 2 y pendientes
 
+> **Reemplazado** el 2026-12-06 por `2026-12-06-fase2-design.md` (diseño aprobado). Se conserva como historia.
+
 > Estado: **borrador**, sin brainstorming todavía · Dueño: Alonso · Actualizado: 2026-12-06
 > Base: `2026-12-05-lcars-desktop-design.md` (fase 1 implementada). Antes de planificar esto, pasar por
 > `brainstorming` con Alonso y luego `writing-plans`.

@@ -1,0 +1,108 @@
+# Spec: fase 2 de lcars-desktop (diseño)
+
+> Estado: **aprobado** por Alonso el 2026-12-06 (brainstorming, sesión 002) · Dueño: Alonso
+> Reemplaza a `fase-2-borrador.md` (queda como historia). Base: `2026-12-05-lcars-desktop-design.md` (fase 1).
+> Investigación: `../sources/investigacion-{pantalla2-fondo,centro-y-pantalla2,openshell-win7}.md`,
+> `../sources/auditoria-soundkeeper.md`, `../sources/sonidos-star-trek.md`. Decisiones: `../decisions/log.md`.
+
+## Qué y por qué
+
+Completar la capa LCARS con lo que pidió Alonso al ver la fase 1: un menú Inicio «más Windows 7» con piel LCARS,
+algo en el **centro vacío** de la pantalla principal, una **segunda pantalla** con diseño propio y sonidos que no
+se pierdan por Bluetooth. Se mantienen las reglas de la fase 1: consumo mínimo, todo versionado y publicable, nada
+de Paramount.
+
+## Reglas transversales (valen para cada sub-proyecto)
+
+- **Presupuesto**: toda la capa (Rainmeter, Windhawk, Open-Shell, Sound Keeper) ≤ **40 MB de memoria privada** y
+  < **1 % de CPU** en 60 s de reposo, medido con `tools/medir.ps1` al cerrar cada sub-proyecto.
+- **Publicable**: nada de emblemas, naves, cortes, audio ni fuentes de Paramount. Textos propios en inglés de la nave.
+- **Terceros**: cada pieza nueva se audita con `~/.claude/recetas/auditar-terceros.md` y se fija a una versión con
+  sha256. Ya auditados: Open-Shell 4.4.198, `windows-11-notification-center-styler` 1.8, Sound Keeper 1.3.6.
+- **Prueba automática**: cada sub-proyecto deja un chequeo ejecutable (como `tools/test-launchers.ps1`) y se
+  cierra con `verify-and-stop` contra sus criterios.
+- **Animación**: lo que cambia va a pasos (≥ 1 s); nada fluido. Las skins grandes se parten (≈ ancho × alto × 4 B).
+- **Alonso** interviene solo en los UAC (Open-Shell, la skin en `Program Files`, mods de Windhawk) y en lo estético.
+
+## Sub-proyectos, en orden
+
+Cada uno tiene su plan propio (`writing-plans`) y su verificación. El orden lo eligió Alonso («menú primero»).
+
+### 1. Audio
+- **Sound Keeper 1.3.6** portable en `%USERPROFILE%\.cache\finalistas\soundkeeper\`, con el comando de la
+  auditoría (dos sha256 y firma), sin UAC. Autoarranque: acceso directo en la carpeta Inicio con `sleepy`. Modo
+  `Primary`. Escalera de modos hasta que el primer sonido tras ≥ 2 min de silencio se oiga en los dos JBL:
+  `Fluctuate` (por defecto) → `sine -f 5 -a 1` → `pink -a 0.1`. Se suma a la lista de `medir.ps1`.
+- **Vista previa de sonidos v3**: `tools/make_sounds.py --preview <carpeta>` genera la versión con las cinco
+  propuestas de `sonidos-star-trek.md` (cola sin clic final, timbre «par» 11/12, tono fijo y quintas, `working`)
+  en una carpeta fuera de lo que usa Rainmeter. Los sonidos actuales no cambian hasta que Alonso elija.
+- **Criterios**: Sound Keeper corre al iniciar sesión, verificado por hash y firma; el primer sonido tras silencio se
+  oye (lo confirma Alonso una vez por dispositivo); la vista previa existe y `--selftest` pasa; presupuesto ok.
+
+### 2. Menú Inicio estilo Windows 7
+- **Open-Shell 4.4.198** (`ADDLOCAL=StartMenu`, `winget pin`, `Update=0` en HKLM, `CustomTaskbar=0`).
+- **Skin `LCARS.skin7`** (`openshell/skin/`): estilo Win7 de dos columnas, banda neon-carrot de **150 px** con codo
+  arriba a la izquierda (alineada con el bloque de la barra y la columna del marco), barra superior, opacidad
+  `solid` sobre negro, píldoras con alfa (un color por columna), Antonio (SemiBold), etiquetas LCARS en la columna 2
+  (`MenuItems7`). Se compila **una vez** con `windres` + `gcc -shared -nostdlib -s -Wl,--entry=0` y lee imágenes y
+  colores del repo con `OPTION_IMAGE`/`OPTION_COLOR`. Arte generado por script (original).
+- **Ajustes** en `openshell/settings.xml` **completo** (`-xml` resetea lo que falte): `MenuStyle=Win7`, skin LCARS,
+  `WinKey`/`MouseClick=ClassicMenu`, `ShiftWin`/`ShiftClick=WindowsMenu`, `EnableStartButton=0`, `MenuShadow=0`,
+  sonidos de la suite en `SoundMain`/`SoundCommand`.
+- **Botón Inicio**: el nativo estilizado por Windhawk, sin logo y con el rótulo **«01 ACCESS»** en Antonio (regla
+  nueva en `windhawk/taskbar-styler.json`; selector XAML a confirmar).
+- **Más Windows 7**: menú contextual clásico (clave `HKCU\Software\Classes\CLSID\{86ca1aa0-34aa-4e8b-a509-50c905bae2a2}\InprocServer32`
+  vacía, en `install.ps1`, reversible) y **Aero Peek** (mod `taskbar-show-desktop-button-aero-peek`, a auditar y
+  fijar, en `install-mods.ps1`).
+- **Criterios**: la tecla Win y el clic en todo el bloque naranja abren el menú LCARS; Shift+Win abre el nativo; la
+  búsqueda encuentra apps y archivos; se ve Antonio; el rótulo reemplaza al logo; clic derecho clásico en el
+  escritorio; Aero Peek funciona; convive con el Taskbar Styler (hover incluido o desviación anotada); presupuesto ok.
+
+### 3. Centro de la pantalla principal
+- **`Bay`** (estática, `Update=-1`): un codo interior abre una bahía con título propio («MAIN COMPUTER · ACCESS
+  4471») y bloques numerados.
+- **`Core`** (cada 1 s): esquema original del propio PC dentro de la bahía: bloques CPU, GPU (uso, VRAM, °C),
+  memoria, discos y red, unidos por líneas a un nodo central. **Absorbe la telemetría**: las medidas de `Telemetry`
+  (incluido `nvidia-smi` cada 10 s) pasan a `Core` y `Telemetry` se retira. El panel derecho queda para `Ambient`
+  y el futuro Player.
+- **Criterios**: el centro deja de estar vacío; los valores coinciden con los de hoy (CPU, RAM, disco, red, GPU);
+  no hay medidas duplicadas; skins partidas; presupuesto ok.
+
+### 4. Pantalla 2 ambiental
+- Grupo **`LCARS\Aux`** posicionado con `@2` en el layout: marco **espejado** (columna a la derecha, pegada a la
+  principal), **cronómetro orbital** (órbitas que marcan hora, minuto y día; cada 60 s), **Okudagrama** generado
+  (cifras, barras, curva; cada pocos segundos) y **barrido de sensores** (anillo de segmentos, a pasos de 1–5 s).
+  Sin datos que vigilar.
+- **Guarda** en `Header` (ya actualiza cada 1 s): `SysInfo` `NUM_MONITORS` cada 5 s; con > 1 activa el grupo, con
+  1 lo desactiva (`!ActivateConfig` / `!DeactivateConfig`: desactivado no gasta).
+- **Fondo**: `tools/make_starfield.py` (solo stdlib, semilla fija) genera un PNG de estrellas tenues; `install.ps1`
+  lo pone **solo** en la pantalla 2 con `IDesktopWallpaper`; la principal queda negra. Si falla, queda el negro.
+- **Criterios**: con dos monitores, la pantalla 2 muestra el grupo y las estrellas; con uno, el grupo no está
+  cargado y nada cae sobre la principal; presupuesto ok.
+
+### 5. Notificaciones LCARS
+- Mod `windows-11-notification-center-styler` **1.8** (sha256 en `../sources/auditoria-windhawk.md`) en
+  `install-mods.ps1`, con un JSON de tema propio (colores y Antonio; sin `theme` incluido, que manda estadísticas).
+- **Criterios**: el centro de notificaciones y el calendario se ven LCARS; presupuesto ok.
+
+### 6. Player (cuando salga Rainmeter 5.0 estable)
+- Hoy 5.0 está en RC2 (2026-11-16). Al salir: auditar, subir de versión a mano (la autoactualización está apagada),
+  y usar `NowPlaying` con la sesión de medios de Windows en el panel derecho: título y artista en Antonio,
+  reproducir/pausa/siguiente con sonido, sin costo en reposo.
+
+## Alcance
+
+- **Entra** (cambio respecto de la fase 1): **varios monitores**, en la forma de la pantalla 2 ambiental.
+- **Sigue fuera**: reemplazar `explorer.exe`; estilizar el Explorador de archivos; cursores e íconos; voz.
+- **Para el futuro**: Alt+Tab estilo Windows 7 (`win-7-8-alt-tab-recreation`, corre en su propio proceso: auditar y
+  medir antes); el resto del pulido del borrador (barrido de arranque, independencia de resolución).
+
+## Riesgos
+
+1. El clic en Inicio depende de que Explorer mantenga la ventana oculta `Start` en 150 px (hoy calza). Salidas: el
+   botón propio de Open-Shell o bloquear `StartMenuExperienceHost`.
+2. Open-Shell (IAT y *hooks* de mensajes) y Windhawk (*hooks* inline) en el mismo `explorer.exe`, sin probar juntos.
+3. La tecla Win depende de un ordinal no documentado de `user32`; frágil ante actualizaciones de Windows.
+4. Si Windows renumera los monitores, `@2` apunta al otro; si el principal cambia, todo se invierte.
+5. Sound Keeper mantiene el enlace Bluetooth despierto: algo más de batería en los JBL.
+6. Antonio dentro de `explorer.exe` (instalada por usuario) sin probar; salida: instalarla para todo el equipo.

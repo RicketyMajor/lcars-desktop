@@ -1,5 +1,28 @@
 # Registro de decisiones (lo más nuevo arriba)
 
+## 2026-12-06: Diseño de la fase 2 (brainstorming, sesión 002)
+
+**Decisión** (spec `../specs/2026-12-06-fase2-design.md`):
+- **Dos pantallas**: la principal funcional; la 2 ambiental (marco espejado, cronómetro orbital, Okudagrama,
+  barrido a pasos), activada solo si hay segundo monitor; **estrellas procedurales de fondo solo en la 2**, negro en
+  la principal. Idea de Alonso.
+- **Centro de la principal**: bahía con codo interior + **esquema del propio PC** con líneas a los valores; absorbe
+  `Telemetry` (el panel derecho queda para el Player y el ambiente).
+- **Menú Inicio**: Open-Shell estilo **Windows 7** (dos columnas), banda de 150 px; botón nativo con rótulo «01 ACCESS»;
+  menú contextual clásico y Aero Peek. Alt+Tab Win7, para el futuro.
+- **Audio**: instalar **Sound Keeper** 1.3.6 y probar modos; **vista previa** de sonidos v3 (TNG) sin tocar los actuales.
+- **Orden**: audio → menú → centro → pantalla 2 → notificaciones → Player (espera Rainmeter 5.0 estable; hoy RC2).
+- **Alcance**: varios monitores entra; Explorador de archivos, cursores, íconos y voz siguen fuera.
+
+**Razón:** 15 capturas de escritorios LCARS: ninguna deja el centro vacío y 9 lo llenan con material de Paramount;
+lo que quita el vacío sin copiar es el marco anidado, y lo mejor es dibujo + datos reales. El esquema del PC da el
+efecto del corte de la nave siendo original. Estilo Win7 de Open-Shell admite codo, píldoras y Antonio.
+
+**Rechazado:** pantalla 2 espejo de la principal (duplica sin aprovechar); pantalla 2 con datos (Alonso la quiere
+ambiental); mover la telemetría a la 2 (agranda el vacío); cronómetro orbital u Okudagrama en el centro (ambiente
+en la pantalla de trabajo); menú clásico de una columna; banda angosta; botón animado de Open-Shell; flyouts de
+Win7 y barra de Win10 (chocan con el styler); emblemas o naves (Paramount).
+
 ## 2026-12-06: Presupuesto de memoria en memoria privada
 
 **Decisión:** el presupuesto de la capa (Rainmeter + Windhawk + Open-Shell y lo que venga) es **≤ 40 MB de memoria

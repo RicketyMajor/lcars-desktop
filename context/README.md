@@ -17,7 +17,8 @@ Memoria externalizada del proyecto. Léela primero.
 | `sources/repositorios-ideas.txt` | Los cuatro enlaces originales de Alonso |
 | `specs/2026-12-05-lcars-desktop-design.md` | Spec aprobada + estado de criterios de aceptación y desviaciones |
 | `specs/2026-12-05-lcars-desktop-plan-fase1.md` | Plan de la fase 1 con tabla de estado de ejecución |
-| `specs/fase-2-borrador.md` | Lo que viene: cierre de fase 1, Open-Shell, Player, notificaciones, pulido, ideas |
+| `specs/2026-12-06-fase2-design.md` | **Spec aprobada de la fase 2**: 6 sub-proyectos en orden (audio, menú Win7, centro, pantalla 2, notificaciones, Player) |
+| `specs/fase-2-borrador.md` | Borrador anterior (reemplazado; historia) |
 | `decisions/log.md` | Decisiones y porqués, lo más nuevo arriba |
 | `historial.md` | Cabeceras viejas de este README (grep, no leer entero) |
 | `handoff/` | Un handoff por sesión, numerado; el último es el punto de retome |
@@ -30,7 +31,8 @@ Memoria externalizada del proyecto. Léela primero.
 ## Sesión 002 (2026-12-06): en curso
 - Lanzadores arreglados y verificados 9/9 con `tools/test-launchers.ps1`; esquema de sonidos verificado.
 - Diagnóstico de sonido: con Bluetooth y el motor de audio en reposo se pierde el inicio; el silencio inicial se probó y se revirtió.
-- Fase 2 ampliada: segunda pantalla, fondo y menú estilo Windows 7. Tres agentes investigan (ver handoff 002).
+- Fase 2 diseñada y aprobada (`specs/2026-12-06-fase2-design.md`): sigue el plan del sub-proyecto 1 (audio).
+- Steam agregado como lanzador 10; presupuesto en memoria privada ≤ 40 MB (hoy 18,2).
 
 ## Sesión 001 (2026-12-05 → 06): cerrada
 - Brainstorming → spec → plan → **fase 1 implementada y verificada con captura** (marco LCARS, barra LCARS,

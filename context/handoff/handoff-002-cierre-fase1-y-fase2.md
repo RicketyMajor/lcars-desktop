@@ -6,12 +6,11 @@
 ## Abrir primero (próxima sesión)
 1. Leer «Estado» y «Pendiente para Alonso» de este archivo.
 2. Si los agentes de investigación terminaron, sus resultados están en `../sources/` (ver «Plan y agentes»).
-3. Seguir el brainstorming de la fase 2 con Alonso (pantalla 2, fondo, menú estilo Windows 7) → spec → `writing-plans`.
+3. Fase 2 aprobada: `../specs/2026-12-06-fase2-design.md`. Seguir con el plan del sub-proyecto en curso.
 
 ## Pendiente para Alonso
 - Reiniciar el PC para verificar el autoarranque (corta la sesión: hacerlo al final).
-- ¿Desinstalar Wallpaper Engine?
-- Aprobar el diseño de la fase 2 (opciones que salen de la investigación).
+- Escuchar la vista previa de sonidos v3 cuando esté y elegir; confirmar que el primer sonido tras silencio se oye.
 
 ## Estado
 - **Hecho:**
