@@ -18,7 +18,11 @@
   - lanzadores arreglados (comillas dobladas y Discord por su lanzador actual) y verificados los 9 con
     `tools/test-launchers.ps1`, que mueve el mouse, hace clic y comprueba la ventana y la sesión de audio;
   - `make_sounds.py` escribe por reemplazo (los `.wav` del esquema quedan mapeados en memoria);
-  - esquema de sonidos verificado: los 8 eventos resuelven y suenan por `PlaySound`.
+  - esquema de sonidos verificado: los 8 eventos resuelven y suenan por `PlaySound`;
+  - Steam agregado como lanzador 10 (la columna inferior baja a y=704); `test-launchers.ps1` 10/10 sin minimizar ventanas;
+  - Wallpaper Engine desinstalado por Alonso (winget ya no lo lista);
+  - presupuesto en memoria privada ≤ 40 MB (decidido por Claude a pedido de Alonso; hoy 18,2 MB);
+  - fase 2 investigada (5 informes en `../sources/`), diseñada en brainstorming y aprobada (`../specs/2026-12-06-fase2-design.md`).
 - **En curso:** 3 agentes de investigación (abajo).
 - **Falta:** reinicio, diseño y plan de la fase 2.
 - **Decidido por Claude a pedido de Alonso:** presupuesto en memoria privada ≤ 40 MB (hoy 18,2 MB).
