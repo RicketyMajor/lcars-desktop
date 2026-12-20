@@ -1,5 +1,19 @@
 # Registro de decisiones (lo más nuevo arriba)
 
+## 2026-12-06: Sound Keeper instalado (sub-proyecto 1 de la fase 2)
+
+**Decisión:** Sound Keeper **1.3.6** portable en `%USERPROFILE%\.cache\finalistas\soundkeeper\`, instalado con
+`tools/install-soundkeeper.ps1` (sha256 del `.7z` y del exe, firma de Evgenij Vrublevskij), autoarranque por acceso
+directo en la carpeta Inicio con **`sleepy`** y el modo por defecto (**Fluctuate**, salida `Primary`). Cuenta en el
+presupuesto (`medir.ps1`). Se usa `tar.exe` de Windows (el de Git no lee 7z con rutas `C:`).
+
+**Razón:** con el motor de audio en reposo, el Bluetooth se come el inicio del primer sonido corto. En frío y con
+Sound Keeper, el JBL Go 3 reprodujo `hover` (22 ms) y `click` (55 ms): Alonso los oyó. Cuesta 2,7 MB privados y
+0 % de CPU. Ninguno de los JBL tiene la ecualización de sonoridad encendida (condición 6 de la auditoría).
+
+**Rechazado:** `winget install SoundKeeper` (es otro proyecto, `Deimz.SoundKeeper`); modos `sine`/`pink` mientras
+el por defecto alcance; silencio inicial en los `.wav` (ya rechazado). Pendiente: probar con los audífonos Tune 770NC.
+
 ## 2026-12-06: Diseño de la fase 2 (brainstorming, sesión 002)
 
 **Decisión** (spec `../specs/2026-12-06-fase2-design.md`):

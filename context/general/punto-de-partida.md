@@ -35,3 +35,13 @@ Respaldo: `reg export HKCU\Software\StartIsBack` antes de desinstalar (pendiente
   Antonio instalada por usuario. Wallpaper Engine sigue instalado (no corre).
 - Respaldos en `backup/`: `startallback.reg`, `sounds-before.reg`, `wallpaper-before.txt`, `rainmeter-before.ini`,
   más los logs `migrate.log` e `install-mods*.log`.
+
+## Estado tras la sesión 002 (2026-12-06)
+
+- **Dos monitores** (ver la corrección arriba). La pantalla 2 aún sin skins (diseño aprobado en la fase 2).
+- **10 lanzadores** (Steam agregado); la skin `Column` en y=704.
+- **Sound Keeper 1.3.6** en `%USERPROFILE%\.cache\finalistas\soundkeeper\`, con acceso directo «Sound Keeper» en la
+  carpeta Inicio del usuario (`sleepy`).
+- **Wallpaper Engine desinstalado** por Alonso.
+- Salidas de audio: JBL Go 3 (parlante) y JBL Tune 770NC (audífonos), ambos Bluetooth (adaptador Barrot 5.4).
+- Strawberry Perl trae `windres` 2.40 y `gcc` 13.1 (para compilar la skin de Open-Shell).

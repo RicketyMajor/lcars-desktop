@@ -1,7 +1,9 @@
 # Plan: fase 2, sub-proyecto 1 (audio)
 
 > **Para quien ejecute:** tareas en orden, con casillas `- [ ]`. Spec: `2026-12-06-fase2-design.md` (sección 1).
-> Auditoría: `../sources/auditoria-soundkeeper.md`. Propuestas de sonido: `../sources/sonidos-star-trek.md` (sección 4).
+> Auditoría: `../sources/auditoria-soundkeeper.md`.
+> **Avance (2026-12-06):** Tareas 1 y 3 hechas; Tarea 2: ecualización revisada (apagada) y **JBL Go 3 ok con el modo
+> por defecto** (`sleepy`, Fluctuate), falta repetir los pasos 2–5 con los audífonos Tune 770NC; Tarea 4: README hecho. Propuestas de sonido: `../sources/sonidos-star-trek.md` (sección 4).
 
 **Meta:** que el primer sonido corto tras un rato de silencio se oiga por Bluetooth (Sound Keeper) y dejar una vista
 previa de sonidos v3 para que Alonso elija, sin tocar los actuales.
@@ -31,7 +33,7 @@ previa de sonidos v3 para que Alonso elija, sin tocar los actuales.
 **Interfaces:** produce `install-soundkeeper.ps1 [-Mode <args>] | -Check | -Remove`; `-Check` sale con 0 si todo
 está bien y 1 si no.
 
-- [ ] **Paso 1: escribir el script**
+- [x] **Paso 1: escribir el script**
 
 ```powershell
 # Sound Keeper 1.3.6 (audit: context/sources/auditoria-soundkeeper.md) keeps the default audio output awake, so
@@ -89,28 +91,28 @@ Start-Sleep 2
 "installed, mode: $Mode"
 ```
 
-- [ ] **Paso 2: comprobar que `-Check` falla antes de instalar**
+- [x] **Paso 2: comprobar que `-Check` falla antes de instalar**
 
 Correr: `powershell -NoProfile -ExecutionPolicy Bypass -File tools/install-soundkeeper.ps1 -Check; echo $?`
 Esperado: `exe hash+signature: False` … y código de salida 1.
 
-- [ ] **Paso 3: instalar y verificar**
+- [x] **Paso 3: instalar y verificar**
 
 Correr: `powershell -NoProfile -ExecutionPolicy Bypass -File tools/install-soundkeeper.ps1` y luego `-Check`.
 Esperado: `installed, mode: sleepy`; luego las cuatro líneas en `True` (audiodg incluido) y salida 0.
 
-- [ ] **Paso 4: leer el `ReadMe.txt` instalado y confirmar la sintaxis de modos**
+- [x] **Paso 4: leer el `ReadMe.txt` instalado y confirmar la sintaxis de modos**
 
 Correr: `Select-String -Path "$env:USERPROFILE\.cache\finalistas\soundkeeper\ReadMe.txt" -Pattern 'sine|pink|sleepy|fluctuate' -Context 0,2`
 Esperado: confirmar cómo se escriben `sine` con frecuencia y amplitud, `pink` con amplitud y si `sleepy` se combina
 con ellos. Anotar la forma exacta en la Tarea 2 antes de usarla.
 
-- [ ] **Paso 5: sumar Sound Keeper al presupuesto y medir**
+- [x] **Paso 5: sumar Sound Keeper al presupuesto y medir**
 
 En `tools/medir.ps1`, agregar `'SoundKeeper64'` al principio de la lista `$names`. Correr `tools/medir.ps1 -Seconds 60`.
 Esperado: aparece `SoundKeeper64` (≈ 1–2 MB privados) y la línea `LAYER` sigue ≤ 40 MB privados y < 1 % de CPU.
 
-- [ ] **Paso 6: commit**
+- [x] **Paso 6: commit**
 
 ```bash
 git add tools/install-soundkeeper.ps1 tools/medir.ps1
@@ -121,7 +123,7 @@ git commit -m "feat: add a pinned sound keeper install to keep bluetooth audio a
 
 **Archivos:** ninguno nuevo; el modo elegido queda en el acceso directo (lo escribe la Tarea 1).
 
-- [ ] **Paso 1: ecualización de sonoridad.** Leer en el registro si la salida predeterminada la tiene encendida:
+- [x] **Paso 1: ecualización de sonoridad.** Leer en el registro si la salida predeterminada la tiene encendida:
   `Get-ChildItem 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\MMDevices\Audio\Render' | ForEach-Object { $f = Get-ItemProperty "$($_.PSPath)\FxProperties" -ErrorAction SilentlyContinue; $n = (Get-ItemProperty "$($_.PSPath)\Properties" -ErrorAction SilentlyContinue).'{a45c254e-df1c-4efd-8020-67d146a850e0},14'; if ($n -match 'JBL') { "$n LE=" + $f.'{fc52a749-4be9-4510-896e-966ba6525980},3' } }`.
   Si alguna sale encendida (valor distinto de vacío o 0), pedir a Alonso que la apague en `mmsys.cpl` → dispositivo
   → Mejoras (requiere su clic; condición 6 de la auditoría).
@@ -145,7 +147,7 @@ git commit -m "feat: add a pinned sound keeper install to keep bluetooth audio a
 **Interfaces:** produce `note(f, ms, f1=None, timbre="pair", attack_ms=5, tau_s=0.06)`, `mix(*events)` con eventos
 `(start_ms, samples)`, `PREVIEW: dict[str, callable]`, y `python tools/make_sounds.py --preview DIR`.
 
-- [ ] **Paso 1: escribir la prueba que falla.** En `selftest()`, después del bucle actual, agregar:
+- [x] **Paso 1: escribir la prueba que falla.** En `selftest()`, después del bucle actual, agregar:
 
 ```python
     for name, make in PREVIEW.items():
@@ -158,9 +160,9 @@ git commit -m "feat: add a pinned sound keeper install to keep bluetooth audio a
     assert set(SOUNDS) <= set(PREVIEW), "every current sound needs a v3 version"
 ```
 
-- [ ] **Paso 2: correr y ver que falla.** `python tools/make_sounds.py --selftest` → `NameError: name 'PREVIEW' is not defined`.
+- [x] **Paso 2: correr y ver que falla.** `python tools/make_sounds.py --selftest` → `NameError: name 'PREVIEW' is not defined`.
 
-- [ ] **Paso 3: implementar** (después de `SOUNDS` y antes de `LEVEL`):
+- [x] **Paso 3: implementar** (después de `SOUNDS` y antes de `LEVEL`):
 
 ```python
 # v3 preview (context/sources/sonidos-star-trek.md, section 4): fixed pitch, LCARS "pair" timbre (a partial at
@@ -218,7 +220,7 @@ PREVIEW = {
 
 Agregar `import random` y `import shutil` arriba, y `"working": 0.3` al diccionario `LEVEL`.
 
-- [ ] **Paso 4: la opción `--preview`.** En el bloque `__main__`, antes del `else`:
+- [x] **Paso 4: la opción `--preview`.** En el bloque `__main__`, antes del `else`:
 
 ```python
     elif "--preview" in sys.argv:
@@ -233,11 +235,11 @@ Agregar `import random` y `import shutil` arriba, y `"working": 0.3` al dicciona
 
 Y en el docstring del módulo: `python tools/make_sounds.py --preview preview/sounds-v3  # v3 next to v2, for listening`.
 
-- [ ] **Paso 5: correr la prueba y generar.** `python tools/make_sounds.py --selftest` → `selftest ok`. Luego
+- [x] **Paso 5: correr la prueba y generar.** `python tools/make_sounds.py --selftest` → `selftest ok`. Luego
   `python tools/make_sounds.py --preview preview/sounds-v3` → 10 `-v3.wav` y 9 `-v2.wav`. `git status` no debe
   mostrar cambios en `rainmeter/LCARS/@Resources/Sounds/`.
 
-- [ ] **Paso 6: commit.** Agregar `preview/` a `.gitignore`.
+- [x] **Paso 6: commit.** Agregar `preview/` a `.gitignore`.
 
 ```bash
 git add tools/make_sounds.py .gitignore
@@ -249,7 +251,7 @@ git commit -m "feat: add a v3 sound preview next to the current set"
 **Archivos:** modificar `README.md` (sección Install), `context/specs/2026-12-06-fase2-design.md` (estado del
 sub-proyecto 1), `context/decisions/log.md` (modo elegido), `context/handoff/handoff-002-cierre-fase1-y-fase2.md`.
 
-- [ ] **Paso 1: README.** Después del paso 5 de Install, agregar:
+- [x] **Paso 1: README.** Después del paso 5 de Install, agregar:
 
 ```markdown
 6. Optional, for Bluetooth headphones or speakers that swallow the start of short sounds after a silence:

@@ -21,3 +21,15 @@
 - **Working set vs memoria privada**: el *working set* incluye páginas de DLL compartidas con otros procesos; la
   privada es la que el proceso usa solo para sí.
 - **commit-queue**: ver arriba; la rama de este proyecto es `lcars` y el remoto local se llama `queue`.
+- **audiodg**: el proceso del motor de audio de Windows; arranca con el primer sonido y se detiene en reposo.
+- **A2DP**: el perfil Bluetooth de audio estéreo; al despertar el enlace se pierden los primeros cientos de ms.
+- **Sound Keeper**: programa portable que mantiene despierta la salida de audio con un flujo inaudible (modos
+  Fluctuate, Sine, ruido; `sleepy` lo duerme con la sesión bloqueada o la pantalla apagada).
+- **`@N` (Rainmeter)**: sufijo de `WindowX`/`WindowY` que posiciona una skin en el monitor N (`0@2`); si ese
+  monitor falta, la skin cae sobre el principal.
+- **Guarda de monitor**: medida `SysInfo` `NUM_MONITORS` que activa o desactiva el grupo de skins de la pantalla 2.
+- **Bahía (bay)**: zona del centro enmarcada por un codo interior, con título; quita el vacío sin dibujos ajenos.
+- **Okudagrama**: panel seudocientífico de la serie (cifras, barras, curvas) sin datos reales.
+- **Cronómetro orbital**: reloj en forma de sistema estelar (cada órbita marca hora, minuto o día).
+- **`.skin7`**: skin de Open-Shell para el estilo Windows 7 (dos columnas); DLL de recursos compilado con `windres` + `gcc`.
+- **`!ZPos`**: bang de Rainmeter que cambia la posición Z de una skin (2 = siempre encima; −2 = en el escritorio); se guarda.

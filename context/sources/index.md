@@ -22,6 +22,8 @@
 ## Otras
 
 - Fuente LCARS libre: **Antonio** (Google Fonts, OFL). La canónica (Swiss 911 Ultra Compressed) es comercial.
+- Rainmeter 5.0 (para el Player de la fase 2): [releases](https://github.com/rainmeter/rainmeter/releases);
+  el 2026-12-06 iba en **RC2** (2026-11-16), con 4.5.28 como estable. Al salir la estable: auditar y subir a mano.
 - `RicketyMajor/commit-queue` (local: `Documents/dev/commit-queue/README.md`): publicación por goteo de commits
   del 2026-12-06 al 2027-01-16. Cómo agregar un destino: sección «Agregar un destino» del README.
 

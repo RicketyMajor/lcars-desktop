@@ -52,6 +52,10 @@ taskbar's elbow block are tuned for 1920 px wide (see `ColW` in `Variables.inc` 
    `Documents\Rainmeter\Skins\LCARS` to this repo, loads the *LCARS* Rainmeter layout, aligns the taskbar left and
    sets a solid black wallpaper. Your previous sound scheme, wallpaper and Rainmeter settings are saved in `backup\` first.
 5. Restart Explorer (or sign out and in) so the taskbar mods load cleanly.
+6. Optional, for Bluetooth headphones or speakers that swallow the start of short sounds after a silence:
+   `powershell -ExecutionPolicy Bypass -File tools\install-soundkeeper.ps1` installs
+   [Sound Keeper](https://github.com/vrubleg/soundkeeper) 1.3.6 (sha256 and signature checked, no admin) and starts
+   it with each sign-in. `-Check` verifies it, `-Remove` uninstalls it.
 
 ## Customize
 
@@ -60,7 +64,8 @@ taskbar's elbow block are tuned for 1920 px wide (see `ColW` in `Variables.inc` 
   `powershell -File tools\test-launchers.ps1` (it moves the mouse, clicks each button and closes what it opened).
 - **Hover chirps off:** set `HoverPlay=` (empty) in `rainmeter/LCARS/@Resources/Variables.inc`.
 - **Ambient readouts off:** set `Ambient=0` in the same file.
-- **Sounds:** tweak `SOUNDS` in `tools/make_sounds.py` and run `python tools/make_sounds.py`.
+- **Sounds:** tweak `SOUNDS` in `tools/make_sounds.py` and run `python tools/make_sounds.py`. A v3 set (fixed
+  pitch, ringing tails) can be heard next to the current one with `python tools/make_sounds.py --preview preview/sounds-v3`.
 
 ## Uninstall
 

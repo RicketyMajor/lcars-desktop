@@ -47,11 +47,12 @@ Fuera de las tres capas no corre nada residente. Windhawk vive dentro de `explor
 
 ### B. Rainmeter (`rainmeter/LCARS/`)
 Se enlaza con una *junction* desde `Documentos\Rainmeter\Skins\LCARS`, así el repo es la fuente de verdad.
-- `@Resources/Variables.inc`: paleta, geometría, rutas. `@Resources/Launchers.inc`: los 9 lanzadores.
+- `@Resources/Variables.inc`: paleta, geometría, rutas. `@Resources/Launchers.inc`: los lanzadores (10 desde la sesión 002).
   `@Resources/Sounds/`: los `.wav` generados.
 - `Frame`: cabecera + columna + codos, dibujados con meters `Shape` (sin bitmaps).
 - `Header`: «USS ENTERPRISE NCC-1701-D · OPERATIONS», fecha estelar, hora, fecha terrestre.
-- `Launchers`: Chrome, Discord, Explorador, Terminal, Obsidian, Herdr, Claude Desktop, VS Code, Bloc de notas;
+- `Launchers`: Chrome, Discord, Explorador, Terminal, Obsidian, Herdr, Claude Desktop, VS Code, Bloc de notas y
+  (desde 2026-12-06) Steam;
   numerados al estilo LCARS («01-4471»).
 - `Telemetry`: CPU, RAM, disco, red; GPU (uso y VRAM por contadores de rendimiento; temperatura con `nvidia-smi`
   cada 10 s, oculto).
@@ -123,10 +124,10 @@ Rainmeter (lo registra su instalador; carga el layout `LCARS`), Windhawk (su tar
 
 `[x]` hecho y verificado · `[~]` hecho, falta verificar o decidir · `[ ]` pendiente.
 
-- [x] StartAllBack desinstalado; respaldo `backup/startallback.reg`. *(Wallpaper Engine se quedó instalado por decisión de Alonso; no corre.)*
+- [x] StartAllBack desinstalado; respaldo `backup/startallback.reg`. *(Wallpaper Engine se quedó instalado en la sesión 001; Alonso lo desinstaló el 2026-12-06.)*
 - [x] La barra se ve LCARS (fondo negro, codo naranja, íconos a la izquierda, reloj en Antonio). Verificado con captura.
 - [~] Marco y cabecera visibles con la fecha estelar correcta (41928,9 el 2026-12-06 01:09, igual a `tools/stardate.py`). **Sin probar tras un reinicio real** (el autoarranque está configurado: `Rainmeter.lnk` en Inicio).
-- [x] Los 9 lanzadores abren su app y suenan al clic; el hover suena y se puede apagar en `Variables.inc`. Verificado el 2026-12-06 con `tools/test-launchers.ps1` (9/9), tras doblar las comillas de las rutas (Chrome y VS Code no abrían).
+- [x] Los lanzadores abren su app y suenan al clic; el hover suena y se puede apagar en `Variables.inc`. Verificado el 2026-12-06 con `tools/test-launchers.ps1` (9/9 y luego 10/10 con Steam), tras doblar las comillas de las rutas (Chrome y VS Code no abrían).
 - [x] La telemetría muestra CPU, RAM, disco, red, uso y VRAM de la GPU, y su temperatura. Verificado con captura.
 - [x] Esquema «LCARS» aplicado (16 valores en `HKCU\AppEvents`). Los 8 eventos resuelven y suenan con `PlaySound` (2026-12-06). Con salida Bluetooth y el motor de audio en reposo, el inicio del primer sonido puede perderse (ver handoff 002).
 - [x] Presupuesto: **18,2 MB privados** (≤ 40) y **0,02 % de CPU** (< 1), medido con `tools/medir.ps1` el 2026-12-06.

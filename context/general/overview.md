@@ -9,7 +9,9 @@ Se arma con herramientas libres, cada una dueña de una capa:
 - **Rainmeter**: el marco del escritorio con codos, la cabecera con fecha estelar, los lanzadores, la telemetría y el
   ambiente;
 - **Open-Shell**: el menú Inicio con skin propia (fase 2);
-- **Windows**: el esquema de sonidos sintetizados propios, la fuente Antonio y el fondo negro.
+- **Windows**: el esquema de sonidos sintetizados propios, la fuente Antonio y el fondo negro;
+- **Sound Keeper** (fase 2): mantiene despierta la salida de audio Bluetooth para que no se pierdan los sonidos cortos.
+La fase 2 suma una **segunda pantalla** ambiental y un esquema del PC en el centro (`../specs/2026-12-06-fase2-design.md`).
 
 Repo público: `RicketyMajor/lcars-desktop`. Carpeta local: `Documents/dev/star-trek-interface`.
 
