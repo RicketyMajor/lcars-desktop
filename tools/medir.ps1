@@ -4,7 +4,7 @@
 # Usage: powershell -File tools\medir.ps1 [-Seconds 60]
 # explorer is listed apart: Windhawk mods and StartAllBack run inside it.
 param([int]$Seconds = 60)
-$names = 'Rainmeter', 'windhawk', 'StartMenu', 'wallpaper32', 'wallpaper64', 'webwallpaper32', 'wallpaperservice32', 'ui32'
+$names = 'SoundKeeper64', 'Rainmeter', 'windhawk', 'StartMenu', 'wallpaper32', 'wallpaper64', 'webwallpaper32', 'wallpaperservice32', 'ui32'
 function Get-Layer { Get-Process -Name ($names + 'explorer') -ErrorAction SilentlyContinue }
 $t0 = @{}; Get-Layer | ForEach-Object { $t0[$_.Id] = $_.CPU }
 Start-Sleep -Seconds $Seconds
