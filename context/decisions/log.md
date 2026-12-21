@@ -12,6 +12,10 @@
   v2 y `--preview`. **`working` va dentro de `boot.wav`** desde los 450 ms (ganancia 0,3), no como sonido aparte.
 - **Menú Inicio:** detalle en la spec (`../specs/2026-12-06-fase2-design.md`, sección 2, «Detalle aprobado»).
 - **Botón Inicio:** rótulo estático en PNG; se acepta perder el hover.
+- **Skin (desviación de la spec):** el arte va **embebido** en `LCARS.skin7` (no por `OPTION_IMAGE` desde el repo) y
+  el instalador elevado deja **ese único archivo** escribible por el usuario (`icacls`), para recompilar con
+  `build-skin.ps1 -Deploy` sin UAC. Compilación reproducible (`--no-insert-timestamp`). Arte con Pillow reescalado
+  con `BOX` (LANCZOS teñía la fila de 1 px que Open-Shell estira).
 
 **Razón:** `working` al abrir el menú sonaría cada vez que se aprieta Win y seguiría 1 s con el menú ya abierto; en
 el arranque acompaña el fundido del marco (0–880 ms). Va en el mismo archivo porque el `Play` de Rainmeter corta el

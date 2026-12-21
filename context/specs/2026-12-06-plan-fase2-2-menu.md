@@ -371,7 +371,7 @@ $obj = Join-Path $env:TEMP 'lcars-skin.o'
 Push-Location $src   # windres resolves the file names in skin.rc from here
 try {
     & windres -i skin.rc -o $obj -O coff; if ($LASTEXITCODE) { throw 'windres failed' }
-    & gcc -shared -nostdlib -s '-Wl,--entry=0' -o $out $obj; if ($LASTEXITCODE) { throw 'gcc failed' }
+    & gcc -shared -nostdlib -s '-Wl,--entry=0,--no-insert-timestamp' -o $out $obj  # same input, same bytes; if ($LASTEXITCODE) { throw 'gcc failed' }
 }
 finally { Pop-Location; Remove-Item $obj -ErrorAction SilentlyContinue }
 
