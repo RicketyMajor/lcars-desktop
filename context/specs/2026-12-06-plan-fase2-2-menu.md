@@ -102,7 +102,8 @@ def canvas(w, h, fill=CLEAR):
 
 
 def finish(img):
-    return img.resize((img.width // SS, img.height // SS), Image.LANCZOS)
+    # BOX averages each SS x SS block only: edges on pixel boundaries (the 1 px stretched rows) stay clean.
+    return img.resize((img.width // SS, img.height // SS), Image.BOX)
 
 
 def label(img, text, right, bottom, px, color=BLACK):
@@ -122,6 +123,7 @@ def main_bitmap(name):
     d.rectangle(box(0, 0, R, R), fill=CLEAR)                                        # outside the outer curve
     d.pieslice(box(0, 0, 2 * R, 2 * R), 180, 270, fill=CARROT)                      # outer curve
     d.rectangle(box(0, R, BAND, elbow_bottom), fill=CARROT)                         # band
+    d.rectangle(box(R, 0, BAND, R), fill=CARROT)                                    # band, beside the curve
     d.rectangle(box(R, 0, w - CAP, BAR), fill=CARROT)                               # bar
     d.rectangle(box(BAND, BAR, BAND + RI, BAR + RI), fill=CARROT)                   # inner corner...
     d.pieslice(box(BAND, BAR, BAND + 2 * RI, BAR + 2 * RI), 180, 270, fill=BLACK)   # ...made concave
