@@ -1,5 +1,27 @@
 # Registro de decisiones (lo más nuevo arriba)
 
+## 2026-12-06: Sesión 003, arranque: skills, sonidos v3 y detalle del menú Inicio
+
+**Decisión:**
+- **Skills:** fijas `context-manager`, `brainstorming`, `writing-plans`, `commit`, `verify-and-stop`; según haga falta
+  `systematic-debugging`, `doubt-driven-development` (antes de instalar Open-Shell), `impeccable` (crítica visual) y
+  `research`. Búsqueda en internet: **no existe** skill para Open-Shell/Rainmeter/Windhawk ni skin LCARS para
+  Open-Shell; no se instala nada externo.
+- **Orden:** menú primero; el audio al paso (los Tune 770NC cuando Alonso los conecte).
+- **Sonidos: todos a v3** (Alonso, tras oír los pares). `make_sounds.py` queda con un solo set; se borró el código
+  v2 y `--preview`. **`working` va dentro de `boot.wav`** desde los 450 ms (ganancia 0,3), no como sonido aparte.
+- **Menú Inicio:** detalle en la spec (`../specs/2026-12-06-fase2-design.md`, sección 2, «Detalle aprobado»).
+- **Botón Inicio:** rótulo estático en PNG; se acepta perder el hover.
+
+**Razón:** `working` al abrir el menú sonaría cada vez que se aprieta Win y seguiría 1 s con el menú ya abierto; en
+el arranque acompaña el fundido del marco (0–880 ms). Va en el mismo archivo porque el `Play` de Rainmeter corta el
+sonido anterior: un segundo `Play` cortaría la cola del chirrido. El botón de Inicio no tiene `TextBlock` (solo
+imagen) y Open-Shell roba los mensajes del ratón sobre él (#1676), así que un hover sería intermitente.
+
+**Rechazado:** `working` en `SoundMain`; mantener `--preview` (ya cumplió); el botón propio de Open-Shell para tener
+hover (otra ventana en capas, sin probar con la barra de 56 px); UWPSpy para inspeccionar el XAML (binario ajeno
+inyectado; basta con el selector doble y una captura).
+
 ## 2026-12-06: Sound Keeper instalado (sub-proyecto 1 de la fase 2)
 
 **Decisión:** Sound Keeper **1.3.6** portable en `%USERPROFILE%\.cache\finalistas\soundkeeper\`, instalado con

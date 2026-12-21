@@ -59,6 +59,31 @@ Cada uno tiene su plan propio (`writing-plans`) y su verificación. El orden lo 
 - **Criterios**: la tecla Win y el clic en todo el bloque naranja abren el menú LCARS; Shift+Win abre el nativo; la
   búsqueda encuentra apps y archivos; se ve Antonio; el rótulo reemplaza al logo; clic derecho clásico en el
   escritorio; Aero Peek funciona; convive con el Taskbar Styler (hover incluido o desviación anotada); presupuesto ok.
+- **Detalle aprobado (brainstorming, sesión 003, 2026-12-06)**:
+  - **Banda** de 150 px en **bloques de color numerados** (como la columna de lanzadores), codo arriba a la izquierda
+    (R 40 / Ri 20) y barra superior con el título **LIBRARY COMPUTER**.
+  - **Columna 1**: fijados + más usados (como Win7); sin fijados de entrada. Texto `#FF9900`, píldora **dorada**
+    `#FFCC66` con texto negro.
+  - **Columna 2** (todas las entradas, rótulo de nave + número), texto `#9999FF`, píldora **lila** `#CC99CC`:
+    CREW QUARTERS 10 (carpeta personal), PERSONAL LOGS 11 (Documentos), INCOMING DATA 12 (Descargas), VISUAL
+    RECORDS 13 (Imágenes), AUDIO ARCHIVE 14 (Música), HOLO RECORDS 15 (Vídeos), MAIN COMPUTER 20 (Este equipo),
+    ENGINEERING 30 (Configuración), SYSTEMS CONTROL 31 (Panel de control), RECENT ENTRIES 40 (Recientes), DIRECT
+    COMMAND 41 (Ejecutar). Abajo, **POWER DOWN** partido (vía `Menu.Shutdown` en `StartMenuL10N.ini`; si no se
+    puede, queda el rótulo de Windows).
+  - Búsqueda **ENTER QUERY** (`SearchHintText`). Sin foto de usuario, sin sombra, sin animación (`MainMenuAnimation`
+    None: regla «nada fluido»).
+  - Sonidos: abrir `click`, submenú `hover`, ejecutar `confirm`.
+  - **Botón**: logo colapsado y PNG estático «01 ACCESS» (Antonio) en el `TaskListButtonPanel`; sin hover (Open-Shell
+    roba los mensajes del ratón: Open-Shell #1676). Las reglas de Inicio van **al final** de `controlStyles` (gana la
+    última regla, `styler:17095`) y se corrige el `Background@PointerOver` sin grupo, que nunca se aplicó.
+    Investigación: `../sources/investigacion-boton-inicio.md`.
+  - **Aero Peek** 1.0.2 (`../sources/auditoria-aero-peek.md`, condicional): `hoverDelay=500` explícito y Peek
+    activado en Windows (`EnableAeroPeek=1`).
+  - **Armado**: arte por `tools/make_menu_art.py` (Pillow, ya instalado, y la Antonio del repo; PNG versionados);
+    skin compilada una vez que lee el arte del repo (`OPTION_IMAGE`); `openshell/settings.xml` completo. Lo que pide
+    administrador va en **un solo UAC** (Open-Shell, `Update=0`, pin, skin, `StartMenuL10N.ini`, mods de Windhawk).
+  - **Prueba**: `tools/test-menu.ps1` (Win, clic en el bloque, Shift+Win nativo, búsqueda) + captura con crítica
+    visual + `medir.ps1`.
 
 ### 3. Centro de la pantalla principal
 - **`Bay`** (estática, `Update=-1`): un codo interior abre una bahía con título propio («MAIN COMPUTER · ACCESS
