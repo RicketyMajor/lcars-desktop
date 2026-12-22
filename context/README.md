@@ -2,7 +2,7 @@
 
 Memoria externalizada del proyecto. Léela primero.
 
-> Última actualización: 2026-12-06 · Último handoff: [handoff-002-cierre-fase1-y-fase2.md](handoff/handoff-002-cierre-fase1-y-fase2.md) (cerrada)
+> Última actualización: 2026-12-06 · Último handoff: [handoff-003-menu-inicio.md](handoff/handoff-003-menu-inicio.md) (en curso)
 
 ## Mapa
 
@@ -20,6 +20,7 @@ Memoria externalizada del proyecto. Léela primero.
 | `specs/2026-12-05-lcars-desktop-plan-fase1.md` | Plan de la fase 1 con tabla de estado de ejecución |
 | `specs/2026-12-06-fase2-design.md` | **Spec aprobada de la fase 2**: 6 sub-proyectos en orden (audio, menú Win7, centro, pantalla 2, notificaciones, Player) |
 | `specs/2026-12-06-plan-fase2-1-audio.md` | Plan del sub-proyecto 1 (audio), con casillas de avance |
+| `specs/2026-12-06-plan-fase2-2-menu.md` | Plan del sub-proyecto 2 (menú Inicio Win7), con avance arriba |
 | `specs/fase-2-borrador.md` | Borrador anterior (reemplazado; historia) |
 | `decisions/log.md` | Decisiones y porqués, lo más nuevo arriba |
 | `historial.md` | Cabeceras viejas de este README (grep, no leer entero) |
@@ -30,10 +31,9 @@ Memoria externalizada del proyecto. Léela primero.
 - **¿Decidiste algo?** Agrégalo arriba en `decisions/log.md`.
 - **¿Cierras sesión?** Mueve la cabecera de abajo a `historial.md`, escribe `handoff/handoff-00N-<tema>.md` y actualiza este README.
 
-## Sesión 002 (2026-12-06): cerrada
-- Fase 1 cerrada salvo el reinicio: lanzadores 10/10 (`tools/test-launchers.ps1`, Steam incluido), esquema de
-  sonidos verificado, presupuesto en **memoria privada ≤ 40 MB** (20,9 MB).
-- **Fase 2 investigada, diseñada y aprobada** (`specs/2026-12-06-fase2-design.md`). Sub-proyecto 1 (audio) en curso:
-  Sound Keeper instalado y probado con el Go 3; vista previa v3 de sonidos lista; faltan los audífonos y el cierre.
-- Siguiente: terminar el audio y planificar el sub-proyecto 2 (menú Inicio estilo Windows 7).
-- Cola: todo empujado a la rama `lcars`. Agentes (terminados): 1 Fable y 2 Opus de investigación.
+## Sesión 003 (2026-12-06): en curso
+- **Sonidos v3** adoptados (`working` dentro de `boot`). Diseño fino del menú Inicio aprobado (spec fase 2, sección 2).
+- Sub-proyecto 2 (menú Win7): arte, skin `LCARS.skin7` y botón «01 ACCESS» + Aero Peek en Windhawk hechos; falta
+  el **UAC** (Open-Shell + skin + mods), ajustes, prueba (`tools/test-menu.ps1`) y cierre. Plan:
+  `specs/2026-12-06-plan-fase2-2-menu.md`.
+- Pendiente: audio con los Tune 770NC; reinicio al final (verificar autoarranque en la 004).

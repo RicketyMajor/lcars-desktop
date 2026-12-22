@@ -1,5 +1,7 @@
 # Plan: fase 2, sub-proyecto 2 (menú Inicio estilo Windows 7)
 
+> **Avance (2026-12-06, sesión 003):** Tareas 1–3 hechas (commits `6bb0f6f`, `fb079da`, `b56f5a1`). Tarea 4: paso 1 hecho (script escrito, con el parche de `StartMenuL10N.ini` ya incluido), paso 2 (revisión adversaria) en curso. Tareas 5 y 6: `settings.xml`, sección 6 de `install.ps1` y `test-menu.ps1` escritos, sin probar ni commit. Detalle y datos verificados: `../handoff/handoff-003-menu-inicio.md`.
+
 > **Para quien ejecute:** tareas en orden, casillas `- [ ]`. Spec: `2026-12-06-fase2-design.md`, sección 2 (con su
 > «Detalle aprobado»). Fuentes: `../sources/investigacion-openshell-win7.md`, `../sources/auditoria-openshell.md`,
 > `../sources/investigacion-boton-inicio.md`, `../sources/auditoria-aero-peek.md`. Código de Open-Shell citado:
@@ -502,8 +504,16 @@ try {
     $me = [Security.Principal.WindowsIdentity]::GetCurrent().Name
     icacls $skinDst /grant "${me}:(M)" | Out-Null
     # Label of the Windows 7 shutdown button (the text comes from the translations, MenuContainer.cpp:1389).
+    # settings.xml sets Language=en-US, so the [en-US] section is the one read (StartMenuL10N.ini:976 at v4.4.198).
     $l10n = Join-Path $dir 'StartMenuL10N.ini'
-    # (Paso 2 completa este bloque tras leer el formato real del archivo instalado.)
+    if (-not (Test-Path "$l10n.bak")) { Copy-Item $l10n "$l10n.bak" }
+    $lines = [IO.File]::ReadAllLines($l10n)   # UTF-8 with BOM
+    $inUs = $false
+    for ($i = 0; $i -lt $lines.Count; $i++) {
+        if ($lines[$i].StartsWith('[')) { $inUs = $lines[$i].StartsWith('[en-US]') }
+        elseif ($inUs -and $lines[$i] -match '^Menu\.Shutdown\s*=') { $lines[$i] = 'Menu.Shutdown = POWER DOWN' }
+    }
+    [IO.File]::WriteAllLines($l10n, $lines, (New-Object Text.UTF8Encoding $true))
     # The Windhawk mods (Start label, Aero Peek) need admin too: same prompt.
     & (Join-Path $repo 'windhawk\install-mods.ps1')
     'open-shell: done'

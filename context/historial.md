@@ -3,6 +3,16 @@
 Append-only. Cuando se cierra una sesión, la cabecera de estado anterior del README se mueve aquí. Consultar con
 `grep`, no leer entero.
 
+## Sesión 002 (2026-12-06): cerrada
+- Fase 1 cerrada salvo el reinicio: lanzadores 10/10 (`tools/test-launchers.ps1`, Steam incluido), esquema de
+  sonidos verificado, presupuesto en **memoria privada ≤ 40 MB** (20,9 MB).
+- **Fase 2 investigada, diseñada y aprobada** (`specs/2026-12-06-fase2-design.md`). Sub-proyecto 1 (audio) en curso:
+  Sound Keeper instalado y probado con el Go 3; vista previa v3 de sonidos lista; faltan los audífonos y el cierre.
+- Siguiente: terminar el audio y planificar el sub-proyecto 2 (menú Inicio estilo Windows 7).
+- Cola: todo empujado a la rama `lcars`. Agentes (terminados): 1 Fable y 2 Opus de investigación.
+
+Handoff: `handoff/handoff-002-cierre-fase1-y-fase2.md`.
+
 ## Sesión 001 (2026-12-05 → 06): cerrada
 - Brainstorming → spec → plan → **fase 1 implementada y verificada con captura** (marco LCARS, barra LCARS,
   telemetría, ambiente, sonidos). StartAllBack fuera; Rainmeter 4.5.28 y Windhawk 1.7.3 dentro, fijados.
