@@ -1,6 +1,8 @@
 {
   "theme": "",
-  "styleConstants": [],
+  "styleConstants": [
+    "startLabel=C:\\Users\\Usuario\\Documents\\dev\\star-trek-interface\\windhawk\\assets\\start-01-access-v1.png"
+  ],
   "controlStyles": [
     {
       "target": "Taskbar.TaskbarFrame > Grid#RootGrid > Taskbar.TaskbarBackground > Grid > Rectangle#BackgroundFill",
@@ -18,14 +20,6 @@
       "target": "Taskbar.ExperienceToggleButton#LaunchListButton[AutomationProperties.AutomationId=StartButton]",
       "styles": [
         "Width=150"
-      ]
-    },
-    {
-      "target": "Taskbar.ExperienceToggleButton#LaunchListButton[AutomationProperties.AutomationId=StartButton] > Taskbar.TaskListButtonPanel > Border#BackgroundElement",
-      "styles": [
-        "Background:=Transparent",
-        "Background@PointerOver:=<SolidColorBrush Color=\"#FFCC66\" Opacity=\"0.5\"/>",
-        "CornerRadius=0"
       ]
     },
     {
@@ -85,6 +79,26 @@
         "FontFamily=Antonio",
         "FontSize=13",
         "Foreground:=#CC99CC"
+      ]
+    },
+    {
+      "target": "Taskbar.ExperienceToggleButton#LaunchListButton[AutomationProperties.AutomationId=StartButton] > Taskbar.TaskListButtonPanel",
+      "styles": [
+        "Background:=<ImageBrush Stretch=\"None\" ImageSource=\"$startLabel\" />"
+      ]
+    },
+    {
+      "target": "Taskbar.ExperienceToggleButton#LaunchListButton[AutomationProperties.AutomationId=StartButton] > Taskbar.TaskListButtonPanel > Grid > Microsoft.UI.Xaml.Controls.AnimatedVisualPlayer#Icon, Taskbar.ExperienceToggleButton#LaunchListButton[AutomationProperties.AutomationId=StartButton] > Taskbar.TaskListButtonPanel > Microsoft.UI.Xaml.Controls.AnimatedVisualPlayer#Icon",
+      "styles": [
+        "Visibility=Collapsed"
+      ]
+    },
+    {
+      "target": "Taskbar.ExperienceToggleButton#LaunchListButton[AutomationProperties.AutomationId=StartButton] > Taskbar.TaskListButtonPanel > Grid > Border#BackgroundElement, Taskbar.ExperienceToggleButton#LaunchListButton[AutomationProperties.AutomationId=StartButton] > Taskbar.TaskListButtonPanel > Border#BackgroundElement",
+      "styles": [
+        "Background:=Transparent",
+        "BorderBrush:=Transparent",
+        "CornerRadius=0"
       ]
     }
   ],

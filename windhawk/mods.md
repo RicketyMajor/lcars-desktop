@@ -5,8 +5,9 @@ Pinned versions, audited on 2026-12-05 (details: `context/sources/auditoria-wind
 | Piece | Version | Why |
 |---|---|---|
 | Windhawk | 1.7.3 | Latest stable on winget. 2.0 is still alpha. |
-| `windows-11-taskbar-styler` | 1.11.2 | The LCARS taskbar: paste `taskbar-styler.json` into the mod's **Advanced** tab. Leave `theme` empty: the built-in themes send daily stats. |
+| `windows-11-taskbar-styler` | 1.11.2 | The LCARS taskbar: paste `taskbar-styler.json` into the mod's **Advanced** tab (fix the `startLabel` path to `windhawk\assets\start-01-access-v1.png` in your copy; `install-mods.ps1` does it for you). Leave `theme` empty: the built-in themes send daily stats. |
 | `taskbar-icon-size` | 1.3.11 | A taller taskbar (StartAllBack's "fat taskbar"). |
+| `taskbar-show-desktop-button-aero-peek` | 1.0.2 | Windows 7 Aero Peek: hovering the Show desktop corner for 500 ms previews the desktop. Needs Peek on in Windows (`install.ps1` sets it). |
 | `windows-11-notification-center-styler` | 1.8 | Phase 2: LCARS notification center. |
 
 ## Install (elevated PowerShell)

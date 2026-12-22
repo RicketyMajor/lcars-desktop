@@ -28,6 +28,9 @@ function ConvertTo-FlatSettings($obj, $prefix = '', $out = [ordered]@{}) {
 }
 
 $styler = Get-Content (Join-Path $PSScriptRoot 'taskbar-styler.json') -Raw | ConvertFrom-Json
+# The Start label path in the JSON is this machine's (so it can be pasted in the Windhawk UI); point it at this repo.
+$label = Join-Path $PSScriptRoot 'assets\start-01-access-v1.png'
+$styler.styleConstants = @($styler.styleConstants | ForEach-Object { if ($_ -like 'startLabel=*') { "startLabel=$label" } else { $_ } })
 $mods = @(
     @{ Id = 'windows-11-taskbar-styler'; Version = '1.11.2'; Include = 'explorer.exe'
        Dll = 'f4463e1176d063b1c659a58cd63620b3955deed269eb84dba4c00ff5f0e93495'
@@ -37,6 +40,11 @@ $mods = @(
        Dll = '08465fdba44f98d4ddaaa6fc02ccbb61a4d6ac29540df051cfbb86b4081dd51a'
        Src = '0ef2201c39ec4e396503509b218768abf25d98f09cafa013d32e865a934bdb1f'
        Settings = [ordered]@{ TaskbarHeight = 56; IconSize = 26; TaskbarButtonWidth = 52; IconSizeSmall = 16; TaskbarButtonWidthSmall = 32 } }
+    # Audit: context/sources/auditoria-aero-peek.md. hoverDelay must be explicit: a missing value reads as 0.
+    @{ Id = 'taskbar-show-desktop-button-aero-peek'; Version = '1.0.2'; Include = 'explorer.exe'
+       Dll = 'e8a30ab97bc1d452f58fd005d1a9fa3c7970abae602bb7293307d75840b28431'
+       Src = 'db617ef468ab6aa85c655dc9892af9bfcf10fd9e52ef9383b58fcb4f12d0c30e'
+       Settings = [ordered]@{ hoverDelay = 500 } }
 )
 
 if ($Check) { foreach ($m in $mods) { "== $($m.Id) $($m.Version)"; $m.Settings.GetEnumerator() | ForEach-Object { '{0} = {1}' -f $_.Key, $_.Value } }; return }
