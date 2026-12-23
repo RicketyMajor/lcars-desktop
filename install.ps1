@@ -1,5 +1,5 @@
 # lcars-desktop installer. Idempotent, per user, no admin rights.
-# Font -> sound scheme -> Rainmeter skins (junction) + layout -> taskbar alignment -> black wallpaper.
+# Font -> sound scheme -> Rainmeter skins (junction) + layout -> taskbar alignment -> black wallpaper -> Start menu.
 # Before changing sounds or wallpaper it saves the current values in backup\ (git-ignored).
 # Usage: powershell -ExecutionPolicy Bypass -File install.ps1
 $ErrorActionPreference = 'Stop'
@@ -88,3 +88,34 @@ if ((Get-ItemProperty $desktop).Wallpaper -ne '') {
     [Lcars.Native]::SystemParametersInfo(0x14, 0, '', 3) | Out-Null  # SPI_SETDESKWALLPAPER, update ini + broadcast
     'wallpaper: solid black'
 } else { 'wallpaper: ok' }
+
+# 6. Start menu (Open-Shell, installed elevated by tools\install-openshell.ps1): settings, classic context menu,
+#    Aero Peek, and the menu process started as this user, outside this terminal's process tree.
+$sm = Join-Path $env:ProgramFiles 'Open-Shell\StartMenu.exe'
+if (-not (Test-Path $sm)) { 'start menu: Open-Shell not installed (run tools\install-openshell.ps1 elevated first)' }
+else {
+    # settings.xml holds this machine's sound paths; point them at this repo. -xml cuts its path at the first
+    # space (StartMenu.cpp:571), hence a copy in TEMP.
+    $xml = Join-Path $env:TEMP 'lcars-openshell.xml'
+    (Get-Content (Join-Path $repo 'openshell\settings.xml') -Raw).Replace('C:\Users\Usuario\Documents\dev\star-trek-interface', $repo) |
+        Set-Content $xml -Encoding UTF8
+    & $sm -xml $xml   # imports, asks a running menu to reload, exits
+    if ($LASTEXITCODE) { throw "Open-Shell rejected $xml" }
+    # Open-Shell pins "Start Menu (Windows)" on its first run; the LCARS menu starts with no pins (Shift+Win opens it).
+    Remove-Item (Join-Path $env:APPDATA 'OpenShell\Pinned\startscreen.lnk') -ErrorAction SilentlyContinue
+    $restart = Set-Value 'HKCU:\Software\Classes\CLSID\{86ca1aa0-34aa-4e8b-a509-50c905bae2a2}\InprocServer32' '(default)' ''
+    if (Set-Value 'HKCU:\Software\Microsoft\Windows\DWM' 'EnableAeroPeek' 1 'DWord') { $restart = $true }
+    if ($restart) {
+        Stop-Process -Name explorer -Force
+        Start-Sleep 5
+        if (-not (Get-Process explorer -ErrorAction SilentlyContinue)) {
+            Invoke-CimMethod -ClassName Win32_Process -MethodName Create -Arguments @{ CommandLine = 'explorer.exe' } | Out-Null
+        }
+        'explorer: restarted (classic context menu, Aero Peek)'
+    }
+    if (-not (Get-Process StartMenu -ErrorAction SilentlyContinue)) {
+        # No arguments: -autorun may stop on an OS-upgrade message box (StartMenu.cpp:451).
+        Invoke-CimMethod -ClassName Win32_Process -MethodName Create -Arguments @{ CommandLine = "`"$sm`"" } | Out-Null
+    }
+    'start menu: settings imported, running'
+}
