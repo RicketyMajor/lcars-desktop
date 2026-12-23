@@ -21,7 +21,7 @@
 	<MainMenuAnimation value="None"/>
 	<MenuShadow value="0"/>
 	<Language value="en-US"/>
-	<ReportSkinErrors value="1"/>
+	<ReportSkinErrors value="0"/>
 	<SoundMain value="C:\Users\Usuario\Documents\dev\star-trek-interface\rainmeter\LCARS\@Resources\Sounds\click.wav"/>
 	<SoundPopup value="C:\Users\Usuario\Documents\dev\star-trek-interface\rainmeter\LCARS\@Resources\Sounds\hover.wav"/>
 	<SoundCommand value="C:\Users\Usuario\Documents\dev\star-trek-interface\rainmeter\LCARS\@Resources\Sounds\confirm.wav"/>

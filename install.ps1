@@ -103,7 +103,10 @@ else {
     if ($LASTEXITCODE) { throw "Open-Shell rejected $xml" }
     # Open-Shell pins "Start Menu (Windows)" on its first run; the LCARS menu starts with no pins (Shift+Win opens it).
     Remove-Item (Join-Path $env:APPDATA 'OpenShell\Pinned\startscreen.lnk') -ErrorAction SilentlyContinue
-    $restart = Set-Value 'HKCU:\Software\Classes\CLSID\{86ca1aa0-34aa-4e8b-a509-50c905bae2a2}\InprocServer32' '(default)' ''
+    # Classic context menu: an EMPTY default value (not a missing one) under this key. Set-Value can't tell them apart.
+    $cm = 'HKCU:\Software\Classes\CLSID\{86ca1aa0-34aa-4e8b-a509-50c905bae2a2}\InprocServer32'
+    $restart = -not ((Test-Path -LiteralPath $cm) -and (Get-Item -LiteralPath $cm).GetValueNames() -contains '')
+    if ($restart) { New-Item -Path $cm -Force | Out-Null; Set-ItemProperty -LiteralPath $cm -Name '(default)' -Value '' }
     if (Set-Value 'HKCU:\Software\Microsoft\Windows\DWM' 'EnableAeroPeek' 1 'DWord') { $restart = $true }
     if ($restart) {
         Stop-Process -Name explorer -Force
