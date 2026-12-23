@@ -57,6 +57,10 @@ foreach ($pair in @(@('libc++.dll', 'libc++.whl'), @('libunwind.dll', 'libunwind
     if (-not (Test-Path $dst)) { Copy-Item (Join-Path $compilerBin $pair[0]) $dst }
 }
 
+# Mods installed by earlier versions of this script kept TEMP's ACL: reset them to the folder's.
+icacls (Join-Path $modsDir '*.dll') /reset /q | Out-Null
+icacls (Join-Path $srcDir '*.wh.cpp') /reset /q | Out-Null
+
 foreach ($id in $Remove) {
     "remove: $id"
     Remove-Item "$regMods\$id" -Recurse -Force -ErrorAction SilentlyContinue
@@ -85,8 +89,14 @@ foreach ($m in $mods) {
         if ((Get-Sha256 $srcTmp -NoCR) -ne $m.Src) { Remove-Item $srcTmp; throw "$($m.Id): source sha256 mismatch, not installing." }
 
         $dllName = '{0}_{1}_{2}.dll' -f $m.Id, $m.Version, (Get-Random -Minimum 100000 -Maximum 1000000)
-        Move-Item $tmp (Join-Path $modsDir $dllName) -Force
-        Move-Item $srcTmp (Join-Path $srcDir "$($m.Id).wh.cpp") -Force
+        $dll = Join-Path $modsDir $dllName
+        $src = Join-Path $srcDir "$($m.Id).wh.cpp"
+        Move-Item $tmp $dll -Force
+        Move-Item $srcTmp $src -Force
+        # A move keeps TEMP's ACL (it granted Modify to a sandbox group): take the folder's (admins write, users
+        # read), then check the hash again, now that nobody else can swap the file explorer.exe will load.
+        icacls $dll /reset /q | Out-Null; icacls $src /reset /q | Out-Null
+        if ((Get-Sha256 $dll) -ne $m.Dll) { Remove-Item $dll -Force; throw "$($m.Id): DLL changed after download, not installing." }
         Get-ChildItem $modsDir -Filter "$($m.Id)_*.dll" | Where-Object Name -ne $dllName | Remove-Item -Force -ErrorAction SilentlyContinue
 
         New-Item $key -Force | Out-Null
