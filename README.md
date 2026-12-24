@@ -16,8 +16,8 @@ tools and kept light: measured at rest, the whole layer (Rainmeter + Windhawk) u
 | Layer | Tool | Files |
 |---|---|---|
 | Desktop frame: elbows, header with stardate, 10 launchers, telemetry, ambient readouts | [Rainmeter](https://www.rainmeter.net/) | `rainmeter/LCARS/`, `rainmeter/Layouts/LCARS/` |
-| Taskbar: black bar, orange elbow block under Start, pill buttons, Antonio clock | [Windhawk](https://windhawk.net/) + *Windows 11 Taskbar Styler* | `windhawk/` |
-| Start menu with an LCARS skin (phase 2) | [Open-Shell](https://github.com/Open-Shell/Open-Shell-Menu) | `openshell/` |
+| Taskbar: black bar, orange elbow block with the «01 ACCESS» Start label, pill buttons, Antonio clock, Windows 7 Aero Peek | [Windhawk](https://windhawk.net/) + *Windows 11 Taskbar Styler* | `windhawk/` |
+| Start menu: Windows 7 style (two columns, search), LCARS skin; Shift+Win still opens the Windows menu | [Open-Shell](https://github.com/Open-Shell/Open-Shell-Menu) 4.4.198 | `openshell/` |
 | Sound scheme, font, black wallpaper, left-aligned taskbar | Windows | `install.ps1` |
 
 Stardates use the TNG era shifted by 338 years (2026 → 2364 → 41000.0, plus 1000 per year), so today reads
@@ -42,8 +42,10 @@ taskbar's elbow block are tuned for 1920 px wide (see `ColW` in `Variables.inc` 
 3. From an **elevated** PowerShell in the repo folder:
    ```powershell
    powershell -ExecutionPolicy Bypass -File tools\migrate.ps1          # removes StartAllBack, installs Windhawk 1.7.3 pinned, turns off its update ping
-   powershell -ExecutionPolicy Bypass -File windhawk\install-mods.ps1  # LCARS taskbar mods, sha256-checked, no Windhawk window needed
+   powershell -ExecutionPolicy Bypass -File tools\install-openshell.ps1  # Open-Shell 4.4.198 (Start menu only, pinned, no update check), the LCARS skin, then the Windhawk mods
    ```
+   `install-openshell.ps1` ends by running `windhawk\install-mods.ps1` (LCARS taskbar mods, sha256-checked, no
+   Windhawk window needed), which you can also run on its own. Its log goes to `backup\install-openshell.log`.
 4. From a normal PowerShell in the repo folder (idempotent, no admin rights):
    ```powershell
    powershell -ExecutionPolicy Bypass -File install.ps1
@@ -51,6 +53,8 @@ taskbar's elbow block are tuned for 1920 px wide (see `ColW` in `Variables.inc` 
    It installs the Antonio font for your user, applies the *LCARS* sound scheme, links
    `Documents\Rainmeter\Skins\LCARS` to this repo, loads the *LCARS* Rainmeter layout, aligns the taskbar left and
    sets a solid black wallpaper. Your previous sound scheme, wallpaper and Rainmeter settings are saved in `backup\` first.
+   With Open-Shell installed it also imports `openshell\settings.xml`, turns on the classic right-click menu and
+   Aero Peek (restarting Explorer once) and starts the menu.
 5. Restart Explorer (or sign out and in) so the taskbar mods load cleanly.
 6. Optional, for Bluetooth headphones or speakers that swallow the start of short sounds after a silence:
    `powershell -ExecutionPolicy Bypass -File tools\install-soundkeeper.ps1` installs
@@ -66,11 +70,18 @@ taskbar's elbow block are tuned for 1920 px wide (see `ColW` in `Variables.inc` 
 - **Ambient readouts off:** set `Ambient=0` in the same file.
 - **Sounds:** tweak `SOUNDS` in `tools/make_sounds.py` and run `python tools/make_sounds.py` (`--selftest` checks
   them without writing).
+- **Start menu:** the art comes from `tools/make_menu_art.py` (colors, block codes, title, Start label), the skin
+  from `openshell/skin/skin.txt`; run `python tools/make_menu_art.py` and then
+  `powershell -File openshell\build-skin.ps1 -Deploy` (no admin: the installer leaves that one file writable).
+  Labels, sounds and behavior live in `openshell/settings.xml`: re-run `install.ps1` to apply them. Check the menu
+  with `powershell -File tools\test-menu.ps1` (it presses Win, clicks the Start block and searches for Notepad).
 
 ## Uninstall
 
 Unload the LCARS layout in Rainmeter, disable the Taskbar Styler mod in Windhawk, re-import
-`backup\sounds-before.reg` and pick your wallpaper again.
+`backup\sounds-before.reg` and pick your wallpaper again. For the Start menu, run
+`tools\install-openshell.ps1 -Remove` elevated, delete
+`HKCU\Software\Classes\CLSID\{86ca1aa0-34aa-4e8b-a509-50c905bae2a2}` (classic right-click menu) and restart Explorer.
 
 ## Credits and licenses
 

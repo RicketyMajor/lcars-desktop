@@ -2,7 +2,8 @@
 
 > **Para quien ejecute:** tareas en orden, con casillas `- [ ]`. Spec: `2026-12-06-fase2-design.md` (sección 1).
 > Auditoría: `../sources/auditoria-soundkeeper.md`.
-> **Avance (2026-12-06):** Tareas 1 y 3 hechas; Tarea 2: ecualización revisada (apagada) y **JBL Go 3 ok con el modo
+> **Cerrado (sesión 003, 2026-12-06):** los dos JBL oyen hover y click tras 2 min de silencio con el modo por defecto
+> (`sleepy`, Fluctuate); no hizo falta subir de escalón. Sonidos v3 adoptados. **Avance anterior (2026-12-06):** Tareas 1 y 3 hechas; Tarea 2: ecualización revisada (apagada) y **JBL Go 3 ok con el modo
 > por defecto** (`sleepy`, Fluctuate), falta repetir los pasos 2–5 con los audífonos Tune 770NC; Tarea 4: README hecho. Propuestas de sonido: `../sources/sonidos-star-trek.md` (sección 4).
 
 **Meta:** que el primer sonido corto tras un rato de silencio se oiga por Bluetooth (Sound Keeper) y dejar una vista
@@ -127,18 +128,18 @@ git commit -m "feat: add a pinned sound keeper install to keep bluetooth audio a
   `Get-ChildItem 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\MMDevices\Audio\Render' | ForEach-Object { $f = Get-ItemProperty "$($_.PSPath)\FxProperties" -ErrorAction SilentlyContinue; $n = (Get-ItemProperty "$($_.PSPath)\Properties" -ErrorAction SilentlyContinue).'{a45c254e-df1c-4efd-8020-67d146a850e0},14'; if ($n -match 'JBL') { "$n LE=" + $f.'{fc52a749-4be9-4510-896e-966ba6525980},3' } }`.
   Si alguna sale encendida (valor distinto de vacío o 0), pedir a Alonso que la apague en `mmsys.cpl` → dispositivo
   → Mejoras (requiere su clic; condición 6 de la auditoría).
-- [ ] **Paso 2: prueba en frío con los audífonos** (con el escritorio libre; ver `pausar-ui-si-juega`): no reproducir
+- [x] **Paso 2: prueba en frío con los audífonos** (con el escritorio libre; ver `pausar-ui-si-juega`): no reproducir
   nada durante 2 min; luego `(New-Object Media.SoundPlayer "$PWD\rainmeter\LCARS\@Resources\Sounds\hover.wav").PlaySync()`
   y, 3 s después, `click.wav`. Preguntar a Alonso, en una sola pregunta, si oyó los dos.
-- [ ] **Paso 3: si no se oyeron**, pasar al siguiente escalón (sintaxis de la auditoría; si el `ReadMe.txt` de la
+- [x] **Paso 3: si no se oyeron**, pasar al siguiente escalón (sintaxis de la auditoría; si el `ReadMe.txt` de la
   Tarea 1, paso 4, la escribe distinto, usar la del `ReadMe.txt`):
   `tools/install-soundkeeper.ps1 -Mode "sine -f 5 -a 1 sleepy"` y repetir el paso 2; si sigue sin oírse,
   `-Mode "pink -a 0.1 sleepy"`. En un modo audible, preguntar además si se oye un siseo o un tono con la sala en silencio.
 - Nota: la propuesta 5 de `sonidos-star-trek.md` (sonidos de evento largos para Bluetooth) no entra: era opcional
   «solo si Sound Keeper no se adopta o no funciona». Si la escalera falla en un JBL, se retoma.
-- [ ] **Paso 4: repetir los pasos 2 y 3 con el parlante JBL Go 3** como salida predeterminada (Alonso lo cambia). Si
+- [x] **Paso 4: repetir los pasos 2 y 3 con el parlante JBL Go 3** como salida predeterminada (Alonso lo cambia). Si
   cada dispositivo pide un modo distinto, quedarse con el más bajo que sirva para los dos.
-- [ ] **Paso 5: dejar el modo final** con `tools/install-soundkeeper.ps1 -Mode "<modo final>"` y `-Check` en 0.
+- [x] **Paso 5: dejar el modo final** con `tools/install-soundkeeper.ps1 -Mode "<modo final>"` y `-Check` en 0.
 
 ### Tarea 3: vista previa de sonidos v3
 
@@ -262,8 +263,8 @@ sub-proyecto 1), `context/decisions/log.md` (modo elegido), `context/handoff/han
 
 Y en Customize: `- **Sounds:** … Preview the v3 set with python tools/make_sounds.py --preview preview/sounds-v3.`
 
-- [ ] **Paso 2: verificación final (`verify-and-stop`).** `install-soundkeeper.ps1 -Check` → 0;
+- [x] **Paso 2: verificación final (`verify-and-stop`).** `install-soundkeeper.ps1 -Check` → 0;
   `make_sounds.py --selftest` → ok; `medir.ps1 -Seconds 60` → ≤ 40 MB privados, < 1 % CPU; Alonso confirmó el
   primer sonido en los dos JBL (Tarea 2).
-- [ ] **Paso 3: anotar** el modo final y las mediciones en `decisions/log.md` y en el handoff; marcar el
+- [x] **Paso 3: anotar** el modo final y las mediciones en `decisions/log.md` y en el handoff; marcar el
   sub-proyecto 1 como hecho en la spec. Commit `docs: close phase 2 audio sub-project`.

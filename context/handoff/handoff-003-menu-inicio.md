@@ -1,56 +1,42 @@
 # Handoff 003: menú Inicio estilo Windows 7 (sub-proyecto 2) y sonidos v3
 
 > Fecha: 2026-12-06 · Autor: Claude (Opus 5.5) con Alonso · Continúa: `handoff-002-cierre-fase1-y-fase2.md` ·
-> Sesión **en curso** (guardado a mitad de sesión, al ~40 % de contexto; se completa al cerrar)
+> Sesión **cerrada** (falta solo el reinicio, que Alonso hace al terminar)
 
-## Abrir primero (para retomar)
-1. Plan: `../specs/2026-12-06-plan-fase2-2-menu.md` (línea «Avance» arriba). Tareas 1–3 hechas y con commit;
-   Tarea 4 en el paso 2 (revisión adversaria); Tareas 5 y 6 con archivos **escritos sin probar y sin commit**:
-   `openshell/settings.xml`, sección 6 de `install.ps1`, `tools/test-menu.ps1`, `tools/install-openshell.ps1`.
-2. Siguiente paso: leer el informe del revisor Opus (`a84e2dfcd2f95e2c8`; si se cortó, `SendMessage`), corregir
-   `install-openshell.ps1`, **ofrecer a Alonso la segunda opinión con otro modelo** (Codex/Gemini/manual/saltar, lo
-   exige `doubt-driven-development`), comprobar que no juega y avisarle del **único UAC**:
-   `Start-Process powershell -Verb RunAs -Wait -ArgumentList '-ExecutionPolicy Bypass -File C:\Users\Usuario\Documents\dev\star-trek-interface\tools\install-openshell.ps1'`.
-   Luego `Get-Process explorer` (si no está: `Win32_Process.Create explorer.exe`), leer `backup/install-openshell.log`,
-   `install.ps1` (reinicia el Explorador una vez), `install-openshell.ps1 -Check`, `tools/test-menu.ps1`, captura y
-   crítica visual (`impeccable`), Peek y clic derecho, `medir.ps1`, Tarea 7 (docs y cierre).
-3. Push: `git fetch queue; git log queue/lcars..main` y **solo** `git push queue main:lcars`.
+## Abrir primero (sesión 004)
+1. **Verificar el arranque tras el reinicio** (sin preguntar, con herramientas): `Get-Process Rainmeter, windhawk,
+   SoundKeeper64, StartMenu`; `tools/install-openshell.ps1 -Check` y `tools/install-soundkeeper.ps1 -Check` en 0;
+   `tools/test-menu.ps1` 6/6 (escritorio libre, ver `pausar-ui-si-juega`); captura con `tools/captura.ps1`: marco,
+   rótulo «01 ACCESS» completo y menú LCARS. Si `StartMenu.exe -autorun` mostró un aviso de actualización de Windows
+   (`StartMenu.cpp:451`), anotarlo. Peek y menú contextual clásico deberían seguir (claves en HKCU).
+2. Siguiente sub-proyecto: **3, centro de la pantalla principal** (`../specs/2026-12-06-fase2-design.md`, sección 3):
+   brainstorming fino si hace falta → `writing-plans` → ejecutar. Absorbe `Telemetry` en `Core`.
+3. Cola: `git fetch queue; git log queue/lcars..main` y **solo** `git push queue main:lcars`.
 
 ## Pendiente para Alonso
-- **Un UAC** (Open-Shell 4.4.198 + skin + `StartMenuL10N.ini` + mods de Windhawk). Avisarle antes.
-- Elegir si quiere segunda opinión de otro modelo sobre el instalador.
-- Conectar los audífonos Tune 770NC para la prueba en frío del audio (sub-proyecto 1, Tarea 2 pasos 2–5).
-- Reiniciar el PC al final de la sesión; en la 004 verificar autoarranque: Rainmeter, Windhawk (rótulo «01 ACCESS»,
-  Peek), Sound Keeper, `StartMenu.exe` (HKLM Run).
+- Reiniciar el PC al terminar esta sesión.
+- Al volver del viaje (~2027-01-17): «Al volver» del README de `Documents/dev/commit-queue`.
 
 ## Estado
 - **Hecho:**
-  - Skills de la sesión decididas (`decisions/log.md`, sesión 003). Sin skills externas (no existen para esto).
-  - **Sonidos v3** adoptados por Alonso tras oír los pares; `working` va **dentro de `boot.wav`** (450 ms, ganancia
-    0,3). `make_sounds.py` con un solo set; sin `--preview`. Commit `07f4e64`.
-  - **Diseño fino del menú aprobado** (spec, sección 2, «Detalle aprobado»): banda en bloques numerados, título
-    LIBRARY COMPUTER, rótulos de nave + número en la columna 2, píldoras dorado/lila, ENTER QUERY, POWER DOWN,
-    sonidos click/hover/confirm, sin animación ni sombra, fijados + recientes, sin fijados de entrada.
-  - Investigación del botón (`../sources/investigacion-boton-inicio.md`, Fable) y auditoría de Aero Peek
-    (`../sources/auditoria-aero-peek.md`, Opus, condicional).
-  - Tarea 1: `tools/make_menu_art.py` (+ `--selftest`) → `openshell/skin/*.png` y
-    `windhawk/assets/start-01-access-v1.png`. Commit `6bb0f6f`.
-  - Tarea 2: `openshell/skin/skin.txt`, `skin.rc`, `openshell/build-skin.ps1` → `openshell/LCARS.skin7` (22 528 B,
-    reproducible, sha256 `717212…11e0`). Commit `fb079da`.
-  - Tarea 3: `taskbar-styler.json` (constante `startLabel`, 3 reglas al final, regla vieja de hover quitada),
-    `install-mods.ps1` (reescribe `startLabel` desde `$PSScriptRoot`; Aero Peek 1.0.2 con `hoverDelay=500`),
-    `mods.md`. `-Check` correcto. Commit `b56f5a1`.
-- **En curso:** Tarea 4 (revisión adversaria del instalador antes del UAC).
-- **Falta:** UAC e instalación; Tareas 5–7; audio con los Tune 770NC; reinicio.
+  - **Sub-proyecto 1 (audio) cerrado:** Sound Keeper `sleepy`/Fluctuate sirve en los dos JBL (Go 3 y Tune 770NC,
+    prueba en frío de 2 min); **sonidos v3** adoptados, `working` dentro de `boot.wav` (`07f4e64`).
+  - **Sub-proyecto 2 (menú Inicio Win7) cerrado:** Open-Shell 4.4.198 (solo menú, pin, `Update=0`), skin
+    `LCARS.skin7` (arte de `tools/make_menu_art.py`), `openshell/settings.xml`, rótulo «01 ACCESS», POWER DOWN,
+    Aero Peek 1.0.2, menú contextual clásico. `tools/test-menu.ps1` 6/6; presupuesto **25,0 MB privados, 0,03 % CPU**.
+  - **Arreglo de seguridad** en `install-mods.ps1` (ACL de las DLL de los mods; `ce30ae2`).
+  - Commits de la sesión: `07f4e64` … `b039a91` (sonidos, arte, skin, styler, instalador, ajustes, prueba, arreglos).
+- **Falta (fase 2):** sub-proyectos 3 (centro), 4 (pantalla 2), 5 (notificaciones), 6 (Player, espera Rainmeter 5.0).
+- **Observación:** `explorer.exe` midió 344,7 MB privados en la medición final (140 MB justo tras reiniciarlo); no
+  cuenta en el presupuesto, pero vigilarlo tras el reinicio.
 
 ## Agentes de la sesión
 | Agente | Modelo | Escribió | Estado |
 |---|---|---|---|
 | `aeae6b8263e1e6a69` | Opus | `../sources/auditoria-aero-peek.md` | terminado |
 | `aff2dae6889bd1ace` | Fable | `../sources/investigacion-boton-inicio.md` | terminado |
-| `a84e2dfcd2f95e2c8` | Opus | nada (revisión adversaria de `tools/install-openshell.ps1`, solo informe) | en curso |
+| `a84e2dfcd2f95e2c8` | Opus | nada (revisión adversaria de `tools/install-openshell.ps1`, solo informe) | terminado |
 
-Ventana de 5 h al 63 % cuando se lanzó el revisor (reinicio 04:10): no lanzar más agentes hasta bajar de ~60 %.
 
 ---
 
@@ -73,6 +59,15 @@ Ventana de 5 h al 63 % cuando se lanzó el revisor (reinicio 04:10): no lanzar m
   texto con barras invertidas usar la herramienta Edit/Write o `chr(92)`.
 - `rm -rf preview` lo bloqueó el clasificador de permisos: la carpeta `preview/` (local, ignorada) quedó.
 - `gcc` mete la hora en el PE: cada compilación cambiaba `LCARS.skin7`. Se agregó `--no-insert-timestamp`.
+
+- **Primer UAC perdido:** `IsInRole('Administrators')` da falso en Windows en español; el script salió con 2 sin
+  instalar nada y hubo que pedir otro UAC. Usar `[Security.Principal.WindowsBuiltInRole]::Administrator`.
+- **Menú contextual clásico sin efecto** la primera vez: `Set-Value` no escribía el valor vacío (compara `"$a" -ne "$b"`).
+- **Shift+Win no se detectaba:** en 25H2 el menú nativo es una `CoreWindow` de `SearchHost`, no de
+  `StartMenuExperienceHost`, y el filtro de ventanas visibles/no *cloaked* la descartaba: se mira el primer plano.
+- **Peek no saltaba con `SetCursorPos`:** XAML necesita movimiento real (`mouse_event` MOVE|ABSOLUTE).
+- **POWER DOWN cortado:** tres intentos de relleno sin efecto antes de leer `MenuPaint.cpp:2311`: al dibujar se resta
+  el relleno del ícono, que al medir no se cuenta. Leer el código antes de probar a ciegas.
 
 ## Datos para seguir (verificados en el código de Open-Shell v4.4.198)
 - `StartMenu.exe -xml <ruta>` importa, pide recargar al menú si corre y sale; **corta la ruta en el primer espacio**

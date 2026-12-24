@@ -66,3 +66,11 @@ Código de `ramensoftware/windhawk` en el tag v1.7.3, carpeta `src/vscode-windha
 
 Los clones y descargas de las auditorías quedaron en el scratchpad de la sesión 001 (efímero): para volver a
 mirarlos, clonar el tag de nuevo.
+
+## Investigación de la sesión 003 (2026-12-06)
+
+| Archivo | Lo esencial |
+|---|---|
+| `investigacion-boton-inicio.md` (Fable) | Selector del ícono de Inicio (con y sin `Grid`); texto solo con PNG (`ImageBrush` en el `TaskListButtonPanel`, con `Width=150`); gana la última regla del styler; con Open-Shell el hover sobre Inicio se pierde (#1676). |
+| `auditoria-aero-peek.md` (Opus) | `taskbar-show-desktop-button-aero-peek` 1.0.2, **condicional**: DLL sha256 `e8a30ab9…28431`, solo `explorer.exe`, sin red; `hoverDelay` explícito; Peek activado en Windows (`EnableAeroPeek=1`). |
+| Código de Open-Shell v4.4.198 (clon disperso en el scratchpad de la sesión 003, efímero) | Formato de `settings.xml` (`Lib/Settings.cpp`), argumentos de `StartMenu.exe`, `StartMenuL10N.ini`, medición del botón de apagado (`MenuPaint.cpp:2311`). Para volver a mirarlo: clonar el tag. |

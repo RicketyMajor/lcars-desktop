@@ -1,6 +1,8 @@
 # Plan: fase 2, sub-proyecto 2 (menú Inicio estilo Windows 7)
 
-> **Avance (2026-12-06, sesión 003):** Tareas 1–3 hechas (commits `6bb0f6f`, `fb079da`, `b56f5a1`). Tarea 4: paso 1 hecho (script escrito, con el parche de `StartMenuL10N.ini` ya incluido), paso 2 (revisión adversaria) en curso. Tareas 5 y 6: `settings.xml`, sección 6 de `install.ps1` y `test-menu.ps1` escritos, sin probar ni commit. Detalle y datos verificados: `../handoff/handoff-003-menu-inicio.md`.
+> **Hecho (sesión 003, 2026-12-06):** las 7 tareas. Desviaciones y hallazgos en `../decisions/log.md` (entrada
+> «Sub-proyecto 2 cerrado») y en `../handoff/handoff-003-menu-inicio.md`. El código final es el del repo (los bloques
+> «Archivo:» de abajo son la primera versión).
 
 > **Para quien ejecute:** tareas en orden, casillas `- [ ]`. Spec: `2026-12-06-fase2-design.md`, sección 2 (con su
 > «Detalle aprobado»). Fuentes: `../sources/investigacion-openshell-win7.md`, `../sources/auditoria-openshell.md`,

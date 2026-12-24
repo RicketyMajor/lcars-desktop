@@ -1,5 +1,33 @@
 # Registro de decisiones (lo más nuevo arriba)
 
+## 2026-12-06: Sub-proyectos 1 (audio) y 2 (menú Inicio) cerrados (sesión 003)
+
+**Decisión:**
+- **Audio:** Sound Keeper se queda en el modo por defecto (`sleepy`, Fluctuate): los Tune 770NC oyeron hover y click
+  tras 2 min de silencio, igual que el Go 3. No se prueban `sine` ni `pink`.
+- **Menú:** Open-Shell 4.4.198 instalado con un UAC (`tools/install-openshell.ps1`), skin `LCARS.skin7`, ajustes en
+  `openshell/settings.xml` aplicados por `install.ps1`. Ajustes de la crítica visual: `MinMainHeight=12` (con 20 el
+  menú subía hasta la cabecera y dejaba un hueco), texto de POWER DOWN en negro, `Shutdown_icon_padding=0,3,0,3`
+  (Open-Shell resta el relleno del ícono al dibujar pero no al medir: cortaba «POWER DO…», como compensa Midnight7),
+  sin el fijado de fábrica `startscreen.lnk`. Rótulo del botón con `Width=150` en el panel (medía 52 px y salía
+  «01 AC»); costó un segundo UAC porque los ajustes del styler están en HKLM.
+- **Seguridad (arreglo de algo de la sesión 001):** `install-mods.ps1` movía las DLL desde `TEMP` conservando su ACL,
+  que daba Modificar al grupo `CodexSandboxUsers` y a un SID huérfano sobre DLL que corren en `explorer.exe`. Ahora
+  resetea la ACL a la de la carpeta y vuelve a verificar el sha256 después; las DLL existentes se arreglaron.
+- **Revisión adversaria** del instalador (Opus, contexto limpio): 11 hallazgos, 9 corregidos (log de errores, winget
+  `--silent`, códigos de salida, parche del `.ini` atómico que conserva los LF, `2>$null` con `Stop`, `-Remove`),
+  1 aceptado (install-mods reescribe los ajustes en cada corrida: el repo manda) y 1 ruido. Segunda opinión con otro
+  modelo: ofrecida, Alonso la saltó.
+
+**Razón:** prueba `tools/test-menu.ps1` 6/6; `install-openshell.ps1 -Check` 0; presupuesto 25,0 MB privados y
+0,03 % de CPU (StartMenu 3,5 MB); capturas de menú, Peek (con movimiento real del mouse) y menú contextual clásico.
+
+**Rechazado:** dejar el rótulo cortado hasta otra sesión; buscar un hover para el botón (Open-Shell #1676).
+
+**Trampas nuevas:** `IsInRole('Administrators')` da falso en Windows en español (usar `WindowsBuiltInRole`); el
+menú nativo de Inicio en 25H2 es una `CoreWindow` de `SearchHost`; `SetCursorPos` no dispara eventos de puntero
+XAML (Peek): usar `mouse_event` con movimiento; `Set-Value` de `install.ps1` no distingue valor vacío de inexistente.
+
 ## 2026-12-06: Sesión 003, arranque: skills, sonidos v3 y detalle del menú Inicio
 
 **Decisión:**

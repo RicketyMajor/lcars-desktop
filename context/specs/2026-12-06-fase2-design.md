@@ -1,8 +1,8 @@
 # Spec: fase 2 de lcars-desktop (diseño)
 
 > Estado: **aprobado** por Alonso el 2026-12-06 (brainstorming, sesión 002) · Dueño: Alonso
-> Avance (cierre de la sesión 002): sub-proyecto 1 **en curso** (plan `2026-12-06-plan-fase2-1-audio.md`: falta la
-> prueba con los audífonos Tune 770NC y el cierre); 2–6 pendientes; el 6 espera Rainmeter 5.0 estable.
+> Avance (sesión 003, 2026-12-06): **sub-proyectos 1 (audio) y 2 (menú Inicio) hechos y verificados**; 3–6
+> pendientes; el 6 espera Rainmeter 5.0 estable. Evidencia: `../handoff/handoff-003-menu-inicio.md`.
 > Reemplaza a `fase-2-borrador.md` (queda como historia). Base: `2026-12-05-lcars-desktop-design.md` (fase 1).
 > Investigación: `../sources/investigacion-{pantalla2-fondo,centro-y-pantalla2,openshell-win7}.md`,
 > `../sources/auditoria-soundkeeper.md`, `../sources/sonidos-star-trek.md`. Decisiones: `../decisions/log.md`.
