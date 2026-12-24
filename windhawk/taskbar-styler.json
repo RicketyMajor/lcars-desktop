@@ -84,7 +84,8 @@
     {
       "target": "Taskbar.ExperienceToggleButton#LaunchListButton[AutomationProperties.AutomationId=StartButton] > Taskbar.TaskListButtonPanel",
       "styles": [
-        "Background:=<ImageBrush Stretch=\"None\" ImageSource=\"$startLabel\" />"
+        "Background:=<ImageBrush Stretch=\"None\" ImageSource=\"$startLabel\" />",
+        "Width=150"
       ]
     },
     {
