@@ -33,3 +33,10 @@
 - **Cronómetro orbital**: reloj en forma de sistema estelar (cada órbita marca hora, minuto o día).
 - **`.skin7`**: skin de Open-Shell para el estilo Windows 7 (dos columnas); DLL de recursos compilado con `windres` + `gcc`.
 - **`!ZPos`**: bang de Rainmeter que cambia la posición Z de una skin (2 = siempre encima; −2 = en el escritorio); se guarda.
+- **Cortes (9-slice)**: un fondo de skin se divide en 3×3 (o 6×3 en dos columnas); las esquinas no se estiran y las
+  filas/columnas de 1 px sí. El arte de `tools/make_menu_art.py` se dibuja con esos cortes.
+- **Emblema (Open-Shell)**: imagen fija que la skin pinta sobre el fondo, alineada a un borde (el título LIBRARY COMPUTER).
+- **`StartMenuL10N.ini`**: textos del menú por idioma en `Program Files\Open-Shell`; de ahí sale el rótulo del botón de apagado.
+- **Aero Peek**: al dejar el mouse en la esquina «Mostrar escritorio», las ventanas se ocultan y se ve el escritorio.
+- **Menú contextual clásico**: el clic derecho completo de Windows 10, sin el «Mostrar más opciones» de Windows 11.
+- **SearchHost**: proceso dueño de la ventana del menú Inicio nativo en Windows 11 25H2.

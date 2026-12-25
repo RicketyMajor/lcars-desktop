@@ -2,7 +2,7 @@
 
 - Windows 11 Pro 25H2, build 26200.7171 · i5-12400 · 16 GB RAM · RTX 3060 · 1 monitor 1920×1080 @ 74 Hz (Samsung).
   **Corrección (2026-12-06):** son dos monitores 1920×1080, Samsung C32R50x y CHL C22X3F; el principal en (0,0) y
-  el secundario a la izquierda, en (−1920, 84). **Corrección 2026-12-06:** son dos (Samsung C32R50x y CHL C22X3F, ambos 1920×1080; el secundario a la izquierda).
+  el secundario a la izquierda, en (−1920, 84).
 - Modo oscuro (apps y sistema), transparencia desactivada, color de acento sin aplicar a la barra.
 - Instalado: **StartAllBack 3.9.29** (a desinstalar), **Wallpaper Engine**. No instalados: Windhawk, Rainmeter, Open-Shell.
 - `winget` v1.29 disponible. Sin scoop.
@@ -45,3 +45,17 @@ Respaldo: `reg export HKCU\Software\StartIsBack` antes de desinstalar (pendiente
 - **Wallpaper Engine desinstalado** por Alonso.
 - Salidas de audio: JBL Go 3 (parlante) y JBL Tune 770NC (audífonos), ambos Bluetooth (adaptador Barrot 5.4).
 - Strawberry Perl trae `windres` 2.40 y `gcc` 13.1 (para compilar la skin de Open-Shell).
+
+## Estado tras la sesión 003 (2026-12-06)
+
+- **Open-Shell 4.4.198** (solo el menú; `winget pin`; `HKLM\SOFTWARE\OpenShell\OpenShell` `Update=0`), autoarranque por
+  `HKLM\...\Run` y el *hook* COM del instalador. Skin `C:\Program Files\Open-Shell\Skins\LCARS.skin7` (escribible por
+  Usuario); `StartMenuL10N.ini` con `Menu.Shutdown = POWER DOWN` (original en `backup/StartMenuL10N.ini.orig`).
+  Ajustes de `openshell/settings.xml` en `HKCU\Software\OpenShell\StartMenu\Settings`; sin fijados de entrada.
+- **Windhawk**: tres mods (`windows-11-taskbar-styler` 1.11.2 con el rótulo «01 ACCESS», `taskbar-icon-size` 1.3.11,
+  `taskbar-show-desktop-button-aero-peek` 1.0.2); ACL de sus DLL reseteada a la de la carpeta.
+- **HKCU**: menú contextual clásico (`Classes\CLSID\{86ca1aa0-…}\InprocServer32` con valor vacío) y
+  `Software\Microsoft\Windows\DWM` `EnableAeroPeek=1`.
+- **Sonidos v3** en `rainmeter/LCARS/@Resources/Sounds` (mismo esquema «LCARS»). Carpeta local `preview/` sobrante
+  (ignorada por git; se puede borrar).
+- Presupuesto de la capa: 25,0 MB privados, 0,03 % de CPU. Último arranque del PC antes del reinicio: 2026-11-22.

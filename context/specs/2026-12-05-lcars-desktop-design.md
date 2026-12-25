@@ -63,6 +63,9 @@ Se enlaza con una *junction* desde `Documentos\Rainmeter\Skins\LCARS`, así el r
 - Referencia de técnica: `2bndy5/LCARS-Door-Rainmeter-Skin` (MIT). No se copian sus binarios ni su fuente.
 
 ### C. Open-Shell (`openshell/`, fase 2)
+
+> **Reemplazado** por `2026-12-06-fase2-design.md`, sección 2: estilo **Windows 7** de dos columnas y botón
+> **nativo** rotulado «01 ACCESS» (no una columna ni botón propio). Hecho en la sesión 003.
 - `skin/`: descriptor de la skin (texto) + bitmaps; `build.ps1` compila `LCARS.skin7` (DLL de recursos, `windres` + `gcc`).
 - Límites del formato (investigación): admite el codo en la esquina, pero no huecos interiores ni `fullalpha`.
 - `settings.xml`: ajustes exportados (estilo clásico de una columna, skin LCARS, botón propio, tecla Win).
@@ -132,7 +135,8 @@ Rainmeter (lo registra su instalador; carga el layout `LCARS`), Windhawk (su tar
 - [x] Esquema «LCARS» aplicado (16 valores en `HKCU\AppEvents`). Los 8 eventos resuelven y suenan con `PlaySound` (2026-12-06). Con salida Bluetooth y el motor de audio en reposo, el inicio del primer sonido puede perderse (ver handoff 002).
 - [x] Presupuesto: **18,2 MB privados** (≤ 40) y **0,02 % de CPU** (< 1), medido con `tools/medir.ps1` el 2026-12-06.
 - [x] Repo público con README de instalación y captura; los commits están en la cola (rama `lcars`, salen desde 2026-12-06).
-- [ ] (Fase 2) Menú Inicio Open-Shell con skin LCARS y botón propio; Player; notificaciones LCARS.
+- [x] (Fase 2) Menú Inicio Open-Shell con skin LCARS (sesión 003; estilo Win7 y botón nativo, ver la spec de fase 2).
+- [ ] (Fase 2) Player; notificaciones LCARS; centro y pantalla 2 (spec de fase 2, sub-proyectos 3–6).
 
 ## Fuera de alcance
 Reemplazar `explorer.exe`; varios monitores; estilizar el Explorador de archivos; cursores e íconos; voz;

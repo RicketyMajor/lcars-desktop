@@ -5,12 +5,12 @@
 ## Qué es
 Una capa de interfaz estilo **LCARS de Star Trek: TNG** sobre Windows 11 que reemplaza a StartAllBack (de pago).
 Se arma con herramientas libres, cada una dueña de una capa:
-- **Windhawk**: la barra de tareas (y, en fase 2, las notificaciones);
+- **Windhawk**: la barra de tareas (rótulo «01 ACCESS» en Inicio, Aero Peek) y, más adelante, las notificaciones;
 - **Rainmeter**: el marco del escritorio con codos, la cabecera con fecha estelar, los lanzadores, la telemetría y el
   ambiente;
-- **Open-Shell**: el menú Inicio con skin propia (fase 2);
+- **Open-Shell** 4.4.198: el menú Inicio estilo Windows 7 con skin LCARS propia (`openshell/`, sesión 003);
 - **Windows**: el esquema de sonidos sintetizados propios, la fuente Antonio y el fondo negro;
-- **Sound Keeper** (fase 2): mantiene despierta la salida de audio Bluetooth para que no se pierdan los sonidos cortos.
+- **Sound Keeper** 1.3.6: mantiene despierta la salida de audio Bluetooth para que no se pierdan los sonidos cortos.
 La fase 2 suma una **segunda pantalla** ambiental y un esquema del PC en el centro (`../specs/2026-12-06-fase2-design.md`).
 
 Repo público: `RicketyMajor/lcars-desktop`. Carpeta local: `Documents/dev/star-trek-interface`.

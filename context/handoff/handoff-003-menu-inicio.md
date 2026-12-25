@@ -15,6 +15,7 @@
 
 ## Pendiente para Alonso
 - Reiniciar el PC al terminar esta sesión.
+- Opcional: borrar la carpeta local `preview/` del repo (sobrante de la vista previa v3; a Claude se lo bloqueó el permiso).
 - Al volver del viaje (~2027-01-17): «Al volver» del README de `Documents/dev/commit-queue`.
 
 ## Estado
@@ -39,6 +40,11 @@
 
 
 ---
+
+## Meta
+Cerrar el audio de la fase 2 (Sound Keeper y la elección v2/v3) y construir el sub-proyecto 2: menú Inicio estilo
+Windows 7 con skin LCARS, botón «01 ACCESS», menú contextual clásico y Aero Peek, con un solo UAC y dentro del
+presupuesto. Las dos metas se cumplieron; el UAC terminaron siendo tres (ver «Lo que no funcionó»).
 
 ## Lo que funcionó
 - Reproducir los pares v2→v3 con un script (`pares.ps1` en el scratchpad) anunciando cada grupo en el chat antes de
@@ -84,3 +90,42 @@
 ## Decisiones clave
 `../decisions/log.md`, entrada «2026-12-06: Sesión 003, arranque…» (skills, sonidos v3, `working` en `boot`, botón
 estático, skin con arte embebido y archivo escribible).
+
+## Verificación de cierre
+- `git status` limpio; `git log queue/lcars..main` vacío tras el push (`d6a83fa` y este cierre).
+- `tools/test-menu.ps1` 6/6; `tools/install-openshell.ps1 -Check` 0; `tools/install-soundkeeper.ps1 -Check` 0;
+  `make_sounds.py --selftest` y `make_menu_art.py --selftest` ok; `build-skin.ps1` reproduce los mismos bytes.
+- Nada colgado de la terminal: `StartMenu.exe` lo arrancó el *hook* COM del Explorador (sobrevivió al segundo
+  reinicio del Explorador); los UAC fueron procesos aparte. Ventanas de prueba (Bloc de notas, Explorador) cerradas.
+- No verificado aún: el arranque tras reiniciar el PC (sesión 004).
+
+## Arranque rápido
+```
+cd C:\Users\Usuario\Documents\dev\star-trek-interface
+powershell -ExecutionPolicy Bypass -File tools\install-openshell.ps1 -Check   # Open-Shell, skin, pin, Update=0, corriendo
+powershell -ExecutionPolicy Bypass -File tools\install-soundkeeper.ps1 -Check
+powershell -ExecutionPolicy Bypass -File tools\test-menu.ps1                  # mueve el mouse y teclea: escritorio libre
+powershell -ExecutionPolicy Bypass -File tools\medir.ps1 -Seconds 60          # <= 40 MB privados, < 1 % CPU
+python tools\make_menu_art.py; powershell -File openshell\build-skin.ps1 -Deploy   # retocar la skin sin UAC
+git push queue main:lcars                                                     # NUNCA a origin
+```
+
+## Hoja de ruta
+- **Fase 2, en orden** (`../specs/2026-12-06-fase2-design.md`): ~~1 audio~~ · ~~2 menú Inicio~~ · **3 centro** (`Bay` +
+  `Core` con el esquema del PC; absorbe `Telemetry`) · 4 pantalla 2 ambiental (grupo `LCARS\Aux` en `@2`, guarda de
+  monitor, estrellas solo en la 2) · 5 notificaciones LCARS (`windows-11-notification-center-styler` 1.8; pide UAC por
+  HKLM) · 6 Player (cuando salga Rainmeter 5.0 estable; hoy RC2).
+- **Pulido pendiente de esta sesión:** captura nueva para `docs/screenshot.png` del README (la actual tiene 9
+  lanzadores y no muestra el menú; tomarla con el escritorio libre); borrar la carpeta local `preview/`.
+- **Para el futuro** (spec, «Para el futuro»): Alt+Tab estilo Windows 7 (`win-7-8-alt-tab-recreation`, auditar y
+  medir), barrido de arranque, independencia de resolución, GIF del arranque para el README, hover en el botón Inicio
+  (solo con el botón propio de Open-Shell; Open-Shell #1676).
+- **Al volver del viaje (~2027-01-17):** «Al volver» del README de `Documents/dev/commit-queue`.
+
+## Enlaces
+- https://github.com/RicketyMajor/lcars-desktop (público; se llena por la cola)
+- https://github.com/Open-Shell/Open-Shell-Menu/tree/v4.4.198 (código leído: `Src/StartMenu/StartMenu.cpp`,
+  `StartMenuDLL/{MenuContainer,MenuPaint,SettingsUI,SkinManager}.cpp`, `Lib/Settings.cpp`, `StartMenuL10N.ini`)
+- https://github.com/ramensoftware/windhawk-mods (`mods/windows-11-taskbar-styler.wh.cpp` @ `6f3d1264` = 1.11.2)
+- https://github.com/rainmeter/rainmeter/releases (vigilar la 5.0 estable para el Player)
+- `Documents/dev/commit-queue/README.md` (cola y «Al volver»)
