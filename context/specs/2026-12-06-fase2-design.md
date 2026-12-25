@@ -1,8 +1,9 @@
 # Spec: fase 2 de lcars-desktop (diseño)
 
 > Estado: **aprobado** por Alonso el 2026-12-06 (brainstorming, sesión 002) · Dueño: Alonso
-> Avance (sesión 003, 2026-12-06): **sub-proyectos 1 (audio) y 2 (menú Inicio) hechos y verificados**; 3–6
-> pendientes; el 6 espera Rainmeter 5.0 estable. Evidencia: `../handoff/handoff-003-menu-inicio.md`.
+> Avance (sesión 004, 2026-12-06): **sub-proyectos 1 (audio) y 2 (menú Inicio) hechos y verificados**; el 3
+> (centro) con diseño fino aprobado; 4–6 pendientes; el 6 espera Rainmeter 5.0 estable. Evidencia:
+> `../handoff/handoff-003-menu-inicio.md`.
 > Reemplaza a `fase-2-borrador.md` (queda como historia). Base: `2026-12-05-lcars-desktop-design.md` (fase 1).
 > Investigación: `../sources/investigacion-{pantalla2-fondo,centro-y-pantalla2,openshell-win7}.md`,
 > `../sources/auditoria-soundkeeper.md`, `../sources/sonidos-star-trek.md`. Decisiones: `../decisions/log.md`.
@@ -94,6 +95,43 @@ Cada uno tiene su plan propio (`writing-plans`) y su verificación. El orden lo 
   y el futuro Player.
 - **Criterios**: el centro deja de estar vacío; los valores coinciden con los de hoy (CPU, RAM, disco, red, GPU);
   no hay medidas duplicadas; skins partidas; presupuesto ok.
+- **Detalle aprobado (brainstorming, sesión 004, 2026-12-06)**:
+  - **Bahía en corchete** (x 190–1480, y 180–1000): columna de ~90 px a la izquierda con **dos codos** (arriba y
+    abajo; R 30 / Ri 15, barras de ~20 px), bloques numerados en la columna (`01-0472`…), abierta a la derecha.
+    Barra superior en segmentos que termina en el título **MAIN COMPUTER · ACCESS 4471** (Antonio, a la derecha).
+    Barra inferior con dos píldoras de datos reales: **UPTIME** `13:04:22` (medida `Uptime`, días si los hay) y
+    **LINK ONLINE / OFFLINE** (`SysInfo INTERNET_CONNECTIVITY`; OFFLINE en rojo). Contar procesos se descartó: no
+    hay medida nativa y las salidas (PDH → CLR, o `tasklist` periódico) rompen el presupuesto.
+  - **Esquema tipo placa** (disposición física, vista de arriba), en **contorno fino + pestaña LCARS de color** con
+    el nombre en negro. Pestañas con nombre de la nave y el hardware real en chico debajo:
+    PRIMARY PROCESSOR (durazno; `I5-12400 · 12 THREADS`), MEMORY BANKS (lila; `DIMM 1-2 · 16 GB`, con los dos
+    módulos dibujados), VISUAL PROCESSOR (dorado; `RTX 3060 · 12 GB`), DATA STORAGE (`Bell`), COMM LINK
+    (`Hopbush`; `ETHERNET · 1 GBPS`). Arriba CPU y memoria; en medio el bus **OPTICAL DATA NETWORK**; abajo GPU,
+    discos y red. El bus reemplaza al «nodo central» de arriba (desviación aceptada: lo pide la placa).
+  - **Valores en barras segmentadas** (10 segmentos, a pasos), encendidos en celeste sobre el riel oscuro, cifra a
+    la derecha. **CPU**: 12 columnas verticales (una por hilo, `Processor=1..12`) más el total. **Memoria**: barra
+    + `usado/16 GB`. **GPU**: LOAD, VRAM y TEMP. **Discos**: C, D y la unidad de **Google Drive buscada por su
+    etiqueta** entre G: y H: (la letra cambia); un disco ausente dice OFFLINE. **Red**: historial de 60 s (entrada
+    y salida, un paso por segundo) + cifras.
+  - **Pistas** de cada componente al bus: tenues en reposo, **encendidas con actividad real** (CPU ≥ 20 %, GPU ≥
+    20 %, memoria ≥ 75 %, red ≥ 100 KB/s). Los discos no tienen medida de actividad sin PDH: su pista solo cambia en
+    alerta.
+  - **Alertas** con histéresis: CPU o memoria > 90 % (apaga < 85 %), disco > 90 % lleno, GPU > 85 °C (apaga
+    < 80). Segmentos en rojo, la pestaña **parpadea a pasos de 1 s** y `alert.wav` **suena una vez por cruce**
+    (también al arrancar si ya está sobre el umbral).
+  - **Clic** en las pestañas (sonido de clic y hover como los lanzadores): PROCESSOR, MEMORY y VISUAL → Administrador
+    de tareas; DATA STORAGE → Este equipo; COMM LINK → Conexiones de red. Solo las pestañas reciben el clic; el
+    resto de la bahía deja pasar el clic al escritorio.
+  - **Panel derecho**: el `Ambient` sube a donde estaba la telemetría (y 176) con una pestaña **DATA STREAM 03**;
+    abajo queda libre para el Player.
+  - **Arquitectura**: dos skins nuevas. **`Bay`** estática (`Update=-1`: columna, codos y bloques numerados; ventana
+    angosta) y **`Core`** (`Update=1000`: placa, barras de la bahía, título y **todas** las medidas). `Telemetry` se
+    borra del repo y del layout. `nvidia-smi` sigue cada 10 s, discos cada 60 s. Estimado +4 MB privados.
+    Rechazado: una skin por componente (menos memoria, pero pistas y alertas exigen órdenes entre skins) y la placa
+    como PNG generado (misma memoria, más pasos por ajuste).
+  - **Prueba**: `tools/test-core.ps1` (skins activas y `Telemetry` fuera, sin medidas duplicadas, valores contra
+    Windows y `nvidia-smi`, alertas forzadas bajando los umbrales, clic en una pestaña) + captura con crítica visual
+    (`impeccable`) + `medir.ps1`.
 
 ### 4. Pantalla 2 ambiental
 - Grupo **`LCARS\Aux`** posicionado con `@2` en el layout: marco **espejado** (columna a la derecha, pegada a la

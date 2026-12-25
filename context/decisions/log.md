@@ -1,5 +1,28 @@
 # Registro de decisiones (lo más nuevo arriba)
 
+## 2026-12-06: Sesión 004, arranque: skills y diseño fino del centro (sub-proyecto 3)
+
+**Decisión:**
+- **Sin reinicio todavía:** el PC no se reinició tras la sesión 003 (último arranque 2026-11-22); la verificación del
+  arranque pasa a la sesión 005, tras el reinicio que Alonso hace al cerrar esta.
+- **Skills:** fijas `context-manager`, `brainstorming`, `writing-plans`, `commit`, `verify-and-stop`; opcionales
+  elegidas por Alonso: `impeccable` (crítica visual), `systematic-debugging`, `dataviz` (criterio para barras e
+  historial) y `code-review` al cierre. Búsqueda en internet: sigue sin existir skill para Rainmeter ni LCARS; no se
+  instala nada.
+- **Centro:** bahía en corchete (dos codos), esquema tipo **placa** en contorno + pestaña, rótulos de la nave con el
+  hardware real en chico, barras segmentadas, 12 columnas de CPU, pistas que se encienden con actividad real, red
+  con historial de 60 s, discos C, D y Google Drive (por etiqueta), alertas con color + sonido una vez + parpadeo,
+  clic en las pestañas, barra inferior UPTIME + LINK, `Ambient` arriba a la derecha. Arquitectura `Bay` + `Core`.
+  Detalle en `../specs/2026-12-06-fase2-design.md`, sección 3.
+
+**Razón:** cada punto lo eligió Alonso entre 2–4 opciones con vista previa ASCII (5 rondas). La arquitectura de dos
+skins es la más simple que no duplica medidas; la columna de la bahía va en su propia ventana angosta para que el
+corchete no se vuelva un mapa de bits de toda la bahía.
+
+**Rechazado:** contar procesos en la barra inferior (sin medida nativa; PDH mete el CLR, `tasklist` periódico cuesta
+más CPU que la capa entera; Claude lo había llamado «barato» y se corrigió antes de aprobar); una skin por
+componente; la placa como PNG; actividad de disco (exige PDH); el nodo central de la spec (lo reemplaza el bus).
+
 ## 2026-12-06: Sub-proyectos 1 (audio) y 2 (menú Inicio) cerrados (sesión 003)
 
 **Decisión:**
