@@ -110,7 +110,7 @@ Check 'gpu-vram' (Near $d.vram $smi[2] 500) "$($d.vram) vs $($smi[2]) MB"
 Check 'gpu-load' (Near $d.gpu 50 50) "$($d.gpu) %"
 Check 'network' ((Near $d.netin 0 1e10) -and (Near $d.netout 0 1e10) -and [double]$d.netin -ge 0) "in $($d.netin) out $($d.netout) B/s"
 $up = ((Get-Date) - $os.LastBootUpTime).TotalSeconds
-Check 'uptime' (Near $d.upsec $up 5) ('{0} vs {1:N0} s' -f $d.upsec, $up)
+Check 'uptime' (Near $d.upsec $up 15) ('{0} vs {1:N0} s (the dump is a few seconds older)' -f $d.upsec, $up)
 $nlm = [Activator]::CreateInstance([Type]::GetTypeFromCLSID('DCB00C01-570F-4A9B-8D69-199FDBA5723B'))
 Check 'link' (($d.link -eq '1') -eq [bool]$nlm.IsConnectedToInternet) $d.link
 
