@@ -29,6 +29,12 @@
   monitor falta, la skin cae sobre el principal.
 - **Guarda de monitor**: medida `SysInfo` `NUM_MONITORS` que activa o desactiva el grupo de skins de la pantalla 2.
 - **Bahía (bay)**: zona del centro enmarcada por un codo interior, con título; quita el vacío sin dibujos ajenos.
+  La nuestra es un corchete (skin `Bay`: columna con dos codos) y la llena la skin `Core`.
+- **Placa (board)**: el esquema del PC visto de arriba dentro de la bahía: cinco componentes con contorno y pestaña,
+  unidos por el bus OPTICAL DATA NETWORK.
+- **Pista (trace)**: la línea de cada componente al bus; tenue en reposo, celeste con actividad real, roja en alerta.
+- **`FadeDuration`**: ajuste por skin del `Rainmeter.ini`: el fundido propio de Rainmeter al mostrar una skin. Va en 0
+  porque las skins hacen su fundido a pasos (`Boot.inc`).
 - **Okudagrama**: panel seudocientífico de la serie (cifras, barras, curvas) sin datos reales.
 - **Cronómetro orbital**: reloj en forma de sistema estelar (cada órbita marca hora, minuto o día).
 - **`.skin7`**: skin de Open-Shell para el estilo Windows 7 (dos columnas); DLL de recursos compilado con `windres` + `gcc`.

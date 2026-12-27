@@ -59,3 +59,12 @@ Respaldo: `reg export HKCU\Software\StartIsBack` antes de desinstalar (pendiente
 - **Sonidos v3** en `rainmeter/LCARS/@Resources/Sounds` (mismo esquema «LCARS»). Carpeta local `preview/` sobrante
   (ignorada por git; se puede borrar).
 - Presupuesto de la capa: 25,0 MB privados, 0,03 % de CPU. Último arranque del PC antes del reinicio: 2026-11-22.
+
+## Estado tras la sesión 004 (2026-12-06, en curso)
+
+- **Rainmeter**: skins nuevas `Bay` (190,180) y `Core` (324,170); `Telemetry` retirada; `Ambient` en (1520,176) con
+  pestaña DATA STREAM 03. Layout con `FadeDuration=0` en las 7 skins. `Core` es dueña de todas las medidas
+  (`nvidia-smi` cada 10 s, ahora con `memory.total`).
+- Presupuesto de la capa en reposo: **33,5 MB privados** (Rainmeter 23,4), **0,07 % de CPU**. `explorer.exe` 530 MB
+  privados (no cuenta; vigilar).
+- El PC sigue sin reiniciarse (último arranque 2026-11-22).
