@@ -3,6 +3,15 @@
 Append-only. Cuando se cierra una sesión, la cabecera de estado anterior del README se mueve aquí. Consultar con
 `grep`, no leer entero.
 
+## Sesión 003 (2026-12-06): cerrada (falta el reinicio)
+- **Sub-proyecto 1 (audio) cerrado**: Sound Keeper sirve en los dos JBL; sonidos v3 adoptados (`working` en `boot`).
+- **Sub-proyecto 2 (menú Inicio Win7) cerrado**: Open-Shell + skin `LCARS.skin7`, «01 ACCESS», POWER DOWN, Aero Peek,
+  menú contextual clásico; `tools/test-menu.ps1` 6/6; capa 25,0 MB privados. Arreglo de seguridad en `install-mods.ps1`.
+- Siguiente (sesión 004): verificar el arranque tras el reinicio y empezar el sub-proyecto 3 (centro).
+- Agentes (terminados): Opus (auditoría Aero Peek), Fable (botón Inicio), Opus (revisión adversaria del instalador).
+
+Handoff: `handoff/handoff-003-menu-inicio.md`.
+
 ## Sesión 002 (2026-12-06): cerrada
 - Fase 1 cerrada salvo el reinicio: lanzadores 10/10 (`tools/test-launchers.ps1`, Steam incluido), esquema de
   sonidos verificado, presupuesto en **memoria privada ≤ 40 MB** (20,9 MB).

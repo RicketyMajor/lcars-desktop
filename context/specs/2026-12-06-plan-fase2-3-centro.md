@@ -1,5 +1,9 @@
 # Plan: fase 2, sub-proyecto 3 (centro de la pantalla principal)
 
+> **Avance (sesión 004):** tareas 1–4 hechas (`95561fd`); `test-core.ps1` 22/22. Desviaciones: medidas de pasos
+> renombradas a `…Step` (choque de nombres sin mayúsculas), tolerancia de `uptime` 15 s. Abierto: fundido congelado
+> al cargar varias skins (handoff 004). Faltan las tareas 5 y 6.
+
 > **Para quien ejecute:** tareas en orden, casillas `- [ ]`. Spec: `2026-12-06-fase2-design.md`, sección 3 (con su
 > «Detalle aprobado, sesión 004»). Investigación: `../sources/investigacion-centro-y-pantalla2.md`. Los bloques
 > precedidos por «Archivo:» son el contenido inicial de ese archivo; se sacan al repo con `extract.py` (scratchpad).

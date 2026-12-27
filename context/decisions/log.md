@@ -1,5 +1,27 @@
 # Registro de decisiones (lo más nuevo arriba)
 
+## 2026-12-06: Sub-proyecto 3: tareas 1–4 (sesión 004, en curso)
+
+**Decisión:**
+- **Alerta de CPU sobre el promedio de 5 s** (`mCPUa`, `AverageSize=5`), no sobre la lectura de 1 s: abrir un
+  programa sube la CPU al 100 % un instante y haría sonar `alert.wav` cada vez. Memoria, discos y temperatura cambian
+  lento y usan la lectura directa.
+- **Medidas de pasos con sufijo `Step`** (`mCPUStep`, `mT1Step`…): los nombres de sección de Rainmeter no distinguen
+  mayúsculas y `mTemps` pisaba a `mTempS` (las barras de GPU salían llenas).
+- **Rótulos de hardware y umbrales en `Variables.inc`** (repo público: quien lo use cambia sus etiquetas ahí).
+- **Gancho de prueba `mDump`** en `Core` (deshabilitado; `test-core.ps1` lo habilita y lee
+  `%APPDATA%\Rainmeter\lcars-core-dump.ini`). Tolerancia de `uptime` 15 s (el volcado es unos segundos anterior).
+- **VRAM total desde `nvidia-smi`** (`memory.total` en la misma llamada), sin fijar 12 GB en el código.
+- **Fundido congelado** (abierto): primer intento, `FadeDuration=0` en el layout para que Rainmeter no haga su propio
+  fundido encima del nuestro; sin verificar.
+
+**Razón:** `test-core.ps1` 22/22; las capturas mostraron el error de las barras de GPU y el fundido congelado, que
+la prueba no veía. Capa 33,4 MB privados (Rainmeter +8,2 MB, el doble de lo estimado: la ventana de `Core` es de
+1156×830).
+
+**Rechazado:** partir `Core` para bajar memoria mientras el presupuesto alcance; renombrar solo las tres medidas que
+chocaban (el problema volvería con otra).
+
 ## 2026-12-06: Sesión 004, arranque: skills y diseño fino del centro (sub-proyecto 3)
 
 **Decisión:**
