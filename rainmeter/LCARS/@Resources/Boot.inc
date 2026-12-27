@@ -1,6 +1,8 @@
 ; Boot fade: each skin sets BootDelay (ms) and calls [!CommandMeasure mBoot "Execute 1"] on refresh.
 ; Fixed steps on purpose: ActionTimer does not re-read variables while a list runs, so a fade driven by a
 ; variable kept applying the first value (0) and left every skin invisible.
+; Needs FadeDuration=0 for each skin (set in the layout): Rainmeter's own show fade otherwise races this one while
+; several skins load and leaves some half transparent.
 [mBoot]
 Measure=Plugin
 Plugin=ActionTimer
