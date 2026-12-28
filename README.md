@@ -77,7 +77,8 @@ colored tab opens the Windows tool in the last column.
 The thresholds and the hardware labels under each tab are set in `rainmeter/LCARS/@Resources/Variables.inc`.
 
 **Right panel:** DATA STREAM 03 is ambient decoration, random numbers that change every few seconds, not data
-(`Ambient=0` in `Variables.inc` turns it off). The space below it is kept for a media player.
+(`Ambient=0` in `Variables.inc` turns it off). It fills the panel for now; `Rows` in
+`rainmeter/LCARS/Ambient/Ambient.ini` shortens it when a media player takes the lower half.
 
 **Sounds** (the Windows sound scheme *LCARS* plus the skins)
 
