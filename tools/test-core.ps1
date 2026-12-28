@@ -130,16 +130,19 @@ Check 'alert-off' (($b.alertcpu -eq '0') -and ($b.tab0 -eq $b.tab1) -and ($b.tab
 
 # 5. Click the DATA STORAGE tab (center of the tab, right of its label).
 if (-not $NoClick) {
-    $x = [int](Live 'LCARS\Core' 'WindowX') + 700; $y = [int](Live 'LCARS\Core' 'WindowY') + 513
+    $x = [int](Live 'LCARS\Core' 'WindowX') + 700; $y = [int](Live 'LCARS\Core' 'WindowY') + 530
     & $rm '!ZPos' '2' 'LCARS\Core'; Start-Sleep -Milliseconds 800
     $before = [CT]::Windows()
     [void][CT]::SetCursorPos($x, $y + 140); Start-Sleep -Milliseconds 400     # start off the tab so hover fires
     [void][CT]::SetCursorPos($x, $y); $hover = Sound $rmPid
     Start-Sleep -Milliseconds 700
     [CT]::Click(); $click = Sound $rmPid
-    Start-Sleep -Seconds 3
-    $new = @([CT]::Windows() | Where-Object { $before -notcontains $_ })
-    $owners = @($new | ForEach-Object { $p = 0; [void][CT]::GetWindowThreadProcessId($_, [ref]$p); (Get-Process -Id $p).Name } | Sort-Object -Unique)
+    for ($i = 0; $i -lt 16; $i++) {                                           # Explorer can take several seconds
+        Start-Sleep -Milliseconds 500
+        $new = @([CT]::Windows() | Where-Object { $before -notcontains $_ })
+        $owners = @($new | ForEach-Object { $p = 0; [void][CT]::GetWindowThreadProcessId($_, [ref]$p); (Get-Process -Id $p).Name } | Sort-Object -Unique)
+        if ($owners -contains 'explorer') { break }
+    }
     Check 'click-storage' ($hover -and $click -and ($owners -contains 'explorer')) ("hover {0} click {1} window [{2}]" -f $hover, $click, ($owners -join ' '))
     foreach ($h in $new) { [void][CT]::PostMessage($h, 0x10, [IntPtr]::Zero, [IntPtr]::Zero) }   # WM_CLOSE
     [void][CT]::SetCursorPos(960, 540)

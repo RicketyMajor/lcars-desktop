@@ -17,7 +17,7 @@ Red=EE1100
 ; text on black, text on color blocks, empty bar track
 Text=FF9900
 Ink=000000
-Track=1A1A2E
+Track=26263F
 Hover=FFFFFF
 Font=Antonio
 
@@ -42,15 +42,15 @@ ClickPlay=[Play "#@#Sounds\click.wav"]
 ; ambient readouts (Ambient skin): 0 unloads it
 Ambient=1
 
-; center bay (Bay + Core skins): bracket geometry, Bay's top-left corner on screen at (190,180)
+; center bay (Bay + Core skins): bracket geometry, Bay's top-left corner on screen at (190,192): 40 px from the frame
 BayColW=90
 BayBarH=20
 BayR=30
 BayRi=15
-BayH=820
+BayH=808
 BayStub=130
-; idle trace color on the Core board
-Dim=33334D
+; idle trace color on the Core board (3:1 on black: idle reads as connected, not missing)
+Dim=555580
 ; hardware labels on the Core board: edit them for your PC (the board draws 12 processor threads and 2 DIMMs)
 CpuName=I5-12400 [\x00B7] 12 THREADS
 RamName=DIMM 1-2 [\x00B7] 16 GB
