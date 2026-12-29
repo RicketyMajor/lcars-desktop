@@ -1,9 +1,9 @@
 # Spec: fase 2 de lcars-desktop (diseño)
 
 > Estado: **aprobado** por Alonso el 2026-12-06 (brainstorming, sesión 002) · Dueño: Alonso
-> Avance (sesión 004, 2026-12-06): **sub-proyectos 1 (audio) y 2 (menú Inicio) hechos y verificados**; el 3
-> (centro) con diseño fino aprobado; 4–6 pendientes; el 6 espera Rainmeter 5.0 estable. Evidencia:
-> `../handoff/handoff-003-menu-inicio.md`.
+> Avance (sesión 004, 2026-12-06): **sub-proyectos 1 (audio), 2 (menú Inicio) y 3 (centro) hechos y verificados**;
+> 4–6 pendientes; el 6 espera Rainmeter 5.0 estable. Evidencia: `../handoff/handoff-004-centro.md`. Cambios al 3 tras
+> la crítica visual y el pedido de Alonso (`Ambient` llena el panel derecho): `../decisions/log.md`.
 > Reemplaza a `fase-2-borrador.md` (queda como historia). Base: `2026-12-05-lcars-desktop-design.md` (fase 1).
 > Investigación: `../sources/investigacion-{pantalla2-fondo,centro-y-pantalla2,openshell-win7}.md`,
 > `../sources/auditoria-soundkeeper.md`, `../sources/sonidos-star-trek.md`. Decisiones: `../decisions/log.md`.

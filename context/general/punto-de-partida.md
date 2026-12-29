@@ -60,11 +60,12 @@ Respaldo: `reg export HKCU\Software\StartIsBack` antes de desinstalar (pendiente
   (ignorada por git; se puede borrar).
 - Presupuesto de la capa: 25,0 MB privados, 0,03 % de CPU. Último arranque del PC antes del reinicio: 2026-11-22.
 
-## Estado tras la sesión 004 (2026-12-06, en curso)
+## Estado tras la sesión 004 (2026-12-06)
 
-- **Rainmeter**: skins nuevas `Bay` (190,180) y `Core` (324,170); `Telemetry` retirada; `Ambient` en (1520,176) con
-  pestaña DATA STREAM 03. Layout con `FadeDuration=0` en las 7 skins. `Core` es dueña de todas las medidas
-  (`nvidia-smi` cada 10 s, ahora con `memory.total`).
-- Presupuesto de la capa en reposo: **33,5 MB privados** (Rainmeter 23,4), **0,07 % de CPU**. `explorer.exe` 530 MB
-  privados (no cuenta; vigilar).
-- El PC sigue sin reiniciarse (último arranque 2026-11-22).
+- **Rainmeter**: skins nuevas `Bay` (190,192) y `Core` (300,182); `Telemetry` retirada; `Ambient` en (1520,188), con
+  pestaña DATA STREAM 03 y 28 filas que llenan el panel (`Ambient.lua`). Layout con `FadeDuration=0` en las 7 skins.
+  `Core` es dueña de todas las medidas (`nvidia-smi` cada 10 s, ahora con `memory.total`).
+- Presupuesto de la capa en reposo: **34,4 MB privados** (Rainmeter 24,6), **0,14 % de CPU**.
+- `explorer.exe` creció de 345 a **886 MB privados** en la sesión (no cuenta en el presupuesto): medirlo tras el
+  reinicio y con el tiempo.
+- El PC sigue sin reiniciarse al cerrar la sesión (último arranque 2026-11-22); Alonso reinicia al terminar.

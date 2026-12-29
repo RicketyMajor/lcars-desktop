@@ -3,7 +3,7 @@
 An LCARS (Star Trek: The Next Generation) interface for Windows 11: a desktop frame with elbows, a stardate
 clock, launchers, a live board of the PC in the center, an LCARS taskbar, a Windows 7 style Start menu and original
 synthesized computer sounds. Built on free tools and kept light: measured at rest, the whole layer (Rainmeter,
-Windhawk, Open-Shell and Sound Keeper) uses **0.07 % CPU and 34 MB of private memory** (the working set, about
+Windhawk, Open-Shell and Sound Keeper) uses **0.14 % CPU and 34 MB of private memory** (the working set, 50 to
 110 MB, is mostly Windows DLLs shared with other processes).
 
 ![LCARS desktop on Windows 11: elbows, stardate header, launcher column, center board of the PC and LCARS taskbar](docs/screenshot.png)

@@ -1,8 +1,9 @@
 # Plan: fase 2, sub-proyecto 3 (centro de la pantalla principal)
 
-> **Avance (sesión 004):** tareas 1–4 hechas (`95561fd`); `test-core.ps1` 22/22. Desviaciones: medidas de pasos
-> renombradas a `…Step` (choque de nombres sin mayúsculas), tolerancia de `uptime` 15 s. Abierto: fundido congelado
-> al cargar varias skins (handoff 004). Faltan las tareas 5 y 6.
+> **Hecho (sesión 004):** las 6 tareas; `test-core.ps1` 22/22; 34,4 MB privados y 0,14 % de CPU. Desviaciones:
+> medidas de pasos con sufijo `…Step`, tolerancia de `uptime` 15 s, clic con sondeo de 8 s, `FadeDuration=0`, la
+> geometría reacomodada tras la crítica (Core en 300,182; Bay en 190,192) y el `Ambient` en Lua llenando el panel.
+> El código final es el del repo; los bloques «Archivo:» son la primera versión.
 
 > **Para quien ejecute:** tareas en orden, casillas `- [ ]`. Spec: `2026-12-06-fase2-design.md`, sección 3 (con su
 > «Detalle aprobado, sesión 004»). Investigación: `../sources/investigacion-centro-y-pantalla2.md`. Los bloques

@@ -1,5 +1,32 @@
 # Registro de decisiones (lo más nuevo arriba)
 
+## 2026-12-06: Sub-proyecto 3: fundido, crítica aplicada y panel derecho (sesión 004)
+
+**Decisión:**
+- **`FadeDuration=0` en las 7 skins del layout** (arreglo de raíz del fundido congelado): Rainmeter hace su propio
+  fundido de 250 ms al mostrar una skin (`Skin.cpp:318`) y `ShowWindowIfAppropriate` (`Skin.cpp:3646`) lo relanza
+  hacia el alfa *actual* si ve la ventana en 0; con el hilo principal ocupado cargando `Core`, ese fundido terminaba
+  fijando el paso en que iba el nuestro (160, 128, 64). Con 0: 3/3 corridas opacas; con 250: 2/2 fallan.
+- **Crítica visual** (revisor Opus aparte, 19/28 en heurísticas): aplicada casi entera. Escala 11/13/16/24 con los
+  totales a 24; márgenes de 40 px y costuras de la bahía en el ritmo de los lanzadores (348, 480, 524, 700, 860) y
+  del encabezado (560, 744); primeros segmentos de otro color (ya no parecen una barra rajada); `Dim` 555580 (3:1) y
+  `Track` 26263F; bus continuo con rótulo encima y conectores centrados; placa recentrada; columnas de hilo con paso
+  42; VRAM en celeste y en MB; códigos propios de la bahía (21-25xx); red en escala logarítmica; GPU con OFFLINE si
+  `nvidia-smi` falla; título a 18 pt; remate redondo en LINK. Alonso aprobó la captura.
+- **Panel derecho: el `Ambient` llena el panel** (Alonso: «si no vas a colocar nada más… podría extenderse»), 28
+  filas en bloques de 4, ahora con un script Lua (`Ambient.lua`) en vez de una medida y un medidor por celda; `Rows`
+  lo acorta cuando llegue el Player.
+- **Prueba del clic** con sondeo de hasta 8 s (el Explorador a veces tarda más de 3 s en abrir Este equipo).
+- Presupuesto final: **34,4 MB privados, 0,14 % de CPU** (el `Ambient` grande redibuja 380×800 cada segundo).
+
+**Razón:** reproducción sin sonido (`reload4.ps1`) y lectura del código de Rainmeter 4.5.28; capturas antes y
+después de la crítica; `test-core.ps1` 22/22.
+
+**Rechazado:** una guarda en `Boot.inc` repitiendo el último paso (síntoma, no causa); el hover visual en las
+pestañas (choca con el color de las alertas); cajas sólidas en vez de contorno (Alonso aprobó el contorno); bajar la
+primera fila del `Ambient` a la línea de las pestañas (la pestaña DATA STREAM alineada con la barra de la bahía pesa
+más); alinear IN/OUT de COMM LINK con las filas de la GPU (no cabe sin apretar los historiales).
+
 ## 2026-12-06: Sub-proyecto 3: tareas 1–4 (sesión 004, en curso)
 
 **Decisión:**
