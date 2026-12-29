@@ -137,7 +137,18 @@ finally {
 Check 'thresholds-read' ($thresholds.Count -eq 8) "$($thresholds.Count) of 8"
 Start-Sleep -Seconds 2
 $b = Dump
-Check 'alert-off' (($b.alertcpu -eq '0') -and ($b.alertram -eq '0') -and ($b.alertdisk -eq '0') -and ($b.alertgpu -eq '0') -and ($b.tab0 -eq $b.tab1) -and ($b.tab0 -ne 'EE1100')) "cpu $($b.alertcpu) ram $($b.alertram) disk $($b.alertdisk) gpu $($b.alertgpu) tab0 $($b.tab0) tab1 $($b.tab1)"
+# Back to normal: an alert stays on only if its real value is still over the *Off threshold (a busy machine can have
+# a genuine alert; the CPU check uses the instant reading, close enough to the 5 s average away from 85 %).
+$disk = [math]::Max([double]$b.diskc, [math]::Max([double]$b.diskd, [double]$b.diskx))
+$want = @{
+    alertcpu  = [int]([double]$b.cpu -gt [double]$thresholds.CpuOff)
+    alertram  = [int]([double]$b.ram -gt [double]$thresholds.RamOff)
+    alertdisk = [int]($disk -gt [double]$thresholds.DiskOff)
+    alertgpu  = [int]([double]$b.temp -gt [double]$thresholds.TempOff)
+}
+$wrong = @($want.Keys | Where-Object { [int]$b[$_] -ne $want[$_] })
+$tabs = if ($want.alertcpu) { $true } else { ($b.tab0 -eq $b.tab1) -and ($b.tab0 -ne 'EE1100') }
+Check 'alert-off' (($wrong.Count -eq 0) -and $tabs) "cpu $($b.alertcpu) ram $($b.alertram) disk $($b.alertdisk) gpu $($b.alertgpu) (expected $($want.alertcpu) $($want.alertram) $($want.alertdisk) $($want.alertgpu)) tab0 $($b.tab0) tab1 $($b.tab1)"
 
 # 5. Click the DATA STORAGE tab (center of the tab, right of its label).
 if (-not $NoClick) {
