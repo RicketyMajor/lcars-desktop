@@ -2,7 +2,8 @@
 #   repo   - the Telemetry skin is gone, every system measure lives only in Core.ini, the layout has Bay and Core;
 #   live   - Bay and Core are active in Rainmeter and Telemetry is not;
 #   values - Core's readings against Windows and nvidia-smi (Core dumps them while its mDump measure is enabled);
-#   alert  - a CPU alert forced by lowering the thresholds: alert.wav plays once and the tab blinks red/black;
+#   alert  - CPU, memory, drive and GPU alerts forced by lowering the thresholds: alert.wav plays and the CPU tab
+#            blinks red/black; the thresholds go back to Variables.inc's values and every alert clears;
 #   click  - the DATA STORAGE tab plays hover and click and opens This PC (Core is raised above windows meanwhile).
 # The click part moves the mouse: run it on an idle desktop, or pass -NoClick. Exit code 0 when everything passes.
 # Usage: powershell -File tools\test-core.ps1 [-NoClick]
@@ -98,7 +99,7 @@ $threads = @(1..12 | ForEach-Object { $d["t$_"] } | Where-Object { $_ -ne $null 
 Check 'cpu' ((Near $d.cpu 50 50) -and $threads.Count -eq 12) ('total {0}, threads {1}' -f $d.cpu, ($threads -join ' '))
 $vols = Get-CimInstance Win32_LogicalDisk -Filter 'DriveType=3'
 $cloud = ($vols | Where-Object VolumeName -eq 'Google Drive').DeviceID
-Check 'cloud-letter' ($d.cloud -eq $cloud) "$($d.cloud) vs $cloud"
+if ($cloud) { Check 'cloud-letter' ($d.cloud -eq $cloud) "$($d.cloud) vs $cloud" }   # no Google Drive: diskx must say -1
 foreach ($p in @(@('diskc', 'C:'), @('diskd', 'D:'), @('diskx', $cloud))) {
     $v = $vols | Where-Object DeviceID -eq $p[1]
     $want = if ($v) { 100 * ($v.Size - $v.FreeSpace) / $v.Size } else { -1 }
@@ -114,19 +115,29 @@ Check 'uptime' (Near $d.upsec $up 15) ('{0} vs {1:N0} s (the dump is a few secon
 $nlm = [Activator]::CreateInstance([Type]::GetTypeFromCLSID('DCB00C01-570F-4A9B-8D69-199FDBA5723B'))
 Check 'link' (($d.link -eq '1') -eq [bool]$nlm.IsConnectedToInternet) $d.link
 
-# 4. Forced CPU alert (thresholds at -1: the 5 s CPU average is over them at once), then back to normal.
+# 4. Forced alerts: every threshold at -1 puts CPU (5 s average), memory, drives and GPU temperature over them at
+# once; then the thresholds go back to Variables.inc's values, even if something above throws.
+$thresholds = @{}
+Get-Content (Join-Path $skins '@Resources\Variables.inc') |
+    Where-Object { $_ -match '^((Cpu|Ram|Disk|Temp)(On|Off))=(.+)$' } | ForEach-Object { $thresholds[$Matches[1]] = $Matches[4].Trim() }
 $rmPid = [uint32](Get-Process Rainmeter).Id
 for ($i = 0; ($i -lt 60) -and [CT]::Playing($rmPid); $i++) { Start-Sleep -Milliseconds 100 }    # wait for quiet
-& $rm '!SetVariable' 'CpuOn' '-1' 'LCARS\Core'; & $rm '!SetVariable' 'CpuOff' '-1' 'LCARS\Core'
-$sound = Sound $rmPid; Start-Sleep -Milliseconds 400; $sound = $sound -or (Sound $rmPid)
-$a = Dump
-Check 'alert-on' ($a.alertcpu -eq '1') $a.alertcpu
-Check 'alert-sound' $sound
-Check 'alert-blink' (((@($a.tab0, $a.tab1) | Sort-Object) -join ',') -eq '000000,EE1100') "tab0 $($a.tab0) tab1 $($a.tab1)"
-& $rm '!SetVariable' 'CpuOn' '90' 'LCARS\Core'; & $rm '!SetVariable' 'CpuOff' '85' 'LCARS\Core'
+try {
+    foreach ($k in $thresholds.Keys) { & $rm '!SetVariable' $k '-1' 'LCARS\Core' }
+    $sound = Sound $rmPid; Start-Sleep -Milliseconds 400; $sound = $sound -or (Sound $rmPid)
+    $a = Dump
+    Check 'alert-on' (($a.alertcpu -eq '1') -and ($a.alertram -eq '1') -and ($a.alertdisk -eq '1') -and ($a.alertgpu -eq '1')) ("cpu {0} ram {1} disk {2} gpu {3}" -f $a.alertcpu, $a.alertram, $a.alertdisk, $a.alertgpu)
+    Check 'alert-sound' $sound
+    Check 'alert-blink' (((@($a.tab0, $a.tab1) | Sort-Object) -join ',') -eq '000000,EE1100') "tab0 $($a.tab0) tab1 $($a.tab1)"
+}
+finally {
+    foreach ($k in $thresholds.Keys) { & $rm '!SetVariable' $k $thresholds[$k] 'LCARS\Core' }
+    foreach ($m in 'mDiskCp', 'mDiskDp', 'mDiskXp') { & $rm '!UpdateMeasure' $m 'LCARS\Core' }   # 60 s measures: recolor now
+}
+Check 'thresholds-read' ($thresholds.Count -eq 8) "$($thresholds.Count) of 8"
 Start-Sleep -Seconds 2
 $b = Dump
-Check 'alert-off' (($b.alertcpu -eq '0') -and ($b.tab0 -eq $b.tab1) -and ($b.tab0 -ne 'EE1100')) "alert $($b.alertcpu) tab0 $($b.tab0) tab1 $($b.tab1)"
+Check 'alert-off' (($b.alertcpu -eq '0') -and ($b.alertram -eq '0') -and ($b.alertdisk -eq '0') -and ($b.alertgpu -eq '0') -and ($b.tab0 -eq $b.tab1) -and ($b.tab0 -ne 'EE1100')) "cpu $($b.alertcpu) ram $($b.alertram) disk $($b.alertdisk) gpu $($b.alertgpu) tab0 $($b.tab0) tab1 $($b.tab1)"
 
 # 5. Click the DATA STORAGE tab (center of the tab, right of its label).
 if (-not $NoClick) {
