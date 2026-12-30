@@ -1,90 +1,109 @@
 # Handoff 004: centro de la pantalla principal (sub-proyecto 3)
 
 > Fecha: 2026-12-06 · Autor: Claude (Opus 5.5) con Alonso · Continúa: `handoff-003-menu-inicio.md` ·
-> Sesión **en curso** (guardado al ~40 % de contexto, a pedido de Alonso; la sesión sigue)
+> Sesión **cerrada** (falta solo el reinicio, que Alonso hace al terminar)
 
-## Abrir primero (si se retoma tras una compactación)
-1. **Bug abierto: el fundido de arranque deja skins a media opacidad** (`Launchers`, `Bay`, a veces `Core`) cuando
-   varias cargan juntas (`!LoadLayout`; seguramente también al iniciar sesión). Se reproduce sin sonido con
-   `reload4.ps1` (scratchpad: desactiva y activa Launchers, Bay, Core y Ambient) + `px.py` (muestrea píxeles de una
-   captura). Opaco = `launcher1 FF9966`, `bay 9999CC`, `core tab FF9966`. Ver «Lo que no funcionó» y «Datos».
-   Cambio **sin commit**: `FadeDuration=0` en las 7 secciones de `rainmeter/Layouts/LCARS/Rainmeter.ini` (sin
-   verificar). Siguiente paso: comprobar si el ajuste llega al `Rainmeter.ini` vivo (leerlo con PowerShell: es
-   UTF-16) o probarlo con un `!LoadLayout` (suena el arranque: mirar antes `fg.ps1`). Si no alcanza, la salida
-   simple es una guarda en `@Resources/Boot.inc`: repetir `T8` tras `Wait 1500` (y otra a los ~3 s).
-2. Después: **Tarea 5** del plan (crítica visual con `impeccable`, visto bueno estético de Alonso con la captura,
-   `medir.ps1` en reposo) y **Tarea 6** (README, `docs/screenshot.png`, contexto, `verify-and-stop`, `code-review`,
-   push a la cola).
-3. Al cerrar: Alonso **reinicia el PC**; la sesión 005 verifica el arranque (lo de «Abrir primero» del handoff 003
-   más `tools/test-core.ps1` y que ninguna skin quede a media opacidad).
+## Abrir primero (sesión 005)
+1. **Verificar el arranque tras el reinicio** (sin preguntar, con herramientas; escritorio libre, ver
+   `pausar-ui-si-juega`): `Get-Process Rainmeter, windhawk, SoundKeeper64, StartMenu`;
+   `tools/install-openshell.ps1 -Check` y `tools/install-soundkeeper.ps1 -Check` en 0; `tools/test-menu.ps1` 6/6;
+   `tools/test-core.ps1` **con clic** (en la sesión 004 el clic quedó sin repetir tras los últimos cambios porque el
+   PC estaba bloqueado; con el mismo código pasó antes); captura con `tools/captura.ps1`: **ninguna skin a media
+   opacidad** (arreglo `FadeDuration=0`), rótulo «01 ACCESS», menú LCARS. Lo del handoff 003 sigue valiendo.
+2. **Medir `explorer.exe`** justo tras el reinicio y un rato después: subió de 345 a **886 MB privados** durante la
+   sesión 004 (no cuenta en el presupuesto, pero crece; sospechosos: ventanas abiertas por las pruebas, mods de
+   Windhawk, Open-Shell).
+3. Siguiente: **sub-proyecto 4, pantalla 2 ambiental** (`../specs/2026-12-06-fase2-design.md`, sección 4):
+   brainstorming → plan → ejecutar. **Presupuesto justo:** la capa está en 34,4 de 40 MB y la pantalla 2 se estimó
+   en +3–6 MB: el diseño tiene que decir de dónde sale la memoria (p. ej. menos filas de `Ambient`, ventana de
+   `Core` más chica o pantalla 2 muy estática).
+4. Cola: `git fetch queue; git log queue/lcars..main` y **solo** `git push queue main:lcars`.
 
 ## Pendiente para Alonso
-- Visto bueno estético de la captura del centro (Tarea 5).
-- Reiniciar el PC al terminar la sesión.
-- Opcional: borrar la carpeta local `preview/` (sigue ahí).
+- Reiniciar el PC al terminar esta sesión.
+- Opcional: borrar la carpeta local `preview/` (`! rm -rf preview`; a Claude se lo bloqueó el permiso en la 003).
+- Observación (no es de este proyecto): al cerrar, con el PC bloqueado, la GPU iba al 96 % y la memoria al 91 %
+  (la alerta MEMORY BANKS de la placa está encendida por eso, y es correcta), y un proceso `node` acumula muchísimas
+  horas de CPU. Vale mirarlo.
+- Al volver del viaje (~2027-01-17): «Al volver» del README de `Documents/dev/commit-queue`.
 
 ## Estado
-- **Hecho:** brainstorming en 5 rondas → spec fina (`../specs/2026-12-06-fase2-design.md`, sección 3, «Detalle
-  aprobado, sesión 004») → plan (`../specs/2026-12-06-plan-fase2-3-centro.md`) → **tareas 1–4**:
-  `tools/test-core.ps1` (22 chequeos), `Bay` (corchete estático), `Core` (placa con todas las medidas, pistas,
-  alertas, clic), `Telemetry` borrada, `Ambient` arriba con DATA STREAM 03, layout nuevo cargado.
-  **`test-core.ps1`: 22/22 PASS** (valores contra Windows y `nvidia-smi`, alerta forzada con sonido y parpadeo,
-  clic en DATA STORAGE abre Este equipo).
-- Commits: `469aaad` (spec), `a30a88c` (prueba), `568d0dd` (Bay), `3e5c268` (Core), `95561fd` (retirar Telemetry).
-  Sin push todavía (la cola estaba vacía al empezar).
-- **Presupuesto** (medido durante pruebas): capa **33,4 MB privados** (Rainmeter 23,3; antes 15,1: +8,2, el doble
-  de lo estimado) y 0,09 % de CPU. Dentro de 40, pero queda poco margen para la pantalla 2. Repetir en reposo.
-- `explorer.exe` midió **532,9 MB privados** (344,7 en la sesión 003): no cuenta en el presupuesto; vigilar.
+- **Hecho:** sub-proyecto 3 completo. Brainstorming en 5 rondas → spec fina → plan → 6 tareas: `Bay` (corchete
+  estático), `Core` (placa con todas las medidas, pistas, alertas con histéresis, sonido y parpadeo, clic en las
+  pestañas, gancho de prueba `mDump`), `Telemetry` borrada, `Ambient` llenando el panel derecho (Lua), crítica visual
+  aplicada y aprobada por Alonso, README con glosario de rótulos y captura nueva, revisión de código en dos ejes.
+- **Arreglo de raíz de la fase 1:** el fundido de arranque podía dejar skins a media opacidad al cargar varias
+  juntas (`FadeDuration=0` en el layout; ver «Datos»). También habría pasado al iniciar sesión.
+- **Prueba:** `tools/test-core.ps1` todo PASS (24 chequeos con clic; el clic, verificado antes del bloqueo).
+- **Presupuesto en reposo:** **34,4 MB privados** (Rainmeter 24,6) y **0,14 % de CPU** (el `Ambient` grande
+  redibuja 380×800 cada segundo).
+- Commits de la sesión: `469aaad` … `8db850a` y el de la prueba de alertas (ver `git log ca99228..HEAD`).
 
 ## Agentes de la sesión
-Ninguno.
+| Agente | Modelo | Escribió | Estado |
+|---|---|---|---|
+| `a6dcc114540aca917` | Opus | crítica visual (Assessment A de `impeccable`), `scratchpad/critica-centro.md` | terminado |
+| `a635f5cf968a81e87` | Opus | revisión de estándares, `scratchpad/review-standards.md` | terminado |
+| `ad0b3bb174409b2c8` | Opus | revisión contra la spec, `scratchpad/review-spec.md` | terminado |
+(El scratchpad es efímero: lo que importa de los tres está en `../decisions/log.md`.)
 
 ---
 
 ## Meta
-Sub-proyecto 3: llenar el centro con una bahía LCARS (corchete de dos codos) y un esquema tipo placa del propio PC
-con valores reales; retirar `Telemetry` sin duplicar medidas; dentro del presupuesto.
+Llenar el centro con una bahía LCARS en corchete y un esquema tipo placa del propio PC con valores reales; retirar
+`Telemetry` sin duplicar medidas; dentro del presupuesto. Cumplida.
 
 ## Lo que funcionó
-- Preguntas con vista previa ASCII de a 3–4 por ronda: el diseño fino quedó en 5 rondas.
-- **Probar antes de planificar** con una skin oculta y temporal (`Documents\Rainmeter\Skins\_probe`, ya borrada):
-  resolvió lo que la documentación no dice (ver «Datos»).
-- Código escrito una sola vez en el plan y sacado con `extract.py` (scratchpad), como en la sesión 003.
-- Gancho de prueba `mDump` (medida deshabilitada que `test-core.ps1` habilita): valores vivos sin capturas.
-- Leer el código de Rainmeter 4.5.28 (`gh api … ?ref=v4.5.28.3936`, copia en `scratchpad/rm-src/`).
+- Preguntas con vista previa ASCII de a 3–4 por ronda: diseño fino en 5 rondas.
+- **Probar antes de planificar** con una skin oculta y temporal: resolvió lo que la documentación no dice.
+- Código escrito una vez en el plan y sacado con `extract.py`; luego un generador desechable (`gen_meters.py`) para
+  reacomodar los ~150 medidores tras la crítica sin escribirlos a mano.
+- Gancho `mDump` (medida deshabilitada que la prueba habilita): valores vivos sin capturas.
+- **Leer el código de Rainmeter 4.5.28** (`gh api …?ref=v4.5.28.3936`) en vez de adivinar: encontró la causa del
+  fundido congelado. Reproducción sin sonido (`reload4.ps1`) y contraprueba (250 ms vuelve a fallar).
+- Revisor de diseño y revisores de código en contexto limpio (Opus): hallazgos concretos con valores, aplicados.
+- Avanzar docs y README mientras corrían los agentes (pedido de Alonso; memoria `avanzar-en-paralelo`).
 
 ## Lo que no funcionó (y por qué)
-- **Barras de GPU llenas:** en Rainmeter los nombres de sección **no distinguen mayúsculas**; `mGPUs`, `mVRAMs`,
-  `mTemps` eran las mismas secciones que `mGpuS`, `mVramS`, `mTempS`. Se renombraron todas las medidas de pasos
-  a `…Step` y se dejó la advertencia en `Core.ini`.
-- **Contar procesos** para la barra inferior: no hay medida nativa (PDH mete el CLR; `tasklist` periódico cuesta
-  más que la capa). Claude lo había llamado «barato»; se corrigió antes de aprobar (quedó LINK ONLINE/OFFLINE).
-- **Órdenes a Rainmeter desde Git Bash** fallaron sin aviso; desde PowerShell funcionan.
-- **Fundido cortado** al mover una skin justo después de activarla (`!Move`/`!ZPos`): se arregla con `!Refresh`.
-- **Fundido congelado al cargar varias skins** (bug abierto): `!FadeDuration 0` y `!WriteKeyValue … FadeDuration 0`
-  en el `Rainmeter.ini` vivo **no dejaron rastro** al leerlo, así que la prueba de la hipótesis no fue válida aún.
-- Barras invertidas en heredocs de Python (trampa de la sesión 003) otra vez: salió bien por suerte; usar Edit/Write.
+- **Barras de GPU llenas:** los nombres de sección de Rainmeter no distinguen mayúsculas (`mTemps` = `mTempS`). Se
+  renombraron las medidas de pasos a `…Step`.
+- **Contar procesos**: no hay medida nativa; Claude lo había llamado «barato» y se corrigió antes de aprobar.
+- **Órdenes a Rainmeter desde Git Bash** fallaron sin aviso, y **comillas anidadas Bash → PowerShell** vaciaron una
+  variable (`$c`): dos «pruebas» de `FadeDuration` escribieron en una sección `[LCARS\]` inexistente y parecieron
+  refutar la hipótesis correcta. Usar scripts `.ps1` en vez de `-Command` con comillas anidadas.
+- **Barras invertidas en heredocs de Python** (trampa de la 003): un `\t` se volvió tabulador en el README. Usar
+  Edit/Write para texto con `\`.
+- **Mover una skin justo tras activarla** corta su fundido (se arregla con `!Refresh`).
+- **El clic de la prueba esperaba 3 s fijos**: el Explorador a veces tarda más; ahora sondea hasta 8 s.
+- **`alert-off` suponía una máquina en reposo**: con la memoria al 91 % la alerta real seguía encendida. Ahora
+  compara cada alerta con su valor real.
+- **Captura del README con una ventana privada encima**: se borró al instante; se capturó con Win+D (permiso de
+  Alonso) y se restauraron las ventanas. Mirar siempre la captura antes de usarla.
 
 ## Datos para seguir (verificados)
-- `!WriteKeyValue` **no crea** el archivo (crearlo antes); escribe en `#SETTINGSPATH#`.
-- `FreeDiskSpace` de una unidad ausente: libre 0, total 0, etiqueta vacía. H: = «Google Drive», 400 GB.
+- `!WriteKeyValue` **no crea** el archivo; escribe en `#SETTINGSPATH#` (también en el `Rainmeter.ini` vivo).
+- `FreeDiskSpace` de una unidad ausente: libre 0, total 0, etiqueta vacía. Google Drive se busca por etiqueta.
 - `Calc` puede leerse a sí mismo (histéresis, parpadeo). `Uptime` con días: `13D 15:28:58`. `[\x00B7]` funciona.
-- Carpetas de skin nuevas: Rainmeter no las ve hasta `!RefreshApp`. El `Rainmeter.ini` vivo es **UTF-16**
-  (`grep` de Bash no lo lee; usar PowerShell o `live.ps1` del scratchpad).
-- `ActionTimer` 4.5.28 (`Plugins/PluginActionTimer/PluginActionTimer.cpp:286`) manda cada paso con
-  `SendNotifyMessage`; el receptor (`Rainmeter.cpp:766`) lo descarta si `HasSkin` falla. Rainmeter además hace su
-  propio fundido al cargar (`Skin.cpp:318`, `FadeWindow`, 250 ms por defecto, ajuste `FadeDuration` por skin,
-  `Skin.cpp:2257`), y `ShowWindowIfAppropriate` (`Skin.cpp:3646`) lo relanza hacia el alfa **actual** si ve la
-  ventana en 0. Hipótesis: con el hilo principal atascado cargando `Core`, ese fundido interno termina fijando el
-  alfa del paso en que iba el nuestro (160, 128, 64).
-- Herramientas del scratchpad: `extract.py`, `live.ps1`, `fg.ps1` (primer plano y juegos), `px.py`, `reload4.ps1`.
+- Carpetas de skin nuevas: Rainmeter no las ve hasta `!RefreshApp`. El `Rainmeter.ini` vivo es **UTF-16**.
+- **Fundido:** Rainmeter hace su propio fundido al mostrar una skin (`Skin.cpp:318`, `FadeDuration` 250 por
+  defecto, ajuste por skin en `Rainmeter.ini`, `Skin.cpp:2257`) y `ShowWindowIfAppropriate` (`Skin.cpp:3646`) lo
+  relanza hacia el alfa actual si la ve en 0. Con un fundido propio a pasos, `FadeDuration=0`.
+- `ActionTimer` 4.5.28 (`PluginActionTimer.cpp:286`) manda cada paso con `SendNotifyMessage`.
+- Lua viene con Rainmeter (`Measure=Script`); `!SetOption … Text` con `\n` en el texto da varias líneas.
+- Herramientas del scratchpad (efímeras): `extract.py`, `gen_meters.py`, `live.ps1`, `fg.ps1`, `px.py`,
+  `reload4.ps1`, `fade0.ps1`, `click1.ps1`, `rm-src/` (fuentes de Rainmeter 4.5.28).
 
 ## Decisiones clave
-`../decisions/log.md`: «Sesión 004, arranque…» y «Sub-proyecto 3: tareas 1–4».
+`../decisions/log.md`: «Sesión 004, arranque…», «Sub-proyecto 3: tareas 1–4» y «Sub-proyecto 3: fundido, crítica
+aplicada y panel derecho». Desviaciones aceptadas en la revisión de código: `Core` con `ClickThrough=0` (los píxeles
+pintados de la placa no dejan pasar el clic al escritorio; cumplirlo exigiría una sexta skin para las pestañas), TEMP
+en durazno, banda de 1 % del disco sin segmento rojo, título a 18 pt, interop de C# copiada de `test-launchers.ps1`.
 
-## Verificación (hasta aquí)
-- `tools/test-core.ps1` 22/22; capturas del centro revisadas (render correcto tras el arreglo de nombres).
-- No verificado: el fundido al cargar el layout o al iniciar sesión; `medir.ps1` en reposo; la crítica visual.
+## Verificación de cierre
+- `tools/test-core.ps1 -NoClick` todo PASS tras los últimos cambios; con clic, PASS antes del bloqueo del PC.
+- `medir.ps1` en reposo: 34,4 MB privados, 0,14 % de CPU.
+- Captura revisada y aprobada por Alonso; `docs/screenshot.png` nueva.
+- No verificado: el arranque tras reiniciar (sesión 005).
 
 ## Arranque rápido
 ```
@@ -93,3 +112,9 @@ powershell -ExecutionPolicy Bypass -File tools\medir.ps1 -Seconds 60
 & "$env:ProgramFiles\Rainmeter\Rainmeter.exe" '!Refresh' 'LCARS\Core'  # desde PowerShell, no Git Bash
 git push queue main:lcars                                              # NUNCA a origin
 ```
+
+## Hoja de ruta
+- **Fase 2, en orden:** ~~1 audio~~ · ~~2 menú Inicio~~ · ~~3 centro~~ · **4 pantalla 2 ambiental** · 5 notificaciones
+  LCARS · 6 Player (espera Rainmeter 5.0 estable; al llegar, acortar `Rows` del `Ambient`).
+- **Para el futuro:** Alt+Tab estilo Windows 7, barrido de arranque, independencia de resolución, GIF del arranque,
+  hover visual en las pestañas de la placa (choca con el color de alerta: resolver con otro indicador).
