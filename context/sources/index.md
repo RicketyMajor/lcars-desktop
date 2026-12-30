@@ -23,7 +23,8 @@
 
 - Fuente LCARS libre: **Antonio** (Google Fonts, OFL). La canónica (Swiss 911 Ultra Compressed) es comercial.
 - Rainmeter 5.0 (para el Player de la fase 2): [releases](https://github.com/rainmeter/rainmeter/releases);
-  el 2026-12-06 iba en **RC2** (2026-11-16), con 4.5.28 como estable. Al salir la estable: auditar y subir a mano.
+  el 2026-12-06 iba en **RC2** (2026-11-16), con 4.5.28 como estable; el 2026-12-09, igual (tags `5369`/`5371` sin
+  release). Al salir la estable: auditar y subir a mano.
 - `RicketyMajor/commit-queue` (local: `Documents/dev/commit-queue/README.md`): publicación por goteo de commits
   del 2026-12-06 al 2027-01-16. Cómo agregar un destino: sección «Agregar un destino» del README.
 
@@ -74,3 +75,11 @@ mirarlos, clonar el tag de nuevo.
 | `investigacion-boton-inicio.md` (Fable) | Selector del ícono de Inicio (con y sin `Grid`); texto solo con PNG (`ImageBrush` en el `TaskListButtonPanel`, con `Width=150`); gana la última regla del styler; con Open-Shell el hover sobre Inicio se pierde (#1676). |
 | `auditoria-aero-peek.md` (Opus) | `taskbar-show-desktop-button-aero-peek` 1.0.2, **condicional**: DLL sha256 `e8a30ab9…28431`, solo `explorer.exe`, sin red; `hoverDelay` explícito; Peek activado en Windows (`EnableAeroPeek=1`). |
 | Código de Open-Shell v4.4.198 (clon disperso en el scratchpad de la sesión 003, efímero) | Formato de `settings.xml` (`Lib/Settings.cpp`), argumentos de `StartMenu.exe`, `StartMenuL10N.ini`, medición del botón de apagado (`MenuPaint.cpp:2311`). Para volver a mirarlo: clonar el tag. |
+
+## Investigación de la sesión 004 (2026-12-06)
+
+| Fuente | Lo esencial |
+|---|---|
+| Código de Rainmeter **4.5.28** (`gh api -H "Accept: application/vnd.github.raw" "repos/rainmeter/rainmeter/contents/<ruta>?ref=v4.5.28.3936"`) | `Library/Skin.cpp:318` (fundido propio al mostrar una skin), `:2257` (`FadeDuration` por skin, 250 por defecto), `:3646` (`ShowWindowIfAppropriate` lo relanza hacia el alfa actual); `Plugins/PluginActionTimer/PluginActionTimer.cpp:286` (`SendNotifyMessage` por paso); `Library/Rainmeter.cpp:766` (descarta la orden si `HasSkin` falla); `Library/CommandHandler.cpp:~905` (`!WriteKeyValue`: solo carpeta de skins o de ajustes, el archivo debe existir). En la 5.0, `ActionTimer` pasó a `Library/MeasureActionTimer.cpp`. |
+| Docs de Rainmeter: [Uptime](https://docs.rainmeter.net/manual/measures/uptime/), [FreeDiskSpace](https://docs.rainmeter.net/manual/measures/freediskspace/), [Histogram](https://docs.rainmeter.net/manual/meters/histogram/), [SysInfo](https://docs.rainmeter.net/manual/measures/sysinfo/) | Formato `%1..%4` y `AddDaysToHours`; `Label=1`/`Total=1` (una unidad ausente da 0 y etiqueta vacía, probado); el histograma guarda una muestra por píxel de ancho; `INTERNET_CONNECTIVITY` da 1/−1. |
+| Crítica visual con `impeccable` (revisor Opus aparte) y revisión de código en dos ejes (estándares y spec, Opus) | Informes efímeros en el scratchpad de la sesión; lo aplicado y lo aceptado como desviación está en `../decisions/log.md` (entradas del sub-proyecto 3). |

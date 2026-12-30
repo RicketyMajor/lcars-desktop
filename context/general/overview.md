@@ -11,7 +11,8 @@ Se arma con herramientas libres, cada una dueña de una capa:
 - **Open-Shell** 4.4.198: el menú Inicio estilo Windows 7 con skin LCARS propia (`openshell/`, sesión 003);
 - **Windows**: el esquema de sonidos sintetizados propios, la fuente Antonio y el fondo negro;
 - **Sound Keeper** 1.3.6: mantiene despierta la salida de audio Bluetooth para que no se pierdan los sonidos cortos.
-La fase 2 suma una **segunda pantalla** ambiental y un esquema del PC en el centro (`../specs/2026-12-06-fase2-design.md`).
+La fase 2 (`../specs/2026-12-06-fase2-design.md`) ya sumó el audio, el menú Windows 7 y el esquema del PC en el
+centro; faltan la **segunda pantalla** ambiental, las notificaciones LCARS y el Player (espera Rainmeter 5.0).
 
 Repo público: `RicketyMajor/lcars-desktop`. Carpeta local: `Documents/dev/star-trek-interface`.
 

@@ -144,6 +144,9 @@ Cada uno tiene su plan propio (`writing-plans`) y su verificación. El orden lo 
   lo pone **solo** en la pantalla 2 con `IDesktopWallpaper`; la principal queda negra. Si falla, queda el negro.
 - **Criterios**: con dos monitores, la pantalla 2 muestra el grupo y las estrellas; con uno, el grupo no está
   cargado y nada cae sobre la principal; presupuesto ok.
+- **Presupuesto (nota de la sesión 004):** la capa quedó en **34,4 de 40 MB** privados (0,14 % de CPU) y esta
+  pantalla se estimó en +3–6 MB: el diseño fino debe decir de dónde sale la memoria (p. ej. menos filas del
+  `Ambient`, una ventana de `Core` más chica, piezas estáticas o partidas en ventanas angostas como `Bay`).
 
 ### 5. Notificaciones LCARS
 - Mod `windows-11-notification-center-styler` **1.8** (sha256 en `../sources/auditoria-windhawk.md`) en
@@ -151,16 +154,20 @@ Cada uno tiene su plan propio (`writing-plans`) y su verificación. El orden lo 
 - **Criterios**: el centro de notificaciones y el calendario se ven LCARS; presupuesto ok.
 
 ### 6. Player (cuando salga Rainmeter 5.0 estable)
-- Hoy 5.0 está en RC2 (2026-11-16). Al salir: auditar, subir de versión a mano (la autoactualización está apagada),
+- Hoy 5.0 está en RC2 (2026-11-16; sigue así el 2026-12-09: hay tags `v5.0.0.5369`/`5371` sin release). Al salir: auditar, subir de versión a mano (la autoactualización está apagada),
   y usar `NowPlaying` con la sesión de medios de Windows en el panel derecho: título y artista en Antonio,
-  reproducir/pausa/siguiente con sonido, sin costo en reposo.
+  reproducir/pausa/siguiente con sonido, sin costo en reposo. Va en la mitad de abajo del panel derecho: bajar `Rows`
+  del `Ambient` (`rainmeter/LCARS/Ambient/Ambient.ini`) para hacerle lugar.
 
 ## Alcance
 
 - **Entra** (cambio respecto de la fase 1): **varios monitores**, en la forma de la pantalla 2 ambiental.
 - **Sigue fuera**: reemplazar `explorer.exe`; estilizar el Explorador de archivos; cursores e íconos; voz.
 - **Para el futuro**: Alt+Tab estilo Windows 7 (`win-7-8-alt-tab-recreation`, corre en su propio proceso: auditar y
-  medir antes); el resto del pulido del borrador (barrido de arranque, independencia de resolución).
+  medir antes); el resto del pulido del borrador (barrido de arranque, independencia de resolución, GIF del
+  arranque para el README). De la sesión 004: hover visual en las pestañas de la placa (choca con el color de alerta:
+  hace falta otro indicador); pestañas en una skin propia si se quiere que el resto de la placa deje pasar el clic al
+  escritorio (hoy `Core` tiene `ClickThrough=0`); investigar el crecimiento de memoria de `explorer.exe`.
 
 ## Riesgos
 

@@ -1,18 +1,19 @@
 # Handoff 004: centro de la pantalla principal (sub-proyecto 3)
 
 > Fecha: 2026-12-06 · Autor: Claude (Opus 5.5) con Alonso · Continúa: `handoff-003-menu-inicio.md` ·
-> Sesión **cerrada** (falta solo el reinicio, que Alonso hace al terminar)
+> Sesión **cerrada**. El PC **se reinició** el 2026-12-09 a las 05:44 (comprobado al cerrar, 15:09 del mismo día)
 
 ## Abrir primero (sesión 005)
-1. **Verificar el arranque tras el reinicio** (sin preguntar, con herramientas; escritorio libre, ver
-   `pausar-ui-si-juega`): `Get-Process Rainmeter, windhawk, SoundKeeper64, StartMenu`;
-   `tools/install-openshell.ps1 -Check` y `tools/install-soundkeeper.ps1 -Check` en 0; `tools/test-menu.ps1` 6/6;
-   `tools/test-core.ps1` **con clic** (en la sesión 004 el clic quedó sin repetir tras los últimos cambios porque el
-   PC estaba bloqueado; con el mismo código pasó antes); captura con `tools/captura.ps1`: **ninguna skin a media
-   opacidad** (arreglo `FadeDuration=0`), rótulo «01 ACCESS», menú LCARS. Lo del handoff 003 sigue valiendo.
-2. **Medir `explorer.exe`** justo tras el reinicio y un rato después: subió de 345 a **886 MB privados** durante la
-   sesión 004 (no cuenta en el presupuesto, pero crece; sospechosos: ventanas abiertas por las pruebas, mods de
-   Windhawk, Open-Shell).
+1. **Terminar de verificar el arranque** (sin preguntar, con herramientas; escritorio libre, ver `pausar-ui-si-juega`).
+   **Ya comprobado** al cerrar (2026-12-09): la capa arrancó sola (Rainmeter, Sound Keeper, StartMenu, 2 × windhawk),
+   `install-openshell.ps1 -Check` y `install-soundkeeper.ps1 -Check` en 0, capa 33,2 MB privados. **Falta:**
+   `tools/test-menu.ps1` 6/6; `tools/test-core.ps1` **con clic** (tras los últimos cambios solo corrió con `-NoClick`
+   porque el PC estaba bloqueado; con el mismo código del clic pasó antes); captura con `tools/captura.ps1`:
+   **ninguna skin a media opacidad** (arreglo `FadeDuration=0`), rótulo «01 ACCESS», menú LCARS. Si
+   `StartMenu.exe -autorun` mostró un aviso de actualización de Windows, anotarlo.
+2. **Seguir `explorer.exe`**: 345 MB privados al empezar la sesión 004, **886** antes del reinicio, **319** a las
+   9,4 h del arranque (2026-12-09 15:09). Medir de nuevo en la 005: si sigue creciendo sin pruebas de por medio, es
+   una fuga dentro del Explorador (sospechosos: mods de Windhawk, Open-Shell); si no, eran las ventanas de las pruebas.
 3. Siguiente: **sub-proyecto 4, pantalla 2 ambiental** (`../specs/2026-12-06-fase2-design.md`, sección 4):
    brainstorming → plan → ejecutar. **Presupuesto justo:** la capa está en 34,4 de 40 MB y la pantalla 2 se estimó
    en +3–6 MB: el diseño tiene que decir de dónde sale la memoria (p. ej. menos filas de `Ambient`, ventana de
@@ -20,7 +21,6 @@
 4. Cola: `git fetch queue; git log queue/lcars..main` y **solo** `git push queue main:lcars`.
 
 ## Pendiente para Alonso
-- Reiniciar el PC al terminar esta sesión.
 - Opcional: borrar la carpeta local `preview/` (`! rm -rf preview`; a Claude se lo bloqueó el permiso en la 003).
 - Observación (no es de este proyecto): al cerrar, con el PC bloqueado, la GPU iba al 96 % y la memoria al 91 %
   (la alerta MEMORY BANKS de la placa está encendida por eso, y es correcta), y un proceso `node` acumula muchísimas
@@ -37,7 +37,7 @@
 - **Prueba:** `tools/test-core.ps1` todo PASS (24 chequeos con clic; el clic, verificado antes del bloqueo).
 - **Presupuesto en reposo:** **34,4 MB privados** (Rainmeter 24,6) y **0,14 % de CPU** (el `Ambient` grande
   redibuja 380×800 cada segundo).
-- Commits de la sesión: `469aaad` … `8db850a` y el de la prueba de alertas (ver `git log ca99228..HEAD`).
+- Commits de la sesión: `469aaad` … `f18aac1` más el cierre de contexto (ver `git log ca99228..HEAD`); todos en la cola.
 
 ## Agentes de la sesión
 | Agente | Modelo | Escribió | Estado |
@@ -103,7 +103,7 @@ en durazno, banda de 1 % del disco sin segmento rojo, título a 18 pt, interop d
 - `tools/test-core.ps1 -NoClick` todo PASS tras los últimos cambios; con clic, PASS antes del bloqueo del PC.
 - `medir.ps1` en reposo: 34,4 MB privados, 0,14 % de CPU.
 - Captura revisada y aprobada por Alonso; `docs/screenshot.png` nueva.
-- No verificado: el arranque tras reiniciar (sesión 005).
+- Tras el reinicio (2026-12-09): la capa arrancó sola y los dos `-Check` dan 0. Falta lo visual y con mouse (sesión 005).
 
 ## Arranque rápido
 ```

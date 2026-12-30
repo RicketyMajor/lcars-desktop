@@ -33,6 +33,10 @@
 - **Placa (board)**: el esquema del PC visto de arriba dentro de la bahía: cinco componentes con contorno y pestaña,
   unidos por el bus OPTICAL DATA NETWORK.
 - **Pista (trace)**: la línea de cada componente al bus; tenue en reposo, celeste con actividad real, roja en alerta.
+- **Medida de pasos (`…Step`)**: `Calc` que redondea un valor a decenas para que las barras de 10 segmentos avancen
+  de a uno. El sufijo evita choques: Rainmeter no distingue mayúsculas en los nombres de sección (`mTemps` = `mTempS`).
+- **`mDump`**: medida deshabilitada de `Core`; `tools/test-core.ps1` la habilita un par de segundos para que escriba
+  los valores vivos en `%APPDATA%\Rainmeter\lcars-core-dump.ini` (gancho de prueba).
 - **`FadeDuration`**: ajuste por skin del `Rainmeter.ini`: el fundido propio de Rainmeter al mostrar una skin. Va en 0
   porque las skins hacen su fundido a pasos (`Boot.inc`).
 - **Okudagrama**: panel seudocientífico de la serie (cifras, barras, curvas) sin datos reales.

@@ -68,4 +68,6 @@ Respaldo: `reg export HKCU\Software\StartIsBack` antes de desinstalar (pendiente
 - Presupuesto de la capa en reposo: **34,4 MB privados** (Rainmeter 24,6), **0,14 % de CPU**.
 - `explorer.exe` creció de 345 a **886 MB privados** en la sesión (no cuenta en el presupuesto): medirlo tras el
   reinicio y con el tiempo.
-- El PC sigue sin reiniciarse al cerrar la sesión (último arranque 2026-11-22); Alonso reinicia al terminar.
+- **Reinicio el 2026-12-09 a las 05:44** (el anterior, 2026-11-22): la capa arrancó sola (Rainmeter, Sound Keeper,
+  StartMenu, Windhawk), `install-openshell.ps1 -Check` y `install-soundkeeper.ps1 -Check` en 0; capa 33,2 MB
+  privados; `explorer.exe` 319 MB a las 9,4 h. Falta la verificación visual y con mouse (sesión 005).

@@ -1,5 +1,25 @@
 # Registro de decisiones (lo más nuevo arriba)
 
+## 2026-12-06 → 09: Cierre del sub-proyecto 3: revisión de código y reinicio (sesión 004)
+
+**Decisión:**
+- **Revisión de código en dos ejes** (Opus, contexto limpio). Estándares: sin violaciones de reglas documentadas.
+  Spec: cumple casi todo. Se corrigió: GPU en OFFLINE ante **cualquier** salida no numérica de `nvidia-smi` (antes
+  solo la vacía), temperatura con decimales (85,9 °C ya dispara), `mVRAM` directo en MB, la prueba fuerza las cuatro
+  alertas, restaura los umbrales leyendo `Variables.inc` dentro de `try/finally`, tolera Google Drive sin montar y
+  acepta una alerta real tras el forzado (al cerrar, la memoria estaba al 91 %: la alerta MEMORY BANKS era correcta).
+- **Desviaciones aceptadas:** `Core` con `ClickThrough=0` (los píxeles pintados no dejan pasar el clic al escritorio;
+  cumplirlo exige una sexta skin para las pestañas); TEMP en durazno (calor); banda de 1 % del disco (89–90) sin
+  segmento rojo; título a 18 pt (alto de la barra); interop de C# copiada de `test-launchers.ps1`.
+- **Reinicio** (Alonso, 2026-12-09 05:44): la capa arrancó sola y `install-openshell.ps1 -Check` e
+  `install-soundkeeper.ps1 -Check` dan 0. Lo visual y con mouse queda para la sesión 005.
+
+**Razón:** informes de los dos revisores contrastados con el código y con pruebas en vivo (`test-core.ps1 -NoClick`
+todo PASS; el clic pasó antes de que el PC se bloqueara, sin cambios en su código después).
+
+**Rechazado:** extraer la interop de C# a un módulo compartido (tocaría `test-launchers.ps1`, que funciona);
+comparar CPU, carga de GPU y red contra Windows al decimal (cambian de un segundo a otro: se comprueban por rango).
+
 ## 2026-12-06: Sub-proyecto 3: fundido, crítica aplicada y panel derecho (sesión 004)
 
 **Decisión:**

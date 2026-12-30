@@ -2,7 +2,7 @@
 
 Memoria externalizada del proyecto. Léela primero.
 
-> Última actualización: 2026-12-06 · Último handoff: [handoff-004-centro.md](handoff/handoff-004-centro.md) (cerrada)
+> Última actualización: 2026-12-09 · Último handoff: [handoff-004-centro.md](handoff/handoff-004-centro.md) (cerrada)
 
 ## Mapa
 
@@ -10,7 +10,7 @@ Memoria externalizada del proyecto. Léela primero.
 |---|---|
 | `general/overview.md` | El brief estable: qué es, meta, reglas, fuera de alcance |
 | `general/glossary.md` | Términos (LCARS, codo, layout, SMTC, working set…) |
-| `general/punto-de-partida.md` | La máquina antes (StartAllBack) y después de las sesiones 001 y 002 |
+| `general/punto-de-partida.md` | La máquina antes (StartAllBack) y después de cada sesión (001–004) |
 | `sources/index.md` | Punteros: herramientas, mods, auditorías, cómo instala mods la UI de Windhawk |
 | `sources/repos-referencia.md` | Investigación de ~75 repos y recursos (paleta, sonido, fecha estelar…) |
 | `sources/auditoria-{windhawk,rainmeter,openshell,soundkeeper}.md` | Auditorías antes de instalar: veredicto, comando, condiciones |
@@ -32,10 +32,12 @@ Memoria externalizada del proyecto. Léela primero.
 - **¿Decidiste algo?** Agrégalo arriba en `decisions/log.md`.
 - **¿Cierras sesión?** Mueve la cabecera de abajo a `historial.md`, escribe `handoff/handoff-00N-<tema>.md` y actualiza este README.
 
-## Sesión 004 (2026-12-06): cerrada (falta el reinicio)
+## Sesión 004 (2026-12-06): cerrada; PC reiniciado el 2026-12-09
 - **Sub-proyecto 3 (centro) cerrado**: `Bay` + `Core` (placa del PC con todas las medidas, alertas, clic), `Telemetry`
   retirada, `Ambient` llenando el panel derecho (Lua); crítica visual aplicada y aprobada; README con glosario y
   captura nueva; `tools/test-core.ps1` todo PASS. Capa 34,4 MB privados, 0,14 % de CPU.
 - Arreglo de raíz: el fundido de arranque ya no deja skins a media opacidad (`FadeDuration=0`).
-- Siguiente (sesión 005): verificar el arranque tras el reinicio, medir `explorer.exe` y empezar el sub-proyecto 4.
+- Tras el reinicio la capa arrancó sola y los `-Check` dan 0. Siguiente (sesión 005): terminar la verificación
+  (`test-menu`, `test-core` con clic, captura sin skins a media opacidad), seguir `explorer.exe` y empezar el
+  sub-proyecto 4 (pantalla 2) cuidando el presupuesto (34,4 de 40 MB).
 - Agentes (terminados): 3 Opus (crítica visual, revisión de estándares, revisión contra la spec).
