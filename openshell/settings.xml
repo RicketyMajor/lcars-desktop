@@ -10,6 +10,7 @@
 	<ShiftWin value="WindowsMenu"/>
 	<ProgramsStyle value="Inline"/>
 	<PinnedPrograms value="PinnedItems"/>
+	<StartScreenShortcut value="0"/>
 	<RecentPrograms value="Frequent"/>
 	<MaxRecentPrograms value="10"/>
 	<MinMainHeight value="12"/>

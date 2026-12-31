@@ -101,8 +101,8 @@ else {
         Set-Content $xml -Encoding UTF8
     & $sm -xml $xml   # imports, asks a running menu to reload, exits
     if ($LASTEXITCODE) { throw "Open-Shell rejected $xml" }
-    # Open-Shell pins "Start Menu (Windows)" on its first run; the LCARS menu starts with no pins (Shift+Win opens it).
-    Remove-Item (Join-Path $env:APPDATA 'OpenShell\Pinned\startscreen.lnk') -ErrorAction SilentlyContinue
+    # StartScreenShortcut=0 in settings.xml: Open-Shell re-creates its "Start Menu (Windows)" pin on every menu build
+    # while that setting is on (MenuContainer.cpp:8095) and deletes it when off. Shift+Win opens the native menu.
     # Classic context menu: an EMPTY default value (not a missing one) under this key. Set-Value can't tell them apart.
     $cm = 'HKCU:\Software\Classes\CLSID\{86ca1aa0-34aa-4e8b-a509-50c905bae2a2}\InprocServer32'
     $restart = -not ((Test-Path -LiteralPath $cm) -and (Get-Item -LiteralPath $cm).GetValueNames() -contains '')
