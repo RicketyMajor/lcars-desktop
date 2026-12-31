@@ -15,7 +15,7 @@ FONT = ROOT / "rainmeter" / "LCARS" / "@Resources" / "Fonts" / "Antonio-Variable
 
 # Palette: rainmeter/LCARS/@Resources/Variables.inc. Geometry: the frame's elbow radii (R = 2 * RI).
 CARROT, GOLD, PEACH, LILAC, BELL, ROSE = "#FF9933", "#FFCC66", "#FF9966", "#CC99CC", "#9999CC", "#CC6666"
-TEXT, BLACK = "#FF9900", "#000000"
+TEXT, BLACK, HOVER = "#FF9900", "#000000", "#FFFFFF"  # launcher states: color, hover white, pressed TEXT
 CLEAR = (0, 0, 0, 0)
 BAND, BAR, R, RI, GAP = 150, 28, 40, 20, 4
 TOP = 84                                    # top slice: bar, inner elbow and the elbow's code
@@ -105,6 +105,17 @@ def split_pill(color):
     return finish(img)
 
 
+def states(*imgs):
+    """Stack state images top to bottom: Open-Shell reads a split selection's state N at y = N * height
+    (MenuPaint.cpp, 'draw selection background'). Split items: 0 = the other half is hot (left clear), 1 = hot.
+    Shutdown button: 0 = normal, 1 = hot, 2 = pressed. A missing state reads past the image and draws nothing."""
+    w, h = imgs[0].size
+    out = Image.new("RGBA", (w, h * len(imgs)), CLEAR)
+    for i, im in enumerate(imgs):
+        out.paste(im, (0, i * h))
+    return out
+
+
 def separator():
     img, d = canvas(9, 8)
     d.rectangle(box(0, 2, 9, 6), fill=BELL)
@@ -131,11 +142,11 @@ IMAGES = {
     "main": lambda: main_bitmap("main"),
     "main3": lambda: main_bitmap("main3"),
     "sel1": lambda: pill(GOLD),
-    "split1": lambda: split_pill(GOLD),
+    "split1": lambda: states(split_pill(CLEAR), split_pill(GOLD)),
     "sel2": lambda: pill(LILAC),
-    "split2": lambda: split_pill(LILAC),
+    "split2": lambda: states(split_pill(CLEAR), split_pill(LILAC)),
     "sep": separator,
-    "shutdown": lambda: split_pill(ROSE),
+    "shutdown": lambda: states(split_pill(ROSE), split_pill(HOVER), split_pill(TEXT)),
     "title": title,
 }
 
@@ -155,9 +166,14 @@ def selftest():
         im = imgs[name]
         assert im.size == (2 * PILL + 1, 2 * PILL + 1) and im.getpixel((0, 0))[3] == 0, name
         assert im.getpixel((PILL, PILL))[3] == 255, name
-    for name in ("split1", "split2", "shutdown"):
+    h = 2 * PILL + 1
+    for name, n in (("split1", 2), ("split2", 2), ("shutdown", 3)):
         im = imgs[name]
-        assert im.size == (2 * PILL + 10, 2 * PILL + 1) and im.getpixel((PILL + 5, PILL))[3] == 0, name
+        assert im.size == (2 * PILL + 10, n * h), (name, im.size)
+        for s in range(n):
+            assert im.getpixel((PILL + 5, s * h + PILL))[3] == 0, (name, s, "gap between the halves")
+            assert im.getpixel((PILL, s * h + PILL))[3] == (0 if name != "shutdown" and s == 0 else 255), (name, s)
+    assert imgs["shutdown"].getpixel((PILL, h + PILL))[:3] == (255, 255, 255), "shutdown hover is white"
     assert imgs["title"].height == BAR
     assert start_label().size == (BAND, 56)
     print("selftest ok")
