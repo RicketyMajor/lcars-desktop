@@ -21,7 +21,6 @@
 4. Cola: `git fetch queue; git log queue/lcars..main` y **solo** `git push queue main:lcars`.
 
 ## Pendiente para Alonso
-- Opcional: borrar la carpeta local `preview/` (`! rm -rf preview`; a Claude se lo bloqueó el permiso en la 003).
 - Observación (no es de este proyecto): al cerrar, con el PC bloqueado, la GPU iba al 96 % y la memoria al 91 %
   (la alerta MEMORY BANKS de la placa está encendida por eso, y es correcta), y un proceso `node` acumula muchísimas
   horas de CPU. Vale mirarlo.

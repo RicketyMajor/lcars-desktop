@@ -71,3 +71,4 @@ Respaldo: `reg export HKCU\Software\StartIsBack` antes de desinstalar (pendiente
 - **Reinicio el 2026-12-09 a las 05:44** (el anterior, 2026-11-22): la capa arrancó sola (Rainmeter, Sound Keeper,
   StartMenu, Windhawk), `install-openshell.ps1 -Check` y `install-soundkeeper.ps1 -Check` en 0; capa 33,2 MB
   privados; `explorer.exe` 319 MB a las 9,4 h. Falta la verificación visual y con mouse (sesión 005).
+- Carpeta local `preview/` (sobrante de la sesión 002) borrada por Alonso el 2026-12-09.
