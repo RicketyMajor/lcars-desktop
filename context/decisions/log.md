@@ -1,5 +1,27 @@
 # Registro de decisiones (lo más nuevo arriba)
 
+## 2026-12-09: Sesión 005, arranque: skills, orden, alcance y dos arreglos del menú
+
+**Decisión:**
+- **Skills**: fijas `context-manager`, `brainstorming`, `writing-plans`, `commit`, `verify-and-stop`; opcionales
+  elegidas por Alonso: `impeccable`, `systematic-debugging`, `research`, `code-review`. En internet no hay skill de
+  Rainmeter, Windhawk ni LCARS; no se instala nada.
+- **Alcance ampliado** (Alonso): la interfaz LCARS debe abarcar **todo Windows que se pueda** (bandeja e íconos,
+  Configuración, Explorador, íconos, etc.) con la mejor performance posible. Cambia «Fuera de alcance» de
+  `../general/overview.md` (Explorador, íconos y cursores entran). Va como **fase 3, después del sub-proyecto 4**
+  (pantalla 2), y absorbe el sub-proyecto 5 (notificaciones). Un agente Opus hace el inventario antes del diseño.
+- **POWER DOWN**: el arte de selección de los botones partidos lleva los estados apilados que lee Open-Shell
+  (3 para el apagado, 2 para los ítems con flecha). Colores del apagado según los lanzadores: rosa, blanco al hover,
+  `#FF9900` presionado.
+- **Fijado «Start Menu (Windows)»**: `StartScreenShortcut=0` en `openshell/settings.xml` en vez de borrarlo.
+
+**Razón:** código de Open-Shell 4.4.198 (`MenuPaint.cpp`, «draw selection background»; `MenuContainer.cpp:8095`) y
+capturas con el mouse antes y después; `test-menu.ps1` 6/6 tras los cambios.
+
+**Rechazado:** dejar el estado 0 de los ítems partidos con la píldora atenuada (Open-Shell pinta el texto con el color
+normal cuando la mitad izquierda no está activa: debe quedar transparente); probar el estado presionado de la mitad
+izquierda de POWER DOWN (soltar el clic ahí apaga el PC; se probó el de la flecha, que abre el submenú).
+
 ## 2026-12-06 → 09: Cierre del sub-proyecto 3: revisión de código y reinicio (sesión 004)
 
 **Decisión:**

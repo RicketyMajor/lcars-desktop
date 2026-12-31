@@ -39,5 +39,6 @@ animaciones por evento, ambiente sutil y sonidos LCARS, consumiendo muy poco (lo
 - Alonso (RicketyMajor): dueño, usuario único, decide estética y desinstalaciones.
 
 ## Fuera de alcance
-Reemplazar `explorer.exe`; estilizar el Explorador de archivos; cursores e íconos; voz. (Varios monitores entró
-en la fase 2, como pantalla 2 ambiental: ver `../specs/2026-12-06-fase2-design.md`.)
+Reemplazar `explorer.exe`; voz. (Varios monitores entró en la fase 2, como pantalla 2 ambiental: ver
+`../specs/2026-12-06-fase2-design.md`. **Desde la sesión 005 entra todo Windows que se pueda** —bandeja, Configuración,
+Explorador de archivos, íconos, cursores…— como fase 3, tras la pantalla 2: ver `../decisions/log.md`, 2026-12-09.)
