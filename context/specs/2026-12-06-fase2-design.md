@@ -147,6 +147,31 @@ Cada uno tiene su plan propio (`writing-plans`) y su verificación. El orden lo 
 - **Presupuesto (nota de la sesión 004):** la capa quedó en **34,4 de 40 MB** privados (0,14 % de CPU) y esta
   pantalla se estimó en +3–6 MB: el diseño fino debe decir de dónde sale la memoria (p. ej. menos filas del
   `Ambient`, una ventana de `Core` más chica, piezas estáticas o partidas en ventanas angostas como `Bay`).
+- **Detalle aprobado (brainstorming, sesión 005, 2026-12-09)** — reemplaza lo de arriba donde choque:
+  - **Título STELLAR CARTOGRAPHY** (sala de la Enterprise-D en TNG; *Astrometrics* es de Voyager), subtítulo
+    `NCC-1701-D · SCIENCE`, codo con `LCARS 48` y bloques `48-xxxx`.
+  - **Composición A** (maqueta elegida entre tres): marco espejado (columna de 150 px a la **derecha**, pegada a la
+    principal, mismos codos, barras y medidas que `Frame`), cronómetro orbital **al centro** (protagonista, radio
+    ~360), Okudagrama a la izquierda, barrido de sensores a la derecha.
+  - **Arquitectura: el marco va en el fondo de pantalla.** `tools/make_stellar.py` (Pillow + Antonio, semilla fija;
+    reemplaza a `make_starfield.py`) genera un PNG de 1920×1080 con todo lo estático: estrellas tenues, **rejilla**
+    lila muy oscura (un poco visible), marco, títulos, órbitas con marcas y rótulos (HOUR, MINUTE, DAY), sol, anillo
+    apagado del barrido y el Okudagrama (cifras, barras, curva). `install.ps1` lo pone **solo** en el monitor no
+    principal con `IDesktopWallpaper` (por ruta de dispositivo); la principal queda negra.
+  - **Rainmeter dibuja solo lo que se mueve, en ventanas diminutas que se desplazan** (una ventana grande cuesta
+    ~8 B/píxel: `Core` 1156×830 sumó 8,2 MB): grupo `Stellar` con `LCARS\Stellar\{Clock,Hour,Minute,Day,Sweep,Scan}`
+    (no `Aux`: es nombre reservado de Windows). `Clock`: píldora con hora y fecha (`1527 · 09 DEC`); cada minuto
+    mueve los tres cuerpos con `!Move`. `Hour`/`Minute`/`Day`: cuerpos estáticos (`Update=-1`) en sus órbitas (hora
+    sobre 24, minuto sobre 60, día del mes sobre 31). `Sweep`: segmento encendido + dos de estela, **avanza cada 2 s**
+    (36 segmentos, vuelta en 72 s). `Scan`: una fila resaltada del Okudagrama baja cada 3 s con cifras nuevas.
+  - **Una sola fuente de geometría**: `@Resources/Stellar.inc` (centros, radios, filas), leída por el script y las
+    skins.
+  - **Guarda** en `Header` (`NUM_MONITORS` cada 5 s) activa o desactiva el grupo. Sin segundo monitor no carga nada
+    y el fondo no se ve.
+  - **Presupuesto**: estimado +1,5–2,5 MB (base de cada skin a medir antes del plan).
+  - **Prueba** `tools/test-stellar.ps1`: skins activas y dentro de la pantalla 2, cuerpos en el ángulo de la hora real,
+    barrido que avanza, fondo solo en la 2, guarda; `medir.ps1`; captura de la pantalla 2 y crítica con `impeccable`.
+  - **Para después**: órbita de segundos (redibujo cada 1 s) y fecha estelar en la píldora.
 
 ### 5. Notificaciones LCARS
 - Mod `windows-11-notification-center-styler` **1.8** (sha256 en `../sources/auditoria-windhawk.md`) en
