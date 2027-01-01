@@ -4,7 +4,8 @@
 > Sesión **en curso**. Alonso reinicia el PC al cerrarla.
 
 ## Abrir primero
-1. Si la sesión se cortó: leer «Estado» y «Agentes»; los informes de los agentes quedan en `../sources/`.
+1. **Retomar los dos agentes Opus con `SendMessage`** (los cortó el límite de 5 h a las ~15:35; se reinicia a las
+   20:00 de Santiago). No relanzarlos de cero: tabla «Agentes».
 2. Orden acordado (Alonso, 2026-12-09): verificación → bugs nuevos → **sub-proyecto 4 (pantalla 2)** → fase 3
    («toda la interfaz de Windows», absorbe el sub-proyecto 5 de notificaciones), diseñada con el inventario del agente.
 
@@ -29,12 +30,20 @@
   (CHL, HDMI), solo al suspender; los dos ajustes de Windows de recordar ubicaciones ya están en 0 (activados).
   Investiga un agente Opus → `../sources/investigacion-chrome-suspender.md`.
 
+- **Sub-proyecto 4, diseño fino (ronda 1, Alonso):** marco **en el fondo de pantalla** de la pantalla 2 (PNG generado
+  por script con marco espejado, rótulos, estrellas y **rejilla tenue**, puesto solo en esa pantalla con
+  `IDesktopWallpaper`); Rainmeter solo dibuja lo que se mueve, en ventanas chicas. Protagonista: **cronómetro
+  orbital**. Título: «el que calce más con el canon» → **STELLAR CARTOGRAPHY** (sala de la Enterprise-D en TNG y
+  *Generations*; *Astrometrics* es de Voyager).
+- Presupuesto en reposo al empezar el diseño: **32,7 MB privados, 0,07 % de CPU** (`explorer.exe` 427 MB tras las
+  pruebas, que abren ventanas: mismo patrón que la 004).
+
 ## Agentes de la sesión
 | Agente | Modelo | Escribe | Estado |
 |---|---|---|---|
 | `afbf9426cb3b1d94a` | Fable | inventario fase 3 | **falló al inicio** (Fable pide créditos de uso); relanzado con Opus |
-| `ad347286f188e28b7` | Opus | `../sources/investigacion-fase3-windows-entera.md` | corriendo |
-| `a8c04a10269822364` | Opus | `../sources/investigacion-chrome-suspender.md` | corriendo |
+| `ad347286f188e28b7` | Opus | `../sources/investigacion-fase3-windows-entera.md` | **cortado por el límite de 5 h**; retomar con `SendMessage` |
+| `a8c04a10269822364` | Opus | `../sources/investigacion-chrome-suspender.md` | **cortado por el límite de 5 h**; retomar con `SendMessage` |
 
 ## Lo que no funcionó (y por qué)
 - **Fable no está disponible** sin créditos de uso aparte: usar Opus para investigar.
