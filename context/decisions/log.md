@@ -1,5 +1,26 @@
 # Registro de decisiones (lo más nuevo arriba)
 
+## 2026-12-09: Sub-proyecto 4 (pantalla 2): diseño fino y sonda de memoria (sesión 005)
+
+**Decisión:**
+- Diseño aprobado por Alonso en dos rondas (spec, sección 4, «Detalle aprobado… sesión 005»): marco en el fondo de
+  pantalla de la pantalla 2, composición A (cronómetro al centro), STELLAR CARTOGRAPHY, barrido cada 2 s, rejilla un
+  poco visible, cronómetro sin segundos ni fecha estelar (quedan para después).
+- **Grupo `LCARS\Stellar`**, no `LCARS\Aux`: `AUX` es un nombre de dispositivo reservado de Windows (no se puede
+  crear esa carpeta).
+- **Sonda** (skin temporal `_probe`, borrada): una skin de 28×28 suma **0,04 MB** privados; una de **728×790, 0,13 MB**
+  (y nada tras 10 s más); los contadores `GPU Process Memory` de Rainmeter dan 0. El mapa de bits de la ventana **no
+  cae en la memoria privada** [estimado: sección DIB, cuenta en el *working set* y en la composición de DWM]. Los
+  +8,2 MB de `Core` de la sesión 004 venían de sus ~150 medidores y medidas, no de la ventana (corrige lo anotado
+  entonces). `#SCREENAREAX@2#` = −1920 (la CHL) y `!Move` acepta coordenadas negativas.
+- Se mantienen las ventanas diminutas que se mueven: siguen siendo lo más liviano en memoria del sistema y en área a
+  redibujar y componer (el redibujo cuesta CPU por píxel: el `Ambient` de 380×800 por segundo es lo que más gasta).
+
+**Razón:** maquetas reales (Pillow + Antonio) elegidas por Alonso; sonda medida en vivo con `!ActivateConfig`.
+
+**Rechazado:** una sola ventana para todo el cronómetro (más simple pero redibuja y compone 728×790 cada minuto);
+tomar «8 B por píxel privados» como regla (la sonda la desmiente).
+
 ## 2026-12-09: Sesión 005, arranque: skills, orden, alcance y dos arreglos del menú
 
 **Decisión:**

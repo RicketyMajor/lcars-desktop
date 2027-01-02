@@ -158,8 +158,9 @@ Cada uno tiene su plan propio (`writing-plans`) y su verificación. El orden lo 
     lila muy oscura (un poco visible), marco, títulos, órbitas con marcas y rótulos (HOUR, MINUTE, DAY), sol, anillo
     apagado del barrido y el Okudagrama (cifras, barras, curva). `install.ps1` lo pone **solo** en el monitor no
     principal con `IDesktopWallpaper` (por ruta de dispositivo); la principal queda negra.
-  - **Rainmeter dibuja solo lo que se mueve, en ventanas diminutas que se desplazan** (una ventana grande cuesta
-    ~8 B/píxel: `Core` 1156×830 sumó 8,2 MB): grupo `Stellar` con `LCARS\Stellar\{Clock,Hour,Minute,Day,Sweep,Scan}`
+  - **Rainmeter dibuja solo lo que se mueve, en ventanas diminutas que se desplazan** (menos memoria de sistema,
+    menos área que redibujar y componer; la memoria **privada** no cuenta el mapa de bits de la ventana: ver
+    `../decisions/log.md`, sonda del 2026-12-09): grupo `Stellar` con `LCARS\Stellar\{Clock,Hour,Minute,Day,Sweep,Scan}`
     (no `Aux`: es nombre reservado de Windows). `Clock`: píldora con hora y fecha (`1527 · 09 DEC`); cada minuto
     mueve los tres cuerpos con `!Move`. `Hour`/`Minute`/`Day`: cuerpos estáticos (`Update=-1`) en sus órbitas (hora
     sobre 24, minuto sobre 60, día del mes sobre 31). `Sweep`: segmento encendido + dos de estela, **avanza cada 2 s**
@@ -168,7 +169,7 @@ Cada uno tiene su plan propio (`writing-plans`) y su verificación. El orden lo 
     skins.
   - **Guarda** en `Header` (`NUM_MONITORS` cada 5 s) activa o desactiva el grupo. Sin segundo monitor no carga nada
     y el fondo no se ve.
-  - **Presupuesto**: estimado +1,5–2,5 MB (base de cada skin a medir antes del plan).
+  - **Presupuesto**: base medida de una skin diminuta 0,04 MB privados → estimado **+0,3 MB** para las seis.
   - **Prueba** `tools/test-stellar.ps1`: skins activas y dentro de la pantalla 2, cuerpos en el ángulo de la hora real,
     barrido que avanza, fondo solo en la 2, guarda; `medir.ps1`; captura de la pantalla 2 y crítica con `impeccable`.
   - **Para después**: órbita de segundos (redibujo cada 1 s) y fecha estelar en la píldora.
